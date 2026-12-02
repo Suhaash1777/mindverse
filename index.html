@@ -1,0 +1,3044 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>html{color-scheme:dark}body{margin:0}[hidden]{display:none!important}</style>
+<title>The Mindverse</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* The Mindverse. Soft celestial look: indigo and midnight depth, lavender and pink nebula, champagne gold.
+   Layout: a full-bleed sky with the map as the centrepiece. Panel on the right (bottom sheet on phones),
+   other sections open as calm full-screen views above the sky. Deliberately dark only. */
+:root {
+  --midnight: #090e2c;
+  --indigo: #161348;
+  --lav: #b9aee8;
+  --violet: #9380e4;
+  --pink: #eaa9cf;
+  --pale: #a9cdf5;
+  --gold: #f1deae;
+  --ink: #eeebff;
+  --muted: #a8a2d2;
+  --line: rgba(190, 175, 240, 0.2);
+  --glass: rgba(16, 17, 54, 0.72);
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-body: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --font-sym: 'Segoe UI Symbol', 'Apple Symbols', 'Noto Sans Symbols 2', 'DejaVu Sans', sans-serif;
+  --navh: 58px;
+  --pw: 0px;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  background: var(--midnight);
+  color: var(--ink);
+  font-family: var(--font-body);
+  padding-block: 0;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  overflow: hidden;
+}
+button { font: inherit; color: inherit; }
+.stage {
+  position: relative;
+  height: 100%;
+  margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+  margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
+  overflow: hidden;
+  background:
+    radial-gradient(70% 55% at 50% 46%, rgba(120, 100, 215, 0.30), transparent 72%),
+    radial-gradient(50% 45% at 14% 88%, rgba(214, 140, 190, 0.20), transparent 72%),
+    radial-gradient(50% 45% at 90% 10%, rgba(120, 165, 232, 0.20), transparent 72%),
+    linear-gradient(180deg, #080c28 0%, #131247 52%, #1c1651 100%);
+}
+.neb { position: absolute; border-radius: 50%; pointer-events: none; mix-blend-mode: screen; will-change: transform; animation: drift 95s ease-in-out infinite alternate; }
+.neb.a { width: 90vmax; height: 90vmax; left: -35vmax; top: -10vmax; background: radial-gradient(closest-side, rgba(143, 120, 228, 0.34), rgba(143, 120, 228, 0.10) 55%, transparent 75%); }
+.neb.b { width: 80vmax; height: 80vmax; right: -30vmax; bottom: -25vmax; background: radial-gradient(closest-side, rgba(236, 160, 205, 0.26), rgba(236, 160, 205, 0.08) 55%, transparent 75%); animation-duration: 120s; animation-direction: alternate-reverse; }
+.neb.c { width: 70vmax; height: 70vmax; left: 25%; top: -35vmax; background: radial-gradient(closest-side, rgba(130, 175, 240, 0.24), rgba(130, 175, 240, 0.07) 55%, transparent 75%); animation-duration: 105s; }
+@keyframes drift { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(5vmax, -3vmax, 0) scale(1.14); } }
+canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; z-index: 1; }
+canvas.grabbing { cursor: grabbing; }
+.vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 46%, transparent 52%, rgba(6, 6, 26, 0.55) 100%); }
+
+/* ---------- header, moon, hint ---------- */
+.top { position: absolute; top: 0; left: 0; right: 0; z-index: 3; padding: 20px max(24px, env(safe-area-inset-right, 0px)) 0 max(24px, env(safe-area-inset-left, 0px)); pointer-events: none; }
+.wordmark { margin: 0; font: 600 15px/1 var(--font-display); letter-spacing: 0.34em; text-transform: uppercase; color: var(--gold); text-shadow: 0 0 18px rgba(241, 222, 174, 0.35); }
+.tagline { margin: 8px 0 0; font: 400 10.5px/1.3 var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; color: #a99ccf; }
+.moon { position: absolute; top: 14px; right: max(24px, env(safe-area-inset-right, 0px)); width: 54px; height: 54px; z-index: 3; pointer-events: none; filter: drop-shadow(0 0 14px rgba(241, 222, 174, 0.5)); animation: float 11s ease-in-out infinite alternate; }
+.moon svg { display: block; width: 100%; height: 100%; }
+@keyframes float { from { transform: translateY(0) rotate(-4deg); } to { transform: translateY(-6px) rotate(3deg); } }
+.tw { animation: twinkle 5s ease-in-out infinite; }
+.tw2 { animation-duration: 6.5s; animation-delay: -2.2s; }
+@keyframes twinkle { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
+
+.hint { position: absolute; left: 0; right: 0; bottom: 84px; z-index: 3; margin: 0; padding-inline: max(16px, env(safe-area-inset-left, 0px)); text-align: center; font: 400 11px/1.4 var(--font-mono); letter-spacing: 0.06em; color: #a99ccf; pointer-events: none; transition: opacity 0.3s; }
+.hint-touch { display: none; }
+@media (hover: none) { .hint-fine { display: none; } .hint-touch { display: inline; } }
+.stage.open .hint, .stage.inview .hint, .stage.inview .mapctl, .stage.inview .labels { opacity: 0; visibility: hidden; }
+
+/* ---------- map labels, ME, controls, tooltip ---------- */
+.labels { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.label { position: absolute; left: 0; top: 0; margin: 0; padding: 4px 6px; border: 0; background: none; color: color-mix(in srgb, var(--c) 55%, #fff); font: 500 14px/1.25 var(--font-body); letter-spacing: 0.01em; text-align: center; width: max-content; max-width: var(--lw, 160px); text-wrap: balance; border-radius: 8px; cursor: pointer; pointer-events: auto; text-shadow: 0 0 12px rgba(8, 8, 30, 0.9), 0 0 3px rgba(8, 8, 30, 0.9); transition: opacity 0.3s, color 0.3s; -webkit-tap-highlight-color: transparent; will-change: transform; }
+.label.hot { color: #fff; text-shadow: 0 0 18px var(--c), 0 0 3px rgba(8, 8, 30, 0.9); }
+.stage.focus .label:not(.on) { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.3s, visibility 0s 0.3s; }
+.label:focus-visible, .me-btn:focus-visible { outline: 2px solid var(--c, var(--gold)); outline-offset: 2px; }
+.me-btn { position: absolute; left: 0; top: 0; z-index: 2; margin: 0; padding: 0; border: 0; border-radius: 50%; background: transparent; color: #4a3510; font: italic 600 18px/1 var(--font-display); letter-spacing: 0.04em; cursor: pointer; pointer-events: auto; -webkit-tap-highlight-color: transparent; will-change: transform; }
+
+.mapctl { position: absolute; left: max(20px, env(safe-area-inset-left, 0px)); bottom: 24px; z-index: 3; display: flex; flex-direction: column; gap: 8px; transition: opacity 0.3s; }
+.mapctl button { width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line); background: var(--glass); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: var(--ink); display: grid; place-items: center; cursor: pointer; }
+.mapctl button:hover { border-color: var(--gold); color: var(--gold); }
+.mapctl button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+.tip { position: absolute; z-index: 6; width: 240px; padding: 12px 14px 12px; border-radius: 12px; background: rgba(16, 18, 58, 0.94); border: 1px solid var(--line); box-shadow: 0 8px 30px rgba(4, 4, 24, 0.55), 0 0 22px color-mix(in srgb, var(--c, #fff) 22%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); pointer-events: none; opacity: 0; transform: translate(-50%, 4px); transition: opacity 0.2s, transform 0.2s; display: flex; flex-direction: column; gap: 4px; }
+.tip.show { opacity: 1; transform: translate(-50%, 0); }
+.tip .te { font: 500 10px/1.3 var(--font-mono); letter-spacing: 0.13em; text-transform: uppercase; color: color-mix(in srgb, var(--c) 70%, #fff); }
+.tip .tn { font: 500 22px/1.1 var(--font-display); color: #fff; }
+.tip .td { font-size: 13px; line-height: 1.45; color: #cdc8ee; }
+.tip .ts { margin-top: 4px; font: 400 10.5px/1.3 var(--font-mono); letter-spacing: 0.06em; color: var(--gold); }
+
+/* ---------- nav ---------- */
+.nav { position: absolute; z-index: 7; left: calc(50% - var(--pw) / 2); bottom: 18px; transform: translateX(-50%); display: flex; gap: 2px; padding: 5px; border-radius: 999px; background: var(--glass); border: 1px solid var(--line); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); transition: left 0.55s cubic-bezier(0.22, 0.8, 0.2, 1); }
+.stage.open { --pw: min(480px, 44vw); }
+.nav button { min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); display: flex; align-items: center; gap: 8px; cursor: pointer; font: 500 11.5px/1 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; -webkit-tap-highlight-color: transparent; }
+.nav button:hover { color: #fff; }
+.nav button.on { color: var(--gold); background: rgba(241, 222, 174, 0.1); }
+.nav button:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
+
+/* ---------- panel ---------- */
+.panel { position: absolute; top: 0; right: 0; bottom: 0; z-index: 5; width: min(480px, 44vw); overflow-y: auto; padding: 22px max(26px, env(safe-area-inset-right, 0px)) 110px 28px; background: linear-gradient(180deg, rgba(24, 20, 70, 0.9), rgba(10, 12, 40, 0.95)); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border-left: 1px solid var(--line); transform: translateX(100%); visibility: hidden; transition: transform 0.55s cubic-bezier(0.22, 0.8, 0.2, 1), visibility 0s 0.55s; }
+.panel.open { transform: none; visibility: visible; transition: transform 0.55s cubic-bezier(0.22, 0.8, 0.2, 1), visibility 0s; }
+.close { position: absolute; top: 14px; right: 14px; z-index: 2; width: 40px; height: 40px; display: grid; place-items: center; border: 0; border-radius: 50%; background: transparent; color: var(--muted); cursor: pointer; }
+.close:hover { color: #fff; background: rgba(255, 255, 255, 0.07); }
+.close:focus-visible { outline: 2px solid var(--c, var(--gold)); outline-offset: 2px; }
+.p-eyebrow { display: flex; align-items: center; gap: 9px; padding-right: 40px; font: 500 11px/1.3 var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; color: color-mix(in srgb, var(--c) 70%, #fff); }
+.ph { display: block; line-height: 0; color: var(--gold); filter: drop-shadow(0 0 5px rgba(241, 222, 174, 0.6)); }
+.panel h2 { margin: 14px 0 0; font: 500 clamp(2.2rem, 3.2vw, 3rem)/1.04 var(--font-display); text-wrap: balance; outline: none; }
+.orn { display: block; width: 150px; height: 12px; margin-top: 12px; }
+.blurb { margin: 12px 0 0; font-size: 15px; line-height: 1.55; color: #cdc8ee; }
+.sub { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 24px 0 6px; font: 500 10.5px/1.3 var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+.sub .cnt { color: color-mix(in srgb, var(--c) 70%, #fff); }
+.stars { list-style: none; margin: 0; padding: 0; }
+.stars li { border-bottom: 1px solid var(--line); }
+.srow { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 0; min-height: 44px; border: 0; background: none; cursor: pointer; font: 400 14.5px/1.35 var(--font-body); color: #d8d4f3; text-align: left; }
+.srow:hover { color: #fff; }
+.srow:focus-visible { outline: 2px solid var(--c); outline-offset: 2px; border-radius: 6px; }
+.dot { flex: none; width: 14px; text-align: center; font: normal 14px/1 var(--font-sym); color: var(--dc, var(--c)); }
+.dot::before { content: "\2726"; }
+.srow:not(.pick) .dot { opacity: 0.4; transition: opacity 0.6s, text-shadow 0.6s; }
+.srow.lit .dot { opacity: 1; text-shadow: 0 0 10px currentColor, 0 0 20px currentColor; }
+.srow .sn { flex: 1; min-width: 0; }
+.prog { margin-left: auto; font: 400 11px/1 var(--font-mono); color: var(--gold); }
+
+.conn { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; }
+.conn-l { font: 500 10.5px/1.3 var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+.conn-t { margin: 8px 0 0; font: italic 500 16px/1.35 var(--font-display); color: var(--gold); }
+.chip { display: inline-flex; align-items: center; gap: 8px; min-height: 34px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255, 255, 255, 0.04); color: #ded9f6; font: 500 12.5px/1.2 var(--font-body); cursor: pointer; }
+.chip:hover { border-color: var(--dc, var(--gold)); color: #fff; }
+.chip.on { border-color: var(--gold); color: var(--gold); background: rgba(241, 222, 174, 0.1); }
+.chip:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+.tabs { display: flex; gap: 8px; margin-top: 22px; }
+.tab { position: relative; flex: 1; min-width: 0; max-width: 46px; height: 38px; border: 1px solid var(--line); border-radius: 50%; background: transparent; color: var(--muted); font: 500 12px/1 var(--font-mono); cursor: pointer; }
+.tab:hover { color: #fff; border-color: var(--c); }
+.tab.on { background: var(--c); border-color: var(--c); color: #1a1440; box-shadow: 0 0 16px color-mix(in srgb, var(--c) 55%, transparent); }
+.tab.has::after { content: ""; position: absolute; right: 1px; top: 1px; width: 7px; height: 7px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 6px var(--gold); }
+.tab:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.sec { margin-top: 18px; }
+.sec p { margin: 0 0 14px; font-size: 15px; line-height: 1.65; color: #d9d5f2; }
+.stitle { display: flex; align-items: baseline; gap: 12px; margin: 0 0 12px; font: 500 1.7rem/1.1 var(--font-display); }
+.let { font: 500 12px/1 var(--font-mono); letter-spacing: 0.1em; color: color-mix(in srgb, var(--c) 70%, #fff); }
+.steps { margin: 0; padding: 0; list-style: none; counter-reset: s; display: flex; flex-direction: column; gap: 12px; }
+.steps li { position: relative; padding-left: 36px; font-size: 15px; line-height: 1.6; color: #d9d5f2; counter-increment: s; }
+.steps li::before { content: counter(s); position: absolute; left: 0; top: 1px; width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--c); color: color-mix(in srgb, var(--c) 70%, #fff); font: 500 11px/22px var(--font-mono); text-align: center; }
+.steps li.ex { padding: 12px 14px 12px 36px; border-radius: 10px; background: rgba(255, 255, 255, 0.04); font-style: italic; }
+.steps li.ex::before { content: "\2726"; border: 0; font: 14px/22px var(--font-sym); color: var(--gold); }
+.steps li.ex b { font: 500 10.5px/1 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; font-style: normal; color: var(--gold); margin-right: 6px; }
+.hintp { font: 400 12px/1.5 var(--font-body); color: var(--muted); }
+.qlabel { display: block; margin: 16px 0 8px; font: 500 1.2rem/1.3 var(--font-display); color: #fff; }
+.field { display: block; width: 100%; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: rgba(255, 255, 255, 0.05); color: var(--ink); font: 400 14.5px/1.55 var(--font-body); resize: vertical; min-height: 84px; caret-color: var(--gold); }
+.field::placeholder { color: #8a84b8; }
+.field:focus { outline: none; border-color: var(--gold); background: rgba(255, 255, 255, 0.07); box-shadow: 0 0 0 3px rgba(241, 222, 174, 0.12); }
+.challenge { padding: 16px; border: 1px solid color-mix(in srgb, var(--c) 45%, transparent); border-radius: 12px; background: color-mix(in srgb, var(--c) 8%, transparent); font: 500 1.25rem/1.4 var(--font-display) !important; color: #fff !important; }
+.check { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 16px 0 12px; border: 1px solid var(--line); border-radius: 999px; background: transparent; cursor: pointer; font-size: 14px; }
+.check .box { width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid var(--muted); display: grid; place-items: center; }
+.check.on { border-color: var(--gold); color: var(--gold); }
+.check.on .box { border-color: var(--gold); background: var(--gold); box-shadow: 0 0 10px rgba(241, 222, 174, 0.6); }
+.check.on .box::after { content: ""; width: 5px; height: 9px; border: solid #3a2a08; border-width: 0 2px 2px 0; transform: translateY(-1px) rotate(45deg); }
+.check:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+.p-nav { display: flex; gap: 10px; margin-top: 22px; }
+.btn { min-height: 42px; padding: 10px 18px; border: 1px solid rgba(200, 185, 245, 0.32); border-radius: 999px; background: rgba(255, 255, 255, 0.04); color: var(--ink); font: 500 11.5px/1.1 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; }
+.btn:hover:not(:disabled) { border-color: var(--gold); color: #fff; }
+.btn:disabled { opacity: 0.35; cursor: default; }
+.btn.small { min-height: 38px; padding: 8px 14px; font-size: 11px; }
+.btn.wide { width: 100%; margin-top: 20px; }
+.btn.solid { border-color: transparent; background: linear-gradient(135deg, #f7e9bf, #e2c586); color: #36270a; font-weight: 500; }
+.btn.solid:hover:not(:disabled) { color: #36270a; box-shadow: 0 0 20px rgba(241, 222, 174, 0.45); }
+.btn.solid.lit { background: rgba(241, 222, 174, 0.12); border: 1px solid var(--gold); color: var(--gold); }
+.btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+/* ---------- player ---------- */
+.player { margin: 4px 0 6px; padding: 20px 16px 16px; border: 1px solid var(--line); border-radius: 16px; background: radial-gradient(120% 90% at 50% 0%, rgba(147, 128, 228, 0.18), transparent 70%), rgba(255, 255, 255, 0.03); text-align: center; }
+.orb { width: 84px; height: 84px; margin: 4px auto 14px; border-radius: 50%; background: radial-gradient(circle at 36% 34%, #fff8e2, #f1deae 42%, rgba(241, 222, 174, 0) 72%); opacity: 0.75; transform: scale(0.92); }
+.player.playing .orb { animation: breathe 8s ease-in-out infinite; }
+@keyframes breathe { 0%, 100% { transform: scale(0.9); opacity: 0.7; } 50% { transform: scale(1.2); opacity: 1; } }
+.pline { margin: 0 auto 14px !important; min-height: 4.4em; max-width: 34ch; font: 500 1.3rem/1.35 var(--font-display) !important; color: #fff !important; display: flex; align-items: center; justify-content: center; }
+.pline.fade { animation: fadein 1.4s ease; }
+@keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+.pdots { display: flex; justify-content: center; gap: 6px; margin-bottom: 14px; }
+.pdots i { width: 6px; height: 6px; border-radius: 50%; background: rgba(190, 175, 240, 0.28); }
+.pdots i.seen { background: var(--lav); }
+.pdots i.now { background: var(--gold); box-shadow: 0 0 8px var(--gold); }
+.pctl { display: flex; justify-content: center; gap: 8px; }
+.pbtn { min-height: 40px; min-width: 70px; padding: 8px 16px; border: 1px solid var(--line); border-radius: 999px; background: transparent; cursor: pointer; font: 500 11px/1 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); }
+.pbtn.main { border-color: var(--gold); color: var(--gold); min-width: 96px; }
+.pbtn:hover { border-color: var(--gold); }
+.pbtn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+/* ---------- toast ---------- */
+.toast { position: absolute; z-index: 12; left: 50%; bottom: 92px; transform: translate(-50%, 12px); max-width: min(92vw, 420px); padding: 11px 18px; border-radius: 999px; background: rgba(28, 24, 78, 0.96); border: 1px solid rgba(241, 222, 174, 0.45); box-shadow: 0 0 24px rgba(241, 222, 174, 0.2); color: var(--gold); font: 500 13px/1.35 var(--font-body); text-align: center; opacity: 0; pointer-events: none; transition: opacity 0.4s, transform 0.4s; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- views ---------- */
+.view { position: absolute; inset: 0; z-index: 4; display: none; overflow-y: auto; padding: 84px max(24px, env(safe-area-inset-right, 0px)) 120px max(24px, env(safe-area-inset-left, 0px)); background: linear-gradient(180deg, rgba(10, 12, 40, 0.82), rgba(16, 13, 52, 0.9)); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.view.open { display: block; animation: fadein 0.5s ease; }
+.vwrap { max-width: 1020px; margin: 0 auto; }
+.vhead { margin-bottom: 26px; }
+.vhead h2 { margin: 0; font: 500 clamp(2.4rem, 5vw, 3.4rem)/1.05 var(--font-display); color: #fff; }
+.vhead p { margin: 8px 0 0; max-width: 60ch; font-size: 15px; line-height: 1.55; color: #bdb7e2; }
+.fine { margin: 8px 0 0; font-size: 12.5px; line-height: 1.55; color: var(--muted); }
+.empty { padding: 18px; border: 1px dashed rgba(200, 185, 245, 0.28); border-radius: 12px; color: var(--muted); font-size: 14px; line-height: 1.5; }
+
+/* today */
+.todaytop { display: flex; flex-wrap: wrap; align-items: center; gap: 22px; margin-bottom: 28px; }
+.ringwrap { line-height: 0; }
+.todaymsg { flex: 1; min-width: 240px; display: flex; flex-direction: column; gap: 12px; }
+.ringmsg { margin: 0; font: italic 500 1.5rem/1.3 var(--font-display); color: var(--gold); }
+.stepbox { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: rgba(255, 255, 255, 0.04); font-size: 14px; }
+.stepbox strong { font: 500 1.2rem/1.2 var(--font-display); }
+.stepbtns { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
+.periods { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: start; }
+.period { min-width: 0; padding: 18px 18px 8px; border: 1px solid var(--line); border-radius: 18px; background: rgba(14, 14, 50, 0.5); }
+.phead { display: flex; align-items: center; gap: 14px; padding-bottom: 12px; }
+.picon { color: var(--gold); line-height: 0; filter: drop-shadow(0 0 8px rgba(241, 222, 174, 0.45)); }
+.phead h3 { margin: 0; font: 500 1.6rem/1.1 var(--font-display); }
+.phead p { margin: 2px 0 0; font: 400 10.5px/1.3 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.item { padding: 14px 0; border-top: 1px solid var(--line); }
+.irow { display: flex; align-items: flex-start; gap: 12px; }
+.ititle { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.ititle strong { font: 500 14.5px/1.35 var(--font-body); }
+.ih { font-size: 12.5px; line-height: 1.45; color: var(--muted); }
+.imark, .chk { flex: none; width: 24px; height: 24px; margin-top: 1px; border-radius: 50%; border: 1.5px solid var(--muted); background: transparent; padding: 0; display: grid; place-items: center; }
+.chk { cursor: pointer; }
+.chk:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.item.done .imark, .chk[aria-pressed="true"] { border-color: var(--gold); background: var(--gold); box-shadow: 0 0 10px rgba(241, 222, 174, 0.55); }
+.item.done .imark::after, .chk[aria-pressed="true"]::after { content: ""; width: 5px; height: 10px; border: solid #3a2a08; border-width: 0 2px 2px 0; transform: translateY(-1px) rotate(45deg); }
+.item .field { margin-top: 10px; min-height: 64px; }
+.iextra { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 0 0 36px; }
+.durs { display: flex; align-items: center; gap: 6px; font: 400 10.5px/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.durs .chip { min-height: 32px; padding: 4px 10px; font-size: 12px; }
+.pholder { margin-top: 12px; }
+.counter { flex: none; display: flex; align-items: center; gap: 6px; }
+.counter .num { min-width: 22px; text-align: center; font: 500 1.3rem/1 var(--font-display); color: var(--gold); }
+.tap, .tapm { min-width: 44px; height: 40px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255, 255, 255, 0.05); cursor: pointer; font: 500 13px/1 var(--font-mono); }
+.tap { border-color: rgba(241, 222, 174, 0.5); color: var(--gold); }
+.tapm { min-width: 36px; color: var(--muted); }
+.tap:hover { background: rgba(241, 222, 174, 0.12); }
+.tap:focus-visible, .tapm:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+/* studio */
+.sgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 16px; }
+.scard { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 22px 14px 18px; border: 1px solid var(--line); border-radius: 20px; background: rgba(14, 14, 50, 0.5); cursor: pointer; text-align: center; transition: border-color 0.3s, transform 0.3s; }
+.scard:hover { border-color: var(--c); transform: translateY(-3px); }
+.scard:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.sorb { width: 58px; height: 58px; border-radius: 50%; background: radial-gradient(circle at 36% 32%, #fff, var(--c) 40%, transparent 72%); box-shadow: 0 0 28px color-mix(in srgb, var(--c) 55%, transparent); animation: float 9s ease-in-out infinite alternate; }
+.st { font: 500 1.2rem/1.2 var(--font-display); color: #fff; text-wrap: balance; }
+.sc { font: 400 10.5px/1.3 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.session { max-width: 680px; }
+.back { margin-bottom: 14px; }
+.sh { margin: 0; font: 500 clamp(1.8rem, 4vw, 2.4rem)/1.1 var(--font-display); color: color-mix(in srgb, var(--c) 40%, #fff); text-wrap: balance; }
+.sintro { margin: 8px 0 16px; font-size: 15px; line-height: 1.55; color: #cdc8ee; }
+.sq { margin: 26px 0 0; font: 500 10.5px/1.3 var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+.srow2 { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 14px; }
+
+/* journal */
+.jtabs { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 999px; margin-bottom: 20px; }
+.jt { min-height: 38px; padding: 0 20px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); cursor: pointer; font: 500 11.5px/1 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; }
+.jt.on { background: rgba(241, 222, 174, 0.12); color: var(--gold); }
+.jt:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
+.jbody { max-width: 720px; }
+.jprompt { margin: 6px 0 0; font: 500 clamp(1.7rem, 4vw, 2.3rem)/1.2 var(--font-display); color: #fff; text-wrap: balance; }
+.jtools { margin: 12px 0 14px; }
+.field.journal { min-height: 220px; padding: 16px 18px; font-size: 15.5px; line-height: 1.75; background: repeating-linear-gradient(transparent 0, transparent 26px, rgba(190, 175, 240, 0.09) 26px, rgba(190, 175, 240, 0.09) 27px), rgba(255, 255, 255, 0.04); }
+.pchips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.jtoday { margin-top: 8px; }
+.dayhead { margin: 26px 0 10px; font: 500 1.3rem/1.2 var(--font-display); color: var(--gold); }
+.entry { position: relative; margin-top: 12px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: rgba(255, 255, 255, 0.04); }
+.entry h4 { margin: 6px 0 6px; font: 500 1.2rem/1.3 var(--font-display); color: #fff; }
+.entry p { margin: 0; white-space: pre-wrap; font-size: 14.5px; line-height: 1.6; color: #d4cfee; }
+.emeta { display: flex; justify-content: space-between; gap: 10px; font: 400 10.5px/1.3 var(--font-mono); letter-spacing: 0.06em; color: var(--muted); }
+.etag { text-transform: uppercase; letter-spacing: 0.12em; color: var(--lav); }
+.entry.lesson .etag { color: var(--pale); }
+.entry.studio .etag { color: var(--pink); }
+.del { margin-top: 10px; padding: 6px 0; min-height: 32px; border: 0; background: none; color: var(--muted); font: 400 11px/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.del:hover { color: var(--pink); }
+
+/* progress */
+.stats { display: flex; flex-wrap: wrap; gap: 0; }
+.stat { flex: 1 1 140px; display: flex; flex-direction: column; gap: 4px; padding: 6px 20px 6px 0; margin-right: 20px; border-right: 1px solid var(--line); }
+.stat:last-child { border-right: 0; }
+.stat strong { font: 500 2.4rem/1 var(--font-display); color: var(--gold); text-shadow: 0 0 18px rgba(241, 222, 174, 0.3); }
+.stat span { font: 400 10.5px/1.3 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.psub { margin: 34px 0 12px; font: 500 1.7rem/1.1 var(--font-display); }
+.strip { display: flex; gap: 6px; flex-wrap: wrap; }
+.day { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 34px; }
+.day i { width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--line); }
+.day span { font: 400 10px/1 var(--font-mono); color: var(--muted); }
+.day.l1 i { background: rgba(185, 174, 232, 0.4); border-color: var(--lav); }
+.day.l2 i { background: rgba(241, 222, 174, 0.55); border-color: var(--gold); box-shadow: 0 0 8px rgba(241, 222, 174, 0.35); }
+.day.l3 i { background: var(--gold); border-color: var(--gold); box-shadow: 0 0 14px rgba(241, 222, 174, 0.7); }
+.day.today i { outline: 1.5px solid var(--lav); outline-offset: 3px; }
+.crows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 22px; }
+.crow { display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 8px 4px; border: 0; border-bottom: 1px solid var(--line); background: none; cursor: pointer; text-align: left; }
+.crow:hover .cn { color: #fff; }
+.crow:focus-visible { outline: 2px solid var(--c); outline-offset: 2px; border-radius: 6px; }
+.cn { flex: 1; min-width: 0; font-size: 14px; color: #d8d4f3; }
+.glyphs { display: flex; gap: 5px; }
+.g { width: 14px; text-align: center; font: normal 14px/1 var(--font-sym); color: var(--c); opacity: 0.3; }
+.g::before { content: "\2726"; }
+.g.lit { opacity: 1; color: #fff3cf; text-shadow: 0 0 10px var(--c), 0 0 18px var(--c); }
+.cc { min-width: 30px; text-align: right; font: 400 11px/1 var(--font-mono); color: var(--gold); }
+.wk { margin: 18px 0 8px; font: 500 10.5px/1.3 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.prow { display: flex; flex-wrap: wrap; gap: 8px; }
+.pd { width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 50%; background: transparent; cursor: pointer; font: 500 12px/1 var(--font-mono); color: var(--muted); }
+.pd:hover { border-color: var(--gold); color: #fff; }
+.pd.done { background: rgba(241, 222, 174, 0.85); border-color: var(--gold); color: #3a2a08; box-shadow: 0 0 14px rgba(241, 222, 174, 0.5); }
+.pd.now { border-color: var(--gold); color: var(--gold); }
+.pd.done.now { color: #3a2a08; }
+.pd.sel { outline: 2px solid var(--lav); outline-offset: 3px; }
+.pd:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.pdetail { margin-top: 18px; max-width: 640px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: rgba(255, 255, 255, 0.04); }
+.pdetail h4 { margin: 6px 0 6px; font: 500 1.5rem/1.2 var(--font-display); }
+.pdetail p { margin: 0 0 12px; font-size: 14.5px; line-height: 1.6; color: #d4cfee; }
+.pdetail .stepbtns { margin-left: 0; }
+
+/* ---------- small screens ---------- */
+@media (max-width: 1000px) {
+  .periods { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 719px) {
+  .label { font-size: 11.5px; --lw: 104px; }
+  .top { padding-top: 16px; }
+  .wordmark { font-size: 13px; }
+  .tagline { font-size: 9.5px; }
+  .moon { width: 38px; height: 38px; top: 12px; }
+  .hint { bottom: calc(var(--navh) + env(safe-area-inset-bottom, 0px) + 10px); font-size: 10.5px; }
+  .mapctl { bottom: calc(var(--navh) + env(safe-area-inset-bottom, 0px) + 50px); left: max(12px, env(safe-area-inset-left, 0px)); gap: 6px; }
+  .mapctl button { width: 38px; height: 38px; }
+  .nav { left: 0; right: 0; bottom: 0; transform: none; border-radius: 0; border-width: 1px 0 0; justify-content: space-around; padding: 4px max(4px, env(safe-area-inset-right, 0px)) env(safe-area-inset-bottom, 0px) max(4px, env(safe-area-inset-left, 0px)); transition: none; }
+  .nav button { flex: 1; min-width: 0; flex-direction: column; gap: 4px; justify-content: center; padding: 0 2px; min-height: 50px; font-size: 9.5px; letter-spacing: 0.06em; }
+  .stage.open { --pw: 0px; }
+  .panel { top: auto; left: 0; width: auto; max-height: 60%; bottom: calc(var(--navh) + env(safe-area-inset-bottom, 0px)); padding: 18px max(20px, env(safe-area-inset-right, 0px)) 24px max(20px, env(safe-area-inset-left, 0px)); border-left: 0; border-top: 1px solid var(--line); border-radius: 18px 18px 0 0; transform: translateY(110%); }
+  .panel.open { transform: none; }
+  .panel h2 { margin-top: 8px; font-size: 2rem; }
+  .orn { margin-top: 8px; }
+  .blurb { margin-top: 8px; font-size: 14px; }
+  .sub { margin-top: 16px; }
+  .tip { width: 210px; }
+  .toast { bottom: calc(var(--navh) + env(safe-area-inset-bottom, 0px) + 14px); }
+  .view { padding: 70px max(16px, env(safe-area-inset-right, 0px)) calc(var(--navh) + env(safe-area-inset-bottom, 0px) + 30px) max(16px, env(safe-area-inset-left, 0px)); }
+  .vhead h2 { font-size: 2.3rem; }
+  .crows { grid-template-columns: minmax(0, 1fr); }
+  .stat { flex-basis: 40%; border-right: 0; margin-right: 0; padding-bottom: 14px; }
+  .stepbtns { margin-left: 0; }
+  .pd { width: 40px; height: 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .neb, .moon, .tw, .sorb, .player.playing .orb, .pline.fade, .view.open { animation: none; }
+  .panel, .panel.open, .label, .hint, .toast, .tip, .nav, .scard { transition: none; }
+}
+
+/* ---------- the pause ---------- */
+.pausebtn { position: absolute; z-index: 7; right: calc(var(--pw) + 24px); bottom: 24px; display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 20px 0 16px; border-radius: 999px; border: 1px solid rgba(241, 222, 174, 0.6); background: radial-gradient(120% 140% at 30% 20%, rgba(241, 222, 174, 0.22), transparent 70%), var(--glass); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: var(--gold); cursor: pointer; font: 500 12px/1 var(--font-mono); letter-spacing: 0.16em; text-transform: uppercase; box-shadow: 0 0 22px rgba(241, 222, 174, 0.28); animation: pglow 6s ease-in-out infinite alternate; transition: right 0.55s cubic-bezier(0.22, 0.8, 0.2, 1); -webkit-tap-highlight-color: transparent; }
+.pausebtn:hover { color: #fff; box-shadow: 0 0 30px rgba(241, 222, 174, 0.5); }
+.pausebtn:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.pi { display: flex; gap: 4px; }
+.pi i { width: 3.5px; height: 15px; border-radius: 2px; background: currentColor; }
+@keyframes pglow { from { box-shadow: 0 0 14px rgba(241, 222, 174, 0.2); } to { box-shadow: 0 0 30px rgba(241, 222, 174, 0.45); } }
+.pausenow { margin-top: 14px; }
+.pause[hidden] { display: none; }
+.pause { position: absolute; inset: 0; z-index: 10; display: flex; flex-direction: column; padding: max(18px, env(safe-area-inset-top, 0px)) max(22px, env(safe-area-inset-right, 0px)) max(22px, env(safe-area-inset-bottom, 0px)) max(22px, env(safe-area-inset-left, 0px)); background: radial-gradient(60% 50% at 50% 38%, rgba(125, 105, 220, 0.38), transparent 72%), radial-gradient(40% 40% at 80% 90%, rgba(214, 140, 190, 0.2), transparent 70%), linear-gradient(180deg, #080b2a 0%, #14104a 100%); animation: fadein 0.6s ease; }
+.ptop { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.plabel { font: 600 13px/1 var(--font-display); letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); }
+.pdots2 { display: flex; gap: 8px; }
+.pdots2 i { width: 7px; height: 7px; border-radius: 50%; background: rgba(190, 175, 240, 0.28); }
+.pdots2 i.seen { background: var(--lav); }
+.pdots2 i.now { background: var(--gold); box-shadow: 0 0 9px var(--gold); }
+.pclose { width: 44px; height: 44px; margin-right: -8px; display: grid; place-items: center; border: 0; border-radius: 50%; background: transparent; color: var(--muted); cursor: pointer; }
+.pclose:hover { color: #fff; background: rgba(255, 255, 255, 0.07); }
+.pclose:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.pbody { flex: 1; width: 100%; max-width: 560px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; overflow-y: auto; padding: 12px 0; }
+.ph2 { margin: 0; font: 500 clamp(2.6rem, 8vw, 4.2rem)/1.05 var(--font-display); color: #fff; text-wrap: balance; outline: none; }
+.pp { margin: 0; max-width: 40ch; font-size: 16px; line-height: 1.6; color: #cfcaf0; }
+.porb { width: 150px; height: 150px; margin: 14px 0 6px; border-radius: 50%; background: radial-gradient(circle at 36% 34%, #fff8e2, #f1deae 40%, rgba(241, 222, 174, 0) 72%); box-shadow: 0 0 60px rgba(241, 222, 174, 0.35); animation: pbreath 10s ease-in-out 3 forwards; }
+@keyframes pbreath { 0% { transform: scale(0.72); opacity: 0.65; } 40% { transform: scale(1.22); opacity: 1; } 100% { transform: scale(0.72); opacity: 0.65; } }
+.pcue { margin: 0; min-height: 1.4em; font: italic 500 clamp(1.7rem, 5vw, 2.2rem)/1.2 var(--font-display); color: var(--gold); }
+.pcount { margin: 0; font: 400 11px/1.3 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.psum { margin: 0; font: italic 500 1.3rem/1.4 var(--font-display); color: var(--gold); }
+.pchips2 { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 480px; }
+.pchips2 .chip { min-height: 44px; padding: 8px 18px; font-size: 14px; }
+.pbody .field { max-width: 480px; text-align: left; }
+.pfoot { display: flex; justify-content: center; gap: 12px; padding-top: 6px; }
+.pfoot .btn.pulse { animation: pglow 2.4s ease-in-out infinite alternate; }
+
+@media (max-width: 719px) {
+  .pausebtn { right: max(12px, env(safe-area-inset-right, 0px)); top: 58px; bottom: auto; width: 48px; height: 48px; min-height: 0; padding: 0; justify-content: center; transition: none; }
+  .pausebtn .pl { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pausebtn, .porb, .pause, .pfoot .btn.pulse { animation: none; }
+  .pausebtn { transition: none; }
+}
+
+</style>
+
+</head>
+<body>
+<main class="stage" id="stage">
+  <div class="neb a" aria-hidden="true"></div>
+  <div class="neb b" aria-hidden="true"></div>
+  <div class="neb c" aria-hidden="true"></div>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <header class="top">
+    <h1 class="wordmark">The Mindverse</h1>
+    <p class="tagline">Mental fitness training system</p>
+  </header>
+
+  <div class="moon" aria-hidden="true">
+    <svg viewBox="0 0 64 64" focusable="false">
+      <defs>
+        <mask id="cmask"><rect width="64" height="64" fill="#fff"/><circle cx="41" cy="26" r="22" fill="#000"/></mask>
+        <radialGradient id="cgrad" cx="30%" cy="40%" r="80%"><stop offset="0" stop-color="#fff6dc"/><stop offset="1" stop-color="#e3c78c"/></radialGradient>
+      </defs>
+      <circle cx="30" cy="34" r="22" fill="url(#cgrad)" mask="url(#cmask)"/>
+      <g transform="translate(53 11)"><path class="tw" fill="#f6e6bb" d="M0 -6Q.8 -.8 6 0Q.8 .8 0 6Q-.8 .8 -6 0Q-.8 -.8 0 -6Z"/></g>
+      <g transform="translate(46 24) scale(.55)"><path class="tw tw2" fill="#f6e6bb" d="M0 -6Q.8 -.8 6 0Q.8 .8 0 6Q-.8 .8 -6 0Q-.8 -.8 0 -6Z"/></g>
+      <g transform="translate(12 10) scale(.5)"><path class="tw" fill="#f6e6bb" d="M0 -6Q.8 -.8 6 0Q.8 .8 0 6Q-.8 .8 -6 0Q-.8 -.8 0 -6Z"/></g>
+    </svg>
+  </div>
+
+  <div class="labels" id="labels">
+    <button class="me-btn" id="me-btn" type="button" aria-label="Open ME, the centre of the map">ME</button>
+  </div>
+
+  <div class="mapctl" role="group" aria-label="Map view controls">
+    <button type="button" id="z-in" aria-label="Zoom in"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M9 3v12M3 9h12"/></svg></button>
+    <button type="button" id="z-out" aria-label="Zoom out"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 9h12"/></svg></button>
+    <button type="button" id="z-home" aria-label="Return to the central map" title="Return to the central map"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="9" r="2.4" fill="currentColor"/><circle cx="9" cy="9" r="6.2"/></svg></button>
+  </div>
+
+  <p class="hint">
+    <span class="hint-fine">Hover a star to read about it. Click to open the lesson. Scroll to zoom, drag to explore.</span>
+    <span class="hint-touch">Tap a star to open its lesson. Pinch to zoom, drag to explore.</span>
+  </p>
+
+  <div class="tip" id="tip" role="tooltip"></div>
+
+  <section class="view" id="view" aria-live="polite"></section>
+
+  <aside class="panel" id="panel" aria-label="Details" inert>
+    <button class="close" id="p-close" type="button" aria-label="Close panel">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 4l10 10M14 4L4 14"/></svg>
+    </button>
+    <div class="p-body" id="p-body"></div>
+  </aside>
+
+  <nav class="nav" id="nav" aria-label="Sections"></nav>
+  <button class="pausebtn" id="pausebtn" type="button" aria-label="Take a pause" title="Take a pause (P)"><span class="pi" aria-hidden="true"><i></i><i></i></span><span class="pl">Pause</span></button>
+  <div class="pause" id="pause" role="dialog" aria-modal="true" aria-label="The pause" hidden></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</main>
+
+<script>
+/* js/util.js */
+/* Shared helpers: storage, dates, DOM builder, moon icons, toast. */
+window.MV = window.MV || {};
+(function (MV) {
+  'use strict';
+
+  var mem = {};
+  MV.store = {
+    get: function (k, d) {
+      try {
+        var v = localStorage.getItem(k);
+        if (v !== null) return JSON.parse(v);
+      } catch (e) {}
+      return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : d;
+    },
+    set: function (k, v) {
+      mem[k] = v;
+      try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {}
+    }
+  };
+
+  var listeners = {};
+  MV.on = function (n, f) { (listeners[n] = listeners[n] || []).push(f); };
+  MV.emit = function (n, a) { (listeners[n] || []).forEach(function (f) { f(a); }); };
+
+  MV.debounce = function (fn, ms) {
+    var h = null;
+    return function () {
+      var a = arguments, c = this;
+      clearTimeout(h);
+      h = setTimeout(function () { fn.apply(c, a); }, ms);
+    };
+  };
+
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+  MV.dkey = function (d) {
+    d = d || new Date();
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  };
+  MV.today = function () { return MV.dkey(new Date()); };
+  MV.parse = function (k) { var p = k.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); };
+  MV.addDays = function (k, n) { var d = MV.parse(k); d.setDate(d.getDate() + n); return MV.dkey(d); };
+  MV.diffDays = function (a, b) { return Math.round((MV.parse(b) - MV.parse(a)) / 86400000); };
+  MV.fmt = function (k, opt) {
+    return MV.parse(k).toLocaleDateString('en-GB', opt || { weekday: 'long', day: 'numeric', month: 'long' });
+  };
+
+  /* el('div', {class:'x', text:'hi', onclick:fn}, [child, 'text']) */
+  MV.el = function (tag, attrs, kids) {
+    var e = document.createElement(tag);
+    if (attrs) {
+      Object.keys(attrs).forEach(function (k) {
+        var v = attrs[k];
+        if (v === null || v === undefined || v === false) return;
+        if (k === 'class') e.className = v;
+        else if (k === 'text') e.textContent = v;
+        else if (k === 'style') e.style.cssText = v;
+        else if (k.slice(0, 2) === 'on') e.addEventListener(k.slice(2), v);
+        else e.setAttribute(k, v === true ? '' : v);
+      });
+    }
+    (kids || []).forEach(function (c) {
+      if (c === null || c === undefined || c === false) return;
+      e.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
+    });
+    return e;
+  };
+
+  /* Moon phase icon, i = 0..7 (new to waning crescent). Static SVG string. */
+  MV.moon = function (i, size) {
+    var TAU = Math.PI * 2, f = i / 8, d = '';
+    var rx = Math.max(0.01, 8.5 * Math.abs(Math.cos(TAU * f)));
+    if (i === 4) {
+      d = 'M12 3.5a8.5 8.5 0 1 1 0 17a8.5 8.5 0 1 1 0-17z';
+    } else if (i > 0 && f < 0.5) {
+      d = 'M12 3.5A8.5 8.5 0 0 1 12 20.5A' + rx.toFixed(2) + ' 8.5 0 0 ' + (f < 0.25 ? 0 : 1) + ' 12 3.5Z';
+    } else if (i > 4) {
+      d = 'M12 20.5A8.5 8.5 0 0 1 12 3.5A' + rx.toFixed(2) + ' 8.5 0 0 ' + (f < 0.75 ? 1 : 0) + ' 12 20.5Z';
+    }
+    return '<svg viewBox="0 0 24 24" width="' + size + '" height="' + size + '" aria-hidden="true" focusable="false">' +
+      '<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="1"/>' +
+      (d ? '<path d="' + d + '" fill="currentColor"/>' : '') + '</svg>';
+  };
+
+  var toastTimer = null;
+  MV.toast = function (msg) {
+    var t = document.getElementById('toast');
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('show'); }, 3600);
+  };
+
+  /* Shared UI state for the map and the panel. */
+  MV.S = { sel: null, star: null, hover: null, hoverStar: null, view: 'map' };
+})(window.MV);
+
+</script>
+<script>
+/* js/content.js */
+/* Constellations, all 48 topics, and the links between related topics. */
+window.MV = window.MV || {};
+(function (MV) {
+  'use strict';
+
+  /* Map geometry and colour. Star names come from TOPICS below. */
+  MV.CONS = [
+    { name: 'Confidence', color: '#ff9fb2',
+      blurb: 'Trust yourself, speak up, and stop managing what other people think of you.',
+      pts: [[-.9,.5],[-.5,-.5],[0,.1],[.5,-.7],[.9,.4],[.1,.85]],
+      edges: [[0,1],[1,2],[2,3],[3,4],[2,5]] },
+    { name: 'Discipline', color: '#7aa8ff',
+      blurb: 'Do what you said you would do, especially on the days you do not feel like it.',
+      pts: [[-.8,-.8],[-.4,-.3],[0,.1],[.4,.5],[.8,.9],[.5,-.6]],
+      edges: [[0,1],[1,2],[2,3],[3,4],[1,5]] },
+    { name: 'Visualisation', color: '#b79dff',
+      blurb: 'Rehearse the person you are becoming, and the moments that matter, before they arrive.',
+      pts: [[0,-.9],[.85,0],[0,.9],[-.85,0],[0,0],[.35,-.4]],
+      edges: [[0,1],[1,2],[2,3],[3,0],[3,4],[4,1],[4,5]] },
+    { name: 'Emotional Control', color: '#86e4d6',
+      blurb: 'Notice what you feel, take a breath, and choose how you respond.',
+      pts: [[-1,.2],[-.5,-.45],[0,.3],[.5,-.35],[1,.3],[.2,.9]],
+      edges: [[0,1],[1,2],[2,3],[3,4],[2,5]] },
+    { name: 'Happiness and Gratitude', color: '#f6dc94',
+      blurb: 'Build the habit of noticing what is good, and actually enjoying it.',
+      pts: [[0,0],[0,-.95],[.9,-.25],[.55,.8],[-.55,.8],[-.9,-.25]],
+      edges: [[0,1],[0,2],[0,3],[0,4],[0,5],[1,2],[5,1]] },
+    { name: 'Self-Talk', color: '#f2a6d4',
+      blurb: 'Turn the voice in your head from a critic into a coach.',
+      pts: [[-.9,-.6],[.9,-.6],[.9,.25],[.1,.25],[-.45,.9],[-.9,.25]],
+      edges: [[0,1],[1,2],[2,3],[3,4],[3,5],[5,0]] },
+    { name: 'Self-Awareness and Metacognition', color: '#c9bff5',
+      blurb: 'Watch your own thinking so you can steer it.',
+      pts: [[0,0],[.4,-.35],[.8,.1],[.35,.7],[-.4,.55],[-.8,-.35]],
+      edges: [[0,1],[1,2],[2,3],[3,4],[4,5]] },
+    { name: 'Mental Resilience and Pressure', color: '#b9e6ff',
+      blurb: 'Get comfortable with discomfort, uncertainty and high stakes.',
+      pts: [[-1,.7],[-.4,-.2],[.1,-.9],[.6,-.1],[1,.7],[0,.7]],
+      edges: [[0,1],[1,2],[2,3],[3,4],[1,5],[3,5]] }
+  ];
+
+  /* n name, d hover description, u understand, w why it matters,
+     t technique steps (last may start with "Example:"), q questions,
+     v three guided visualisation lines, a real-world challenge. */
+  MV.TOPICS = [
+    /* 0 Confidence */
+    [
+      { n: `Self-belief`, d: `The quiet trust that you can work things out.`,
+        u: `Self-belief is not feeling certain. It is trusting that whatever happens, you will find a way to handle it. It grows from evidence, so every time you try something hard and cope, the belief gets a little more solid.`,
+        w: `It decides whether you apply for the role, start the conversation or try the workout. People with steady self-belief still feel fear. They just stop letting it make the decisions.`,
+        t: [`Keep a proof list. Write down three times you handled something you doubted you could.`, `Swap "I can't do this" for "I can't do this yet", then name one small next step.`, `Example: Before a hard task, read your proof list aloud, then do the first five minutes.`],
+        q: [`What is something I once doubted I could do, and did anyway?`, `Where do I wait to feel ready before I act?`, `What would I try this month if I trusted myself a bit more?`],
+        v: [`Remember a moment when you handled something difficult. Notice how your body felt.`, `Now picture a challenge coming up. See yourself walking into it with that same steadiness.`, `Watch yourself take the first step. Notice you do not need to feel perfect.`],
+        a: `Do one thing today that you have been postponing because you doubted yourself. Keep it small and finish it.` },
+      { n: `Body language`, d: `How you stand changes how you feel.`,
+        u: `Your body and mind talk to each other. Slumped shoulders and a lowered gaze tell your brain that things are not safe. An open, steady posture tells it the opposite.`,
+        w: `Walking into a meeting, a party or a hard conversation, your posture shapes how you feel and how others read you.`,
+        t: [`Stand tall with your shoulders back and chin level, then breathe out slowly.`, `Take up a normal amount of space. Uncross your arms and keep your hands visible.`, `Example: Before a call, stand for one minute with your feet planted and breathe low into your belly.`],
+        q: [`How do I usually hold my body when I feel unsure?`, `When did I last feel physically confident, and what was I doing?`, `What small posture change could I make every day?`],
+        v: [`See yourself walking into a room with your head level and your shoulders relaxed.`, `Feel your feet on the floor and your breath settle low in your belly.`, `Notice people noticing your calm, and notice that you are comfortable being seen.`],
+        a: `Set three phone reminders today. Each time one goes off, reset your posture and take one slow breath.` },
+      { n: `Keeping promises to yourself`, d: `Self-trust is built one kept promise at a time.`,
+        u: `Every time you tell yourself you will do something and then do it, you add to a quiet account of trust. Every time you break one, you take something out.`,
+        w: `Confidence is mostly self-trust. If you keep your word to yourself on small things, big things start to feel possible.`,
+        t: [`Make promises small enough that you cannot fail, like five minutes or one page.`, `Say the promise out loud or write it down, with a time attached.`, `Example: "At 7pm I will put on my trainers." Then do only that, and count it as a win.`],
+        q: [`Which promises to myself do I break most often?`, `What would I trust myself with if I kept my word more often?`, `Which promise is too big and needs shrinking?`],
+        v: [`See yourself making a small promise and keeping it, even though you feel like skipping it.`, `Feel the quiet satisfaction of doing what you said you would do.`, `Picture the same person a month from now, who has kept dozens of these small promises.`],
+        a: `Make one tiny promise to yourself for this evening. Write it down and keep it exactly.` },
+      { n: `Speaking up`, d: `Say the thing, kindly and clearly.`,
+        u: `Speaking up means sharing an opinion, a need or a boundary when staying quiet would be easier. It is not about being loud. It is about being honest and calm.`,
+        w: `Staying quiet builds resentment and leaves you unseen. Speaking up, even imperfectly, teaches you that the world does not fall apart when you do.`,
+        t: [`Start with a short, clear sentence like "I see it differently" or "I need a bit more time".`, `Slow down. Lower your pace and finish your sentence, even if your voice shakes.`, `Example: In a group chat or meeting, share one view in the first ten minutes instead of waiting for the end.`],
+        q: [`Where do I stay quiet when I would like to speak?`, `What am I really afraid will happen if I do?`, `What is the smallest way I could practise this today?`],
+        v: [`Picture a moment where you would normally stay silent.`, `See yourself take a breath and say your point in one steady sentence.`, `Notice the room stays calm, and feel the relief of having been honest.`],
+        a: `Share one honest opinion today in a place where you would usually stay quiet.` },
+      { n: `Handling rejection`, d: `A no is information, not a verdict.`,
+        u: `Rejection hurts because we are wired to want belonging. But a no is usually about fit, timing or someone else's situation, not your worth.`,
+        w: `People who fear rejection stop asking, applying and reaching out, which guarantees they never get the yes. Handling it well keeps you moving.`,
+        t: [`Name the feeling ("this stings") and give it a minute before you decide what it means.`, `Ask what you can learn, then separate that from what was out of your hands.`, `Example: After a rejection, send one more application or message within 48 hours.`],
+        q: [`What is the worst rejection I remember, and how did I recover?`, `What did I tell myself it meant about me?`, `What would I ask for if I expected a no and knew I would survive it?`],
+        v: [`Picture receiving a no. Feel the sting rise.`, `Breathe out slowly and watch the feeling peak and then soften.`, `See yourself thanking them, closing the door gently and moving on to the next try.`],
+        a: `Ask for something this week where a no is likely, like a favour, a discount or an opportunity.` },
+      { n: `Other people's opinions`, d: `You can care about people without being run by them.`,
+        u: `Most people think about themselves far more than they think about you. Their opinions are real, but they are not facts about who you are.`,
+        w: `Worrying about judgment shrinks your choices. Loosening it frees you to speak, dress, try and fail in ways that are truer to you.`,
+        t: [`When you worry about what people think, ask "Whose voice is this?"`, `Run the 5-5-5 check: will this matter in five days, five months, five years?`, `Example: Do one small thing in public that feels slightly awkward, like singing along or asking a silly question.`],
+        q: [`Whose opinion do I worry about most, and why?`, `What would I do if nobody was watching or judging?`, `Whose approval am I still waiting for?`],
+        v: [`Picture someone whose judgment you fear, standing in front of you.`, `See their words turn soft, like sounds in another room, and notice you are fine.`, `Imagine acting exactly as you wish, and feel how much lighter you are.`],
+        a: `Do one small thing today that you would usually avoid because of how it might look.` }
+    ],
+    /* 1 Discipline */
+    [
+      { n: `Daily keystones`, d: `One or two habits that make the rest of the day easier.`,
+        u: `A keystone habit is a small, regular action that sets off good changes elsewhere, like a morning walk or a ten minute plan.`,
+        w: `You cannot be perfect at everything. A couple of anchors keep your days steady even when life gets messy.`,
+        t: [`Pick one morning anchor and one evening anchor you could do on your worst day.`, `Attach each one to something you already do, like after brushing your teeth.`, `Example: After coffee, write the three things that matter today.`],
+        q: [`Which habit makes my day better when I do it?`, `What stops me doing it on bad days?`, `How could I make it half as hard?`],
+        v: [`See yourself starting your day with your keystone habit, calm and unhurried.`, `Feel how it sets the tone and how easy the next task feels.`, `Picture the same routine repeating for weeks, quietly changing you.`],
+        a: `Choose one keystone habit and do it at the same time tomorrow. Set a reminder tonight.` },
+      { n: `Starting small`, d: `The first two minutes are the hardest part.`,
+        u: `Starting is harder than continuing. Making the first step very small removes the resistance, and momentum often carries you the rest of the way.`,
+        w: `Waiting to feel like it keeps you stuck. Small starts turn avoidance into progress.`,
+        t: [`Use the two minute rule. Commit to only two minutes.`, `Shrink the task: "write one sentence" or "put on trainers".`, `Example: Open the document and write one line, then decide whether to carry on.`],
+        q: [`What am I avoiding because it feels too big?`, `What is the tiniest first step?`, `What usually happens once I start?`],
+        v: [`Picture the task you avoid, sitting in front of you.`, `See yourself doing only the first tiny step, with no pressure to finish.`, `Notice how momentum builds and how easy it is to continue.`],
+        a: `Pick one task you have been dodging and do it for just two minutes, starting right now.` },
+      { n: `Environment and friction`, d: `Make good choices easy and distractions hard.`,
+        u: `Willpower is limited, so design your surroundings to do some of the work. Add friction to habits you want less of and remove it from habits you want more of.`,
+        w: `Your environment quietly shapes your behaviour all day. Changing it is easier than changing yourself.`,
+        t: [`Put your phone out of reach when you need to focus.`, `Lay out what you need the night before, like gym clothes or a book.`, `Example: Move social media apps off your home screen and log out after each use.`],
+        q: [`Which part of my environment pulls me off track?`, `What could I make easier to start?`, `Who or what around me helps most?`],
+        v: [`See your space arranged so the right action is the obvious one.`, `Feel how calm it is when distractions are out of sight.`, `Picture yourself moving through the day with almost no effort.`],
+        a: `Change one thing in your surroundings today to make a good habit easier or a bad one harder.` },
+      { n: `Delaying gratification`, d: `Choosing what you want most over what you want now.`,
+        u: `Delaying gratification means pausing before an easy reward so you can get a better one later. The urge usually rises and fades within minutes.`,
+        w: `Most goals ask you to pass on small pleasures today. Being comfortable with that wait is a core strength.`,
+        t: [`Name the urge and wait ten minutes before acting on it.`, `Remind yourself of the bigger reward you are protecting.`, `Example: Before buying or snacking, set a ten minute timer and do something else.`],
+        q: [`Which short term pleasure costs me the most?`, `What is the bigger thing I want instead?`, `How does the urge feel when I let it pass?`],
+        v: [`Picture an urge showing up, strong and loud.`, `Watch it like a wave: it rises, peaks and falls.`, `See yourself calm on the other side, proud and ahead.`],
+        a: `The next time you feel a strong urge today, wait ten minutes before deciding.` },
+      { n: `Streaks and recovery`, d: `Never miss twice.`,
+        u: `Everyone slips. What matters is how fast you get back. A missed day is an accident, but a missed week becomes a new habit.`,
+        w: `Perfect streaks break, and many people quit when they do. A recovery rule keeps you going.`,
+        t: [`Follow the never miss twice rule.`, `When you slip, do a smaller version the next day.`, `Example: Missed the gym? Do a ten minute walk tomorrow instead of waiting for the perfect day.`],
+        q: [`What happens in my head when I break a streak?`, `What helps me restart?`, `What small version could I always do?`],
+        v: [`Picture yourself missing a day you had planned.`, `Notice the urge to give up, and gently let it pass.`, `See yourself returning the next day with a smaller step, calm and kind.`],
+        a: `Think of a habit you dropped. Do the smallest version of it today.` },
+      { n: `Identity-based habits`, d: `Become the kind of person who does this.`,
+        u: `Habits stick when they match who you believe you are. Each action is a vote for that identity.`,
+        w: `"I am trying to run" fades. "I am a runner" is much harder to drop.`,
+        t: [`Complete the sentence "I am the kind of person who...".`, `Do one small action today that casts a vote for that identity.`, `Example: A short walk is a vote for "I am someone who looks after myself".`],
+        q: [`Who do I want to become?`, `What would that person do today?`, `Which identity am I accidentally voting for?`],
+        v: [`See the person you are becoming, going about an ordinary day.`, `Notice what they do without drama: small, steady actions.`, `Step into their shoes and do one thing the way they would.`],
+        a: `Write one identity sentence and take one action today that proves it.` }
+    ],
+    /* 2 Visualisation */
+    [
+      { n: `Mental rehearsal`, d: `Practise a moment in your mind before it happens.`,
+        u: `Your brain responds to vivid imagery in a similar way to real experience. Rehearsing a situation prepares you and lowers surprise.`,
+        w: `Athletes and performers use it for a reason. It helps with interviews, conversations and anything you want to go well.`,
+        t: [`Pick a specific moment and see it in detail through your own eyes.`, `Rehearse it going well, then rehearse handling a wobble too.`, `Example: Picture the first 60 seconds of a presentation, step by step.`],
+        q: [`Which event do I want to rehearse?`, `What small details can I picture?`, `How do I want to feel in the moment?`],
+        v: [`Choose a moment coming up and see where you are standing.`, `Notice what you see, hear and feel, as if it is happening now.`, `See yourself handle it calmly and finish feeling proud.`],
+        a: `Spend three minutes rehearsing one event that is coming up this week.` },
+      { n: `Your future self`, d: `Meet the person you are becoming.`,
+        u: `Imagining your future self makes your long term choices feel more real. It gives today's small effort a reason.`,
+        w: `People who feel connected to their future self tend to save, train and plan better.`,
+        t: [`Describe your future self a year from now: how they stand, speak and spend their time.`, `Ask them what they would tell you today.`, `Example: Write a short note from future you to present you.`],
+        q: [`What does my future self do each morning?`, `What would they thank me for doing now?`, `What would they want me to stop?`],
+        v: [`See yourself one year from now, walking towards you, calm and well.`, `Notice their posture and the look in their eyes.`, `Listen to the one thing they want you to know.`],
+        a: `Write three lines from your future self to you, and put them where you will see them.` },
+      { n: `Process over outcome`, d: `Picture the steps, not just the trophy.`,
+        u: `Seeing only the result can feel good but does little. Seeing the steps and the effort is what prepares you to act.`,
+        w: `It keeps you focused on what you control and gets you moving.`,
+        t: [`Imagine the goal, then work backwards to the first step.`, `Visualise yourself doing the boring parts well.`, `Example: See yourself at the desk starting the first paragraph, rather than holding the finished book.`],
+        q: [`What is the first step I can see clearly?`, `Which part of the process do I avoid imagining?`, `What would "enough" effort look like this week?`],
+        v: [`Briefly see the finished goal, then let it go.`, `See the very first step you will take tomorrow.`, `Watch yourself doing the steady, ordinary work with focus and ease.`],
+        a: `Break one goal into three steps and do the first one today.` },
+      { n: `Calm scenes`, d: `A safe place your mind can return to.`,
+        u: `Picturing a calm place helps your body settle. The more detail you add, the stronger the effect.`,
+        w: `It gives you a quick way to come down from stress.`,
+        t: [`Choose a place that feels peaceful, real or imagined.`, `Add detail: colours, sounds, temperature, smells.`, `Example: Picture a quiet beach for 60 seconds before a stressful event.`],
+        q: [`Where do I feel most at ease?`, `Which details make it feel real?`, `When could I use this scene this week?`],
+        v: [`Imagine a place where you feel completely safe and calm.`, `Notice the light, the sounds and the air on your skin.`, `Rest there for a few slow breaths and feel your body soften.`],
+        a: `Spend two minutes in your calm scene today, ideally at a moment when you feel tense.` },
+      { n: `Pre-performance routine`, d: `A short ritual that gets you ready.`,
+        u: `A routine of a few steady actions before something important tells your mind it is time to focus.`,
+        w: `It reduces nerves and gives you something you can control.`,
+        t: [`Pick three steps: a breath, a posture, a phrase.`, `Do them in the same order every time.`, `Example: Breathe in for four, stand tall, say "ready and steady".`],
+        q: [`What helps me feel ready?`, `What do I do that makes things worse?`, `Which three steps could be mine?`],
+        v: [`See yourself just before a big moment.`, `Go through your three steps slowly.`, `Feel your body settle and your focus sharpen as you begin.`],
+        a: `Design a three step routine and use it before your next call, meeting or workout.` },
+      { n: `Vivid detail`, d: `Use all your senses to make it real.`,
+        u: `A faint picture does little. A rich scene using sight, sound, touch and feeling is much more convincing to your brain.`,
+        w: `Vivid detail makes rehearsal more effective and more motivating.`,
+        t: [`Add one detail from each sense.`, `Include how your body feels, not just what you see.`, `Example: Picture a job interview: the chair, the light, the sound of your steady voice.`],
+        q: [`Which sense is easiest for me to imagine?`, `Which one do I tend to skip?`, `Which detail makes a scene feel real?`],
+        v: [`Pick a scene and notice what you can see.`, `Add what you can hear, then what you can feel through your skin.`, `Notice how your body feels and let the scene become clear and warm.`],
+        a: `Pick one daily moment and spend two minutes imagining it in rich detail.` }
+    ],
+    /* 3 Emotional Control */
+    [
+      { n: `Naming what you feel`, d: `Naming an emotion makes it easier to handle.`,
+        u: `Putting a precise word on a feeling calms the part of your brain that reacts and helps the thinking part step in.`,
+        w: `Unnamed feelings leak out as irritability or avoidance. Named feelings can be handled.`,
+        t: [`Pause and ask "What am I feeling?" Aim for a specific word, like disappointed or overwhelmed.`, `Say "I notice I am feeling..." to create a little distance.`, `Example: Swap "I am stressed" for "I am anxious about the deadline and a bit embarrassed".`],
+        q: [`Which emotions do I name easily, and which do I avoid?`, `Where do I feel emotions in my body?`, `What feeling is here right now?`],
+        v: [`Bring to mind a recent moment of strong feeling.`, `Find where it sits in your body and give it a name.`, `Breathe slowly and watch it loosen as it is acknowledged.`],
+        a: `Three times today, stop and name what you feel in one precise word.` },
+      { n: `The pause`, d: `The gap between feeling and reacting.`,
+        u: `Between what happens and how you respond there is a small space. Learning to widen it is the core of emotional control.`,
+        w: `Most regrets come from fast reactions. A short pause gives you a choice.`,
+        t: [`Take one slow breath before you speak or send.`, `Count to five or silently say "pause".`, `Example: When a message irritates you, wait ten minutes before replying.`],
+        q: [`When do I react before I think?`, `What does the pause give me?`, `What would I have done differently with five more seconds?`],
+        v: [`Picture something that normally triggers you.`, `Feel the surge, then take one slow breath.`, `See yourself choosing your response calmly.`],
+        a: `Use a deliberate pause before replying to anything that annoys you today.` },
+      { n: `Reading other people`, d: `Understand what is behind their behaviour.`,
+        u: `Emotional intelligence includes noticing what others feel and need. Behaviour often comes from stress, fear or tiredness.`,
+        w: `It improves your relationships and reduces needless conflict.`,
+        t: [`Listen fully before replying and notice tone and body language.`, `Ask yourself "What might they be feeling?"`, `Example: Say "It sounds like that was frustrating" and see how they respond.`],
+        q: [`Who do I find hard to read?`, `What might be behind their behaviour?`, `How do I show people I understand them?`],
+        v: [`Picture a conversation with someone you find difficult.`, `Imagine what they might be feeling underneath.`, `See yourself responding with calm curiosity.`],
+        a: `Have one conversation today where you listen without interrupting and reflect back what you heard.` },
+      { n: `Calming the body`, d: `Settle your body and the mind follows.`,
+        u: `Emotions show up in the body: a fast heart, a tight chest. Slow breathing and relaxing tense muscles signal safety.`,
+        w: `It is the quickest way to cool down in the moment.`,
+        t: [`Breathe in for four and out for six, five times.`, `Drop your shoulders and unclench your jaw.`, `Example: Press your feet into the floor and breathe out slowly before a hard conversation.`],
+        q: [`Where do I hold tension?`, `What calms me fastest?`, `When could I practise this every day?`],
+        v: [`Notice your breathing and let it slow.`, `Scan from forehead to toes, releasing tension as you go.`, `Rest in a calm, heavy, easy feeling.`],
+        a: `Do five slow breaths now, then again the next time you feel tense.` },
+      { n: `Anger`, d: `Use the energy without being used by it.`,
+        u: `Anger is information. It usually points to a boundary or something that matters. The trick is to feel it without acting from it.`,
+        w: `Unchecked anger harms relationships. Suppressed anger harms you. Handling it well protects both.`,
+        t: [`Step away and let the first wave pass.`, `Ask "What is under this anger?" Often it is hurt, fear or disrespect.`, `Example: Come back later and say "I was upset by X. What I need is Y."`],
+        q: [`What triggers my anger?`, `What is underneath it?`, `How do I want to respond next time?`],
+        v: [`See the situation that makes you angry.`, `Feel the heat rise, then breathe out slowly.`, `Watch yourself speak firmly and calmly.`],
+        a: `When something irritates you today, pause and name which boundary was crossed.` },
+      { n: `Anxiety`, d: `Make room for worry without obeying it.`,
+        u: `Anxiety is your mind trying to protect you from imagined danger. It feels urgent but it is not a prediction.`,
+        w: `Avoiding what scares you makes anxiety grow. Facing it in small steps shrinks it.`,
+        t: [`Label it: "This is anxiety, not danger."`, `Ask "What is in my control right now?"`, `Example: Write the worry, then one action you can take and one thing to let go.`],
+        q: [`What is my mind predicting?`, `What is the evidence for and against it?`, `What would I do if I were not anxious?`],
+        v: [`Notice a worry that is on your mind.`, `See it as a cloud passing across the sky.`, `Breathe and imagine yourself calmly doing the thing anyway.`],
+        a: `Write down one worry, then take one small step towards it today.` }
+    ],
+    /* 4 Happiness and Gratitude */
+    [
+      { n: `Daily gratitude`, d: `Notice what is good, on purpose.`,
+        u: `Gratitude trains your attention. Your mind leans towards problems, so you need to point it at what is working.`,
+        w: `It lifts mood, improves sleep and makes ordinary days richer.`,
+        t: [`Write three specific things you are grateful for each day.`, `Add why each one matters.`, `Example: "My friend's message this morning, because it reminded me I am not alone."`],
+        q: [`What am I taking for granted?`, `Who helped me recently?`, `What small thing made today better?`],
+        v: [`Settle and think of one thing you are grateful for.`, `Feel the warmth in your chest as you picture it.`, `Let the feeling spread through your whole body.`],
+        a: `Write three specific things you are grateful for tonight, and why.` },
+      { n: `Savouring`, d: `Slow down and let good moments land.`,
+        u: `Savouring means paying full attention to a pleasant moment and letting it last. Most of us rush straight past good things.`,
+        w: `It turns ordinary moments into lasting enjoyment.`,
+        t: [`Pause during something pleasant and notice every detail.`, `Share it with someone, or tell yourself what you enjoy about it.`, `Example: Drink your tea slowly with no phone, noticing the warmth and the taste.`],
+        q: [`What do I rush past?`, `Which small pleasure do I love?`, `How could I linger more?`],
+        v: [`Bring to mind a happy moment.`, `Replay it slowly, noticing what you saw, heard and felt.`, `Stay with it for a few breaths and let it fill you.`],
+        a: `Pick one pleasant moment today and give it your full attention for two minutes.` },
+      { n: `Play and joy`, d: `Do things just because they are fun.`,
+        u: `Play is activity done for its own sake. Adults often drop it, but it restores energy and creativity.`,
+        w: `A life with only duty feels flat. Play brings the lightness back.`,
+        t: [`Schedule something enjoyable with no goal attached.`, `Try something you are bad at, just for fun.`, `Example: Dance in the kitchen, bake something silly or wander with no plan.`],
+        q: [`What did I love doing as a child?`, `When did I last lose track of time?`, `What stops me from playing?`],
+        v: [`Picture yourself doing something playful and carefree.`, `Feel your laughter and the lightness in your body.`, `Let that feeling stay as you open your eyes.`],
+        a: `Spend 20 minutes today on something purely for fun.` },
+      { n: `Connection`, d: `Good relationships are the heart of a good life.`,
+        u: `Warm, honest connections are one of the strongest predictors of wellbeing. They grow through small, regular contact.`,
+        w: `Connection protects against stress and gives life meaning.`,
+        t: [`Reach out to someone without a reason.`, `Be fully present when you are with people.`, `Example: Send a message saying "I was thinking of you, hope you are well".`],
+        q: [`Who makes me feel most like myself?`, `Who have I neglected?`, `How can I show up better for people?`],
+        v: [`Picture someone you care about.`, `See yourself giving them your full attention.`, `Feel the warmth between you.`],
+        a: `Contact one person today to say something kind.` },
+      { n: `Meaning`, d: `Know what matters and live a little closer to it.`,
+        u: `Meaning comes from purpose, values and contributing to something bigger than yourself.`,
+        w: `It carries you through hard times and makes effort feel worthwhile.`,
+        t: [`List what you care about most.`, `Ask how today could reflect one of those things.`, `Example: If kindness matters to you, do one deliberate kind act.`],
+        q: [`What do I care about most?`, `When do I feel most alive?`, `What would I regret not doing?`],
+        v: [`Picture yourself living a day that feels meaningful.`, `Notice what you are doing and who is there.`, `Feel the quiet satisfaction of being true to yourself.`],
+        a: `Do one thing today that reflects your values, however small.` },
+      { n: `Enough`, d: `Notice when you have what you need.`,
+        u: `The mind keeps moving the goalposts. Learning to say "this is enough" makes room for contentment alongside ambition.`,
+        w: `Constant comparison and wanting drains joy.`,
+        t: [`Ask "What do I already have that I once wanted?"`, `Limit comparison, like time spent scrolling.`, `Example: At the end of the day, say "Today was enough".`],
+        q: [`What do I keep chasing?`, `Where am I comparing myself?`, `What would enough look like?`],
+        v: [`Picture your life as it is today.`, `Notice the things you once hoped for that are now true.`, `Rest in a feeling of enough.`],
+        a: `Write five things you already have that you once wished for.` }
+    ],
+    /* 5 Self-Talk */
+    [
+      { n: `The inner critic`, d: `The harsh voice that says you are not good enough.`,
+        u: `Most people have a critical voice. It usually began as an attempt to protect you, but it is often unfair and exaggerated.`,
+        w: `Harsh self-talk drains confidence and makes risks feel unsafe.`,
+        t: [`Notice the voice and name it, like "there is my critic".`, `Ask "Would I say this to a friend?"`, `Example: Replace "I am useless" with "That did not go well, and I can learn from it".`],
+        q: [`What does my critic say most often?`, `Whose voice does it sound like?`, `What is it trying to protect me from?`],
+        v: [`Picture your inner critic as a small figure speaking.`, `Thank it for trying to protect you, then ask it to sit down.`, `Feel a calmer, kinder voice stepping forward.`],
+        a: `Catch three critical thoughts today and rewrite each one as a fair one.` },
+      { n: `Reframing`, d: `Find a more useful way to see it.`,
+        u: `Reframing means looking at the same situation from another angle. It is not pretending. It is finding a view that is both honest and helpful.`,
+        w: `It changes how you feel and what you do next.`,
+        t: [`Ask "What else could this mean?"`, `Look for what you can learn or control.`, `Example: Swap "I am nervous" for "I am excited and my body is getting ready".`],
+        q: [`What story am I telling myself?`, `What is another way to see it?`, `Which view helps me act?`],
+        v: [`Picture something that worries you.`, `Look at it from three angles: a friend, a mentor and your future self.`, `Choose the view that helps, and feel your shoulders drop.`],
+        a: `Pick one worry and write three alternative ways to see it.` },
+      { n: `A kinder voice`, d: `Talk to yourself like someone you care about.`,
+        u: `Self-compassion is not weakness. People who treat themselves kindly recover faster and try again.`,
+        w: `It builds resilience and makes it safe to take risks.`,
+        t: [`Use your name or a warm phrase: "It is okay, you are learning".`, `Place a hand on your chest and breathe slowly.`, `Example: After a mistake, say "That was hard. What do I need now?"`],
+        q: [`How would I speak to a friend in my position?`, `What do I need to hear?`, `What changes when I am kind to myself?`],
+        v: [`Picture a younger version of you who is upset.`, `Say what they need to hear, warmly.`, `Feel the comfort as you offer it to yourself.`],
+        a: `Next time you make a mistake, speak to yourself the way you would to a friend.` },
+      { n: `Third-person self-talk`, d: `Coach yourself by name.`,
+        u: `Talking to yourself using your own name creates distance and helps you think more clearly under stress.`,
+        w: `It lowers emotional intensity and helps you advise yourself well.`,
+        t: [`Say "[your name], you can do this".`, `Ask "What does [your name] need right now?"`, `Example: Before a talk, quietly say "[your name], take a breath, you know this".`],
+        q: [`What would I advise a friend in this situation?`, `How does it feel to use my name?`, `When could I use this?`],
+        v: [`Picture a stressful moment.`, `Hear yourself calmly coaching yourself by name.`, `Notice how steady and clear you feel.`],
+        a: `Use your own name in your self-talk once today when you feel pressure.` },
+      { n: `Questions over commands`, d: `Ask yourself instead of ordering yourself.`,
+        u: `Asking "How can I do this?" opens your mind to answers. Commands like "I must" trigger resistance.`,
+        w: `Questions create ideas and ownership. Commands create pressure.`,
+        t: [`Turn "I have to" into "How can I?"`, `Ask "What is one thing I could do now?"`, `Example: Swap "I must stop procrastinating" for "What is the easiest way to begin?"`],
+        q: [`Which "shoulds" weigh on me?`, `Which question would help right now?`, `How does a question feel compared to an order?`],
+        v: [`Picture a task that feels heavy.`, `Ask yourself gently how you could make it easier.`, `See answers arriving, and feel yourself relax.`],
+        a: `Turn three "I should" thoughts today into "How could I...?" questions.` },
+      { n: `Affirmations that hold up`, d: `Say things you can actually believe.`,
+        u: `Affirmations work best when they are believable. Over-the-top claims make your mind argue. Honest ones feel steady.`,
+        w: `Believable statements build a firmer foundation than hype.`,
+        t: [`Use "I am learning to..." or "I am willing to...".`, `Base it on something true about you.`, `Example: "I am getting better at speaking up" rather than "I am the most confident person alive".`],
+        q: [`What can I honestly say about myself?`, `Which statements feel false?`, `What would a believable version be?`],
+        v: [`Say your affirmation slowly in your mind.`, `Notice whether it feels true, and soften it if not.`, `Feel it settle in your body as you repeat it.`],
+        a: `Write two believable affirmations and read them morning and evening.` }
+    ],
+    /* 6 Self-Awareness and Metacognition */
+    [
+      { n: `Noticing thoughts`, d: `Watch your thoughts instead of being swept up.`,
+        u: `You are not your thoughts. Noticing them as events in the mind creates space to choose which ones to follow.`,
+        w: `It is the foundation of every other skill here.`,
+        t: [`Pause and say "I am having the thought that...".`, `Picture thoughts as clouds or passing cars.`, `Example: Spend two minutes noticing thoughts without judging them.`],
+        q: [`Which thoughts repeat most often?`, `Which ones do I believe automatically?`, `How does it feel to watch them?`],
+        v: [`Sit still and watch your mind.`, `Each thought arrives, and you label it "thought" and let it drift.`, `Rest in the quiet space between thoughts.`],
+        a: `Set a two minute timer and simply notice your thoughts without changing them.` },
+      { n: `Your values`, d: `What you stand for guides what you do.`,
+        u: `Values are the qualities you want to live by, like honesty, curiosity or kindness. They are a compass rather than a goal.`,
+        w: `Knowing your values makes decisions clearer and gives you resilience.`,
+        t: [`Choose your top five values from a list.`, `Ask which ones you honoured today.`, `Example: If honesty matters to you, notice one moment you were direct.`],
+        q: [`What do I admire in other people?`, `When did I last act against my values?`, `What would living them look like this week?`],
+        v: [`Picture your best self at their most authentic.`, `See how they treat people and what they choose.`, `Feel the quiet pride of living by your values.`],
+        a: `Write your top three values and one action today that lives them.` },
+      { n: `Triggers and patterns`, d: `Spot what sets you off and how you usually respond.`,
+        u: `Many reactions follow a pattern: trigger, thought, feeling, action. Seeing the pattern lets you interrupt it.`,
+        w: `Patterns repeat until you notice them.`,
+        t: [`Log moments you overreact: what happened, what you thought, what you did.`, `Look for themes after a week.`, `Example: Notice that you snap when tired or hungry, and plan around it.`],
+        q: [`Which situations reliably trigger me?`, `What do I usually do next?`, `What could I do differently?`],
+        v: [`Replay a recent trigger slowly.`, `Notice each step: the event, the thought, the feeling, the action.`, `Rewind and choose a different response at the first sign.`],
+        a: `Note one trigger today and what you thought, felt and did.` },
+      { n: `The weekly review`, d: `A calm look back to learn and reset.`,
+        u: `A weekly review is a short, regular check-in on what went well, what did not and what you want next.`,
+        w: `It turns experience into learning rather than letting weeks blur together.`,
+        t: [`Pick a fixed time each week, like Sunday evening.`, `Ask what went well, what was hard and what to change.`, `Example: Choose one thing to start, stop or continue next week.`],
+        q: [`What am I proud of this week?`, `What drained me?`, `Which one change would help next week?`],
+        v: [`Picture sitting quietly with your week.`, `Look back kindly, noticing wins and lessons.`, `See yourself setting a clear, gentle plan for the week ahead.`],
+        a: `Do a ten minute review of your week and choose one change.` },
+      { n: `Blind spots`, d: `See what you cannot see on your own.`,
+        u: `Everyone has blind spots: patterns others notice and we do not. Asking for honest feedback is the best way to see them.`,
+        w: `Growth depends on information you may not have.`,
+        t: [`Ask a trusted person "What is one thing I could do better?"`, `Listen without defending.`, `Example: Thank them, then reflect on what is true.`],
+        q: [`What might others see that I miss?`, `Who could give me honest feedback?`, `How do I react to feedback?`],
+        v: [`Picture receiving honest feedback calmly.`, `Notice you can listen without defending.`, `Feel the openness and growth that follow.`],
+        a: `Ask someone you trust for one piece of honest feedback.` },
+      { n: `Thinking about thinking`, d: `Step back and watch how your mind works.`,
+        u: `Metacognition is awareness of your own thinking: how you reason, where you jump to conclusions and when you get stuck.`,
+        w: `It lets you correct course and learn faster.`,
+        t: [`Ask "How am I thinking about this?"`, `Check whether you are assuming, predicting or mind reading.`, `Example: Before a decision, ask "What am I assuming here?"`],
+        q: [`How do I usually make decisions?`, `Where do I jump to conclusions?`, `Which thinking habit would I like to change?`],
+        v: [`Imagine floating slightly above your own head.`, `Watch yourself think through a problem.`, `Notice patterns and gently guide your thinking.`],
+        a: `Choose one decision today, write down your reasoning, then check it for assumptions.` }
+    ],
+    /* 7 Mental Resilience and Pressure */
+    [
+      { n: `Practising discomfort`, d: `Get comfortable being uncomfortable.`,
+        u: `Discomfort is the price of growth. By choosing small, safe discomforts on purpose, you teach your mind it can cope.`,
+        w: `Comfort zones shrink if you avoid everything hard. Practising keeps them wide.`,
+        t: [`Pick one small uncomfortable action a day.`, `Stay with the feeling and breathe rather than escaping it.`, `Example: Take a cold shower for 30 seconds or start a conversation with a stranger.`],
+        q: [`Which discomfort do I avoid most?`, `What happens if I stay with it?`, `What would I do if I were more comfortable with it?`],
+        v: [`Picture an uncomfortable situation.`, `Feel the unease and breathe through it.`, `See yourself staying steady, and feel the pride afterwards.`],
+        a: `Do one deliberately uncomfortable thing today and stay with the feeling.` },
+      { n: `Sitting with uncertainty`, d: `Not knowing is part of life.`,
+        u: `Uncertainty feels threatening because the mind wants answers. You can learn to tolerate not knowing and still act.`,
+        w: `Most big decisions come without guarantees.`,
+        t: [`Say "I do not know yet, and that is okay".`, `Focus on the next step rather than the whole path.`, `Example: Make a decision with 70 percent of the information.`],
+        q: [`Which uncertainty is bothering me?`, `What can I control?`, `What is the next small step?`],
+        v: [`Picture a situation with no clear answer.`, `Feel the discomfort and breathe slowly.`, `See yourself taking one calm step forward.`],
+        a: `Make one decision today without waiting for certainty.` },
+      { n: `Performing under pressure`, d: `Stay clear when the stakes are high.`,
+        u: `Pressure raises arousal. Used well, it sharpens focus. Used badly, it causes tension. Training helps you stay in the useful zone.`,
+        w: `Important moments rarely feel relaxed. Skill under pressure comes from practice.`,
+        t: [`Slow your breathing and focus on the next action.`, `Reframe nerves as readiness.`, `Example: Say "I am ready, my body is helping me" before you begin.`],
+        q: [`When did I perform well under pressure?`, `What helped?`, `What derails me?`],
+        v: [`Picture a high pressure moment.`, `Feel your heart race and let your breath slow.`, `See yourself performing clearly and calmly.`],
+        a: `Put yourself in a mildly pressured situation, like speaking first, and use a slow breath.` },
+      { n: `Bouncing back from setbacks`, d: `Fall, learn, rise.`,
+        u: `Resilience is the ability to recover. It comes from seeing setbacks as temporary and specific, not permanent and personal.`,
+        w: `Everyone fails. What shapes your life is how quickly you reset.`,
+        t: [`Allow yourself a short time to feel it.`, `Ask "What can I learn?" and "What is next?"`, `Example: Write down the lesson, then do one action that moves you forward.`],
+        q: [`Which setback taught me the most?`, `How did I recover?`, `What helps me bounce back?`],
+        v: [`Picture a setback.`, `Feel the disappointment, then take a slow breath.`, `See yourself picking up and moving forward, stronger.`],
+        a: `Think of a recent setback and write one lesson and one next step.` },
+      { n: `Your stress response`, d: `Know how your body reacts and what helps.`,
+        u: `Stress shows up in thoughts, body and behaviour. Knowing your signs gives you an early warning.`,
+        w: `Catching stress early prevents burnout.`,
+        t: [`List your early stress signs.`, `Build a reset toolkit: breathing, a walk, music, a call.`, `Example: When you notice a tight jaw, take five slow breaths.`],
+        q: [`What are my first signs of stress?`, `What helps me reset?`, `What do I do that makes it worse?`],
+        v: [`Picture a stressful moment and notice the early signs.`, `Use your reset tool.`, `Feel your body come back to balance.`],
+        a: `Write your three early stress signs and one reset for each.` },
+      { n: `Staying steady`, d: `Be the calm centre in a stormy moment.`,
+        u: `Steadiness means staying grounded when things move fast. It is a skill built through breath, focus and practice.`,
+        w: `Calm people make clearer choices and help others settle.`,
+        t: [`Lengthen your exhale.`, `Feel your feet and name three things you can see.`, `Example: In a heated moment, speak a little slower and lower.`],
+        q: [`What helps me stay grounded?`, `Who do I admire for staying steady?`, `How do I want to show up under stress?`],
+        v: [`Picture yourself in the middle of a busy storm.`, `Feel yourself rooted like a tree.`, `Watch events swirl while you stay calm.`],
+        a: `Practise staying grounded in one stressful moment today by slowing your breath and your speech.` }
+    ]
+  ];
+
+  /* Related topics. a and b are [constellation, star]. */
+  MV.LINKS = [
+    { a: [5,2], b: [0,0], t: `Kind self-talk is where self-belief starts.` },
+    { a: [5,0], b: [6,0], t: `You cannot change the critic until you can hear it.` },
+    { a: [5,1], b: [0,5], t: `Reframing loosens the grip of other people's opinions.` },
+    { a: [0,3], b: [7,0], t: `Speaking up is practice in being uncomfortable.` },
+    { a: [7,0], b: [1,1], t: `Starting small is how discomfort becomes discipline.` },
+    { a: [1,0], b: [0,2], t: `Daily habits are how you keep promises to yourself.` },
+    { a: [1,4], b: [7,3], t: `Recovering from a slip is the same skill as bouncing back.` },
+    { a: [1,5], b: [6,1], t: `Your values decide which identity you act on.` },
+    { a: [4,0], b: [4,2], t: `Gratitude opens the door to happiness.` },
+    { a: [6,5], b: [3,1], t: `Watching your thinking makes the pause possible.` },
+    { a: [3,5], b: [7,4], t: `Anxiety is one of the main signals of your stress response.` },
+    { a: [2,0], b: [7,2], t: `Rehearsal prepares you to perform under pressure.` },
+    { a: [2,4], b: [7,5], t: `A pre-performance routine helps you stay steady.` },
+    { a: [4,1], b: [2,3], t: `Calm scenes help you savour the moment.` },
+    { a: [0,4], b: [7,3], t: `Handling rejection is resilience in action.` }
+  ];
+
+  MV.topic = function (ci, j) { return MV.TOPICS[ci][j]; };
+  MV.linksFor = function (ci, j) {
+    var out = [];
+    MV.LINKS.forEach(function (l) {
+      if (l.a[0] === ci && l.a[1] === j) out.push({ to: l.b, t: l.t });
+      else if (l.b[0] === ci && l.b[1] === j) out.push({ to: l.a, t: l.t });
+    });
+    return out;
+  };
+})(window.MV);
+
+</script>
+<script>
+/* js/extras.js */
+/* Studio scenarios, journal prompts, the daily plan and the 30-day programme. */
+window.MV = window.MV || {};
+(function (MV) {
+  'use strict';
+
+  MV.STUDIO = [
+    { id: 'confident', t: `Becoming a more confident person`, c: '#ff9fb2',
+      intro: `Meet the confident version of you and spend a day in their shoes.`,
+      s: [`See yourself standing in a calm, bright space. This is the confident version of you.`, `Notice how they stand, with an easy posture and a relaxed face.`, `Watch them move through the morning, unhurried and clear about what matters.`, `See them meet a small challenge. They feel the nerves, and they act anyway.`, `Now step into their body. Feel your shoulders drop and your breath deepen.`, `Carry this feeling with you. It is not borrowed. It is yours.`],
+      q: [`What was the first thing I noticed about the confident me?`, `What does this version of me do that I do not do yet?`, `What is one thing I can do today as them?`] },
+    { id: 'room', t: `Walking into a room confidently`, c: '#b79dff',
+      intro: `Rehearse the first thirty seconds, the part that usually feels hardest.`,
+      s: [`Stand at the door of a room you are about to enter. Feel your feet on the ground.`, `Take one slow breath in, and let it out longer than it came in.`, `Lift your head slightly and let your shoulders fall.`, `Walk in at an easy pace. Look around and let your eyes land on a friendly face.`, `Smile if it feels natural. Notice how little effort it takes.`, `Find your spot, settle in, and notice the room has welcomed you.`],
+      q: [`What do I usually do in the first minute in a room, and what would I like to do?`, `What helps me feel steady at a door?`, `Who could I greet first next time?`] },
+    { id: 'strangers', t: `Speaking to strangers`, c: '#86e4d6',
+      intro: `Practise a short, friendly exchange so it feels familiar before you do it for real.`,
+      s: [`Picture a place where you often meet new people, like a queue, a class or a party.`, `See someone nearby who seems approachable. Notice you feel a little nervous, and that is okay.`, `Take a breath and say something simple, like a greeting or a comment about the place.`, `Watch them respond. Most people are glad to be spoken to.`, `Let the conversation run for a minute. You only need to be curious.`, `End it warmly and notice how good it feels to have connected.`],
+      q: [`What stops me from starting conversations?`, `Which opener feels natural to me?`, `Where could I try this in the next three days?`] },
+    { id: 'opinions', t: `Not caring excessively about other people's opinions`, c: '#c9bff5',
+      intro: `Loosen the grip of imagined judgment and act from what is true for you.`,
+      s: [`Picture yourself doing something you usually hold back from because of how it might look.`, `Imagine a few faces watching. Notice how small their attention really is.`, `Now see them turn back to their own lives, busy with their own worries.`, `Do the thing anyway. Feel the freedom of being yourself.`, `Whatever anyone thinks, you are still the same steady person.`, `Take a breath and let go of the need to be approved of.`],
+      q: [`Whose opinion do I give too much weight?`, `What would I do if I knew nobody would judge it?`, `What is one small step I can take this week?`] },
+    { id: 'exercise', t: `Exercising when I lack motivation`, c: '#7aa8ff',
+      intro: `Rehearse starting when you do not feel like it, which is the only part that is hard.`,
+      s: [`See yourself at home on a day when you feel tired and unmotivated.`, `Notice the voice that says "not today". Let it speak, and do not argue.`, `See yourself put on your trainers anyway. Just that.`, `Walk out of the door or step onto the mat and begin gently.`, `After a few minutes, feel your body warm up and your mood lift.`, `Finish, and notice how proud and clear you feel.`],
+      q: [`What do I tell myself when I skip?`, `What is the smallest version I will always do?`, `What time and place will I do it?`] },
+    { id: 'fear', t: `Overcoming fear and discomfort`, c: '#b9e6ff',
+      intro: `Practise staying steady while the feeling is there, and acting anyway.`,
+      s: [`Bring to mind something you fear or avoid. Keep it at a manageable size.`, `Notice where you feel it in your body. Name it quietly.`, `Breathe slowly and let the feeling be there without fighting it.`, `Take one small step towards the thing, and keep breathing.`, `Notice the fear rise, peak and then ease.`, `See yourself finishing, a little braver than before.`],
+      q: [`What am I really afraid will happen?`, `What did I learn from staying with the feeling?`, `What is my next small brave step?`] },
+    { id: 'criticism', t: `Handling criticism`, c: '#f2a6d4',
+      intro: `Practise listening to feedback without getting defensive or crushed.`,
+      s: [`Picture someone giving you criticism. Notice your body brace.`, `Take a slow breath and relax your jaw and shoulders.`, `Listen to the whole message without interrupting.`, `Ask yourself: is any of this useful? Take what helps and leave the rest.`, `Thank them calmly, and notice your steadiness.`, `Walk away knowing your worth did not change.`],
+      q: [`What do I do when I feel criticised?`, `What is useful in the last criticism I received?`, `How would I like to respond next time?`] },
+    { id: 'mistakes', t: `Recovering from mistakes`, c: '#f6dc94',
+      intro: `Practise meeting a mistake with calm and moving on with what you learned.`,
+      s: [`Recall a recent mistake. Notice the sting without making it worse.`, `Say to yourself, kindly: "I made a mistake. I am still okay."`, `Ask what it taught you. Let one clear lesson come.`, `Imagine making it right, or letting it go if you cannot.`, `Picture yourself doing it better next time.`, `Breathe out, and let it be finished.`],
+      q: [`What did that mistake teach me?`, `How do I treat myself when I fail?`, `What would I say to a friend in my position?`] },
+    { id: 'calm', t: `Staying calm under pressure`, c: '#86e4d6',
+      intro: `Rehearse a high stakes moment and your calm response.`,
+      s: [`Picture a moment of pressure, like a deadline, a talk or a tough conversation.`, `Feel your heart rate rise and your body tense. This is normal.`, `Slow your breathing, and let your exhale be long.`, `Feel your feet and your weight in your seat or on the floor.`, `Focus on the next single action and do it slowly and well.`, `Notice how calm and capable you feel when it is over.`],
+      q: [`What does pressure do to my body?`, `Which tool calms me best?`, `What is the next pressure moment I can rehearse for?`] },
+    { id: 'happier', t: `Becoming happier and enjoying everyday life`, c: '#f6dc94',
+      intro: `Slow down and tune in to the small pleasures that are already here.`,
+      s: [`Picture an ordinary part of your day, like a warm drink or a walk.`, `Slow it down. Notice the colours, sounds and textures.`, `Let yourself feel the small pleasure fully, without rushing on.`, `Think of one person or thing you are grateful for and feel the warmth.`, `See yourself moving through your day with lightness.`, `Smile gently and carry this noticing into your day.`],
+      q: [`Which small things make me happy?`, `What do I rush through that I would like to enjoy?`, `What will I savour today?`] }
+  ];
+
+  MV.PROMPTS = [
+    `Who do I want to be today?`,
+    `What would the confident version of me do?`,
+    `What am I avoiding?`,
+    `What negative thought should I challenge?`,
+    `What can I control?`,
+    `What am I grateful for?`,
+    `Where did I demonstrate discipline today?`,
+    `How did I respond to discomfort?`,
+    `What did I learn about myself?`
+  ];
+
+  MV.MORNING = [
+    `Settle into a comfortable position and close your eyes.`,
+    `Take a slow breath in, and a slower breath out.`,
+    `Ask yourself: show me how good it gets.`,
+    `See your day unfolding at its very best. Notice the details.`,
+    `See yourself meeting each moment with calm, energy and confidence.`,
+    `Notice a moment of difficulty arrive, and see yourself handle it with ease.`,
+    `Feel proud, grateful and light as the day comes to a close.`,
+    `Take one more deep breath, and carry this feeling into your morning.`
+  ];
+
+  /* k: tick, player, text, count, journal */
+  MV.DAILY = [
+    { id: 'morning', t: 'Morning', sub: 'Start the day on purpose', icon: 'sunrise', items: [
+      { id: 'm1', k: 'tick', t: `Show me how good it gets`, h: `Pause for a breath and ask the question. Let your mind show you the best version of today.` },
+      { id: 'm2', k: 'player', t: `Visualise for 3 to 5 minutes`, h: `Rehearse how you want the day to go.` },
+      { id: 'm3', k: 'text', t: `Set an intention for the day`, h: `One line: how do I want to show up today?`, ph: `Today I will...` },
+      { id: 'm4', k: 'text', t: `Choose one uncomfortable action`, h: `Something small that stretches you.`, ph: `The uncomfortable thing I will do is...` },
+      { id: 'm5', k: 'text', t: `Practise gratitude`, h: `Name three things you appreciate this morning.`, ph: `I am grateful for...` }
+    ] },
+    { id: 'day', t: 'During the day', sub: 'Tap each time you do it', icon: 'sun', items: [
+      { id: 'd1', k: 'count', t: `Interrupt negative thoughts`, h: `Say "stop", then ask: is this true, and is it useful?` },
+      { id: 'd2', k: 'count', t: `Practise intentional self-talk`, h: `Choose your words on purpose. Try "I can handle this".` },
+      { id: 'd3', k: 'count', t: `Take action without waiting for motivation`, h: `Do just the first two minutes.` },
+      { id: 'd4', k: 'count', t: `Pause before reacting emotionally`, h: `One slow breath before you reply.` },
+      { id: 'd5', k: 'count', t: `Focus on what I can control`, h: `Sort it: mine to handle, or not mine.` }
+    ] },
+    { id: 'evening', t: 'Evening', sub: 'Look back with kindness', icon: 'moon', items: [
+      { id: 'e1', k: 'text', t: `Reflect on my behaviour`, h: `How did I act today? Where was I proud?`, ph: `Today I...` },
+      { id: 'e2', k: 'journal', t: `Journal about my thoughts`, h: `Write freely in your journal. It stays in this browser.` },
+      { id: 'e3', k: 'text', t: `Recognise where I showed courage`, h: `Even a small moment counts.`, ph: `I was brave when...` },
+      { id: 'e4', k: 'text', t: `Identify one improvement`, h: `One thing you would do a little differently.`, ph: `Next time I will...` },
+      { id: 'e5', k: 'text', t: `Practise gratitude before sleep`, h: `Close the day with three good things.`, ph: `Tonight I am grateful for...` }
+    ] }
+  ];
+
+  /* 30-day programme. r is [constellation, star]. Day 30 is the look back. */
+  MV.WEEKS = [
+    { t: 'Awareness and foundations', from: 1, to: 7 },
+    { t: 'Voice and emotions', from: 8, to: 14 },
+    { t: 'Action and discipline', from: 15, to: 21 },
+    { t: 'Pressure, joy and integration', from: 22, to: 30 }
+  ];
+  MV.PROGRAM = [
+    [6,0], [6,1], [5,0], [4,0], [3,0], [1,0], [6,3],
+    [5,1], [5,2], [3,1], [0,0], [0,1], [2,0], [4,1],
+    [1,1], [0,2], [7,0], [0,3], [1,2], [3,3], [2,1],
+    [0,4], [0,5], [7,2], [7,3], [7,1], [2,4], [4,2], [4,5],
+    null
+  ].map(function (r, i) {
+    if (!r) return { day: i + 1, title: 'Look back and look forward', task: 'Read back through your journal and your lessons. Write a short letter to yourself for the month ahead, and notice how far you have come.', r: null };
+    var T = MV.TOPICS[r[0]][r[1]];
+    return { day: i + 1, title: T.n, task: T.a, r: r };
+  });
+})(window.MV);
+
+</script>
+<script>
+/* js/state.js */
+/* Everything the person saves. Stored in this browser only. */
+window.MV = window.MV || {};
+(function (MV) {
+  'use strict';
+  var KD = 'mindverse-lit-v1';        /* lit stars (kept from the first version) */
+  var KA = 'mindverse-doneat-v1';
+  var KN = 'mindverse-ans-v1';
+  var KY = 'mindverse-daily-v1';
+  var KJ = 'mindverse-journal-v1';
+  var KS = 'mindverse-studio-v1';
+  var KP = 'mindverse-prog-v1';
+
+  var done = {};
+  (MV.store.get(KD, []) || []).forEach(function (k) { if (/^[0-7]-[0-5]$/.test(k)) done[k] = 1; });
+  var doneAt = MV.store.get(KA, {}) || {};
+  var ans = MV.store.get(KN, {}) || {};
+  var daily = MV.store.get(KY, {}) || {};
+  var journal = MV.store.get(KJ, []) || [];
+  var studio = MV.store.get(KS, {}) || {};
+  var prog = MV.store.get(KP, {}) || {};
+  var KZ = 'mindverse-pauses-v1';
+  var pauses = MV.store.get(KZ, []) || [];
+
+  function itemDone(it, d, date) {
+    if (it.k === 'tick' || it.k === 'player') return !!d.c[it.id];
+    if (it.k === 'count') return (d.n[it.id] || 0) > 0;
+    if (it.k === 'text') return !!(d.t[it.id] && d.t[it.id].trim());
+    if (it.k === 'journal') return journal.some(function (e) { return e.date === date; });
+    return false;
+  }
+
+  var D = MV.data = {
+    isDone: function (ci, j) { return !!done[ci + '-' + j]; },
+    setDone: function (ci, j, v) {
+      var k = ci + '-' + j;
+      if (v) { done[k] = 1; doneAt[k] = MV.today(); }
+      else { delete done[k]; delete doneAt[k]; }
+      MV.store.set(KD, Object.keys(done));
+      MV.store.set(KA, doneAt);
+      MV.emit('progress');
+    },
+    lit: function (ci) {
+      var n = 0;
+      for (var j = 0; j < 6; j++) if (done[ci + '-' + j]) n++;
+      return n;
+    },
+    total: function () { return Object.keys(done).length; },
+
+    ans: function (ci, j) {
+      var k = ci + '-' + j;
+      if (!ans[k]) ans[k] = { q: ['', '', ''], a: 0, an: '', r: ['', ''], ts: 0 };
+      return ans[k];
+    },
+    saveAns: function () { MV.store.set(KN, ans); },
+    allAns: function () { return ans; },
+
+    day: function (date) {
+      if (!daily[date]) daily[date] = { c: {}, n: {}, t: {} };
+      return daily[date];
+    },
+    saveDaily: function () { MV.store.set(KY, daily); MV.emit('progress'); },
+    itemDone: itemDone,
+    dayDone: function (date) {
+      var d = daily[date];
+      var n = 0;
+      MV.DAILY.forEach(function (p) {
+        p.items.forEach(function (it) {
+          if (it.k === 'journal') { if (itemDone(it, d || { c: {}, n: {}, t: {} }, date)) n++; }
+          else if (d && itemDone(it, d, date)) n++;
+        });
+      });
+      return n;
+    },
+    dayTotal: function () {
+      var n = 0;
+      MV.DAILY.forEach(function (p) { n += p.items.length; });
+      return n;
+    },
+
+    entries: function () { return journal.slice(); },
+    addEntry: function (prompt, text) {
+      journal.push({ id: Date.now() + '-' + Math.floor(Math.random() * 1000), date: MV.today(), p: prompt, x: text, ts: Date.now() });
+      MV.store.set(KJ, journal);
+      MV.emit('progress');
+    },
+    removeEntry: function (id) {
+      journal = journal.filter(function (e) { return e.id !== id; });
+      MV.store.set(KJ, journal);
+      MV.emit('progress');
+    },
+
+    studio: function (id) {
+      if (!studio[id]) studio[id] = { q: ['', '', ''], r: '', log: [], ts: 0 };
+      return studio[id];
+    },
+    saveStudio: function () { MV.store.set(KS, studio); },
+    studioMark: function (id) {
+      var s = D.studio(id), t = MV.today();
+      if (s.log.indexOf(t) < 0) s.log.push(t);
+      D.saveStudio();
+      MV.emit('progress');
+    },
+    studioCount: function () {
+      var n = 0;
+      Object.keys(studio).forEach(function (k) { n += studio[k].log.length; });
+      return n;
+    },
+
+    progDone: function (day) { return !!prog[day]; },
+    toggleProg: function (day) {
+      if (prog[day]) delete prog[day]; else prog[day] = MV.today();
+      MV.store.set(KP, prog);
+      MV.emit('progress');
+    },
+    progCount: function () { return Object.keys(prog).length; },
+    currentStep: function () {
+      for (var i = 1; i <= 30; i++) if (!prog[i]) return i;
+      return 31;
+    },
+
+    addPause: function (feel, resp, note) {
+      pauses.push({ ts: Date.now(), date: MV.today(), f: feel || '', r: resp || '', n: note || '' });
+      MV.store.set(KZ, pauses);
+      var d = D.day(MV.today());
+      d.n.d4 = (d.n.d4 || 0) + 1;
+      D.saveDaily();
+    },
+    pauses: function () { return pauses.slice().sort(function (a, b) { return b.ts - a.ts; }); },
+    pauseCount: function () { return pauses.length; },
+
+    practised: function () {
+      var s = {};
+      Object.keys(daily).forEach(function (date) { if (D.dayDone(date) > 0) s[date] = 1; });
+      journal.forEach(function (e) { s[e.date] = 1; });
+      Object.keys(studio).forEach(function (k) { studio[k].log.forEach(function (d) { s[d] = 1; }); });
+      Object.keys(doneAt).forEach(function (k) { s[doneAt[k]] = 1; });
+      Object.keys(prog).forEach(function (k) { s[prog[k]] = 1; });
+      pauses.forEach(function (p) { s[p.date] = 1; });
+      return s;
+    },
+    /* Rhythm rewards showing up. One missed day never breaks it. */
+    rhythm: function () {
+      var set = D.practised();
+      var days = Object.keys(set).sort();
+      var res = { current: 0, best: 0, total: days.length };
+      if (!days.length) return res;
+      var run = 0, prev = null;
+      days.forEach(function (d) {
+        if (prev && MV.diffDays(prev, d) <= 2) run++; else run = 1;
+        if (run > res.best) res.best = run;
+        prev = d;
+      });
+      if (MV.diffDays(prev, MV.today()) <= 2) res.current = run;
+      return res;
+    },
+
+    reflections: function () {
+      var out = [];
+      journal.forEach(function (e) { out.push({ src: 'journal', id: e.id, date: e.date, ts: e.ts, title: e.p, text: e.x }); });
+      Object.keys(ans).forEach(function (k) {
+        var a = ans[k], p = k.split('-'), T = MV.TOPICS[+p[0]] && MV.TOPICS[+p[0]][+p[1]];
+        if (!T) return;
+        var parts = [];
+        if (a.r[0] && a.r[0].trim()) parts.push('What I learned: ' + a.r[0].trim());
+        if (a.r[1] && a.r[1].trim()) parts.push('What I would do differently: ' + a.r[1].trim());
+        if (parts.length) out.push({ src: 'lesson', date: MV.dkey(new Date(a.ts || Date.now())), ts: a.ts || 0, title: T.n, text: parts.join('\n\n') });
+      });
+      MV.STUDIO.forEach(function (sc) {
+        var s = studio[sc.id];
+        if (s && s.r && s.r.trim()) out.push({ src: 'studio', date: MV.dkey(new Date(s.ts || Date.now())), ts: s.ts || 0, title: sc.t, text: s.r.trim() });
+      });
+      out.sort(function (a, b) { return b.ts - a.ts; });
+      return out;
+    }
+  };
+})(window.MV);
+
+</script>
+<script>
+/* js/player.js */
+/* Guided visualisation player: one line at a time, slow and calm. */
+window.MV = window.MV || {};
+(function (MV) {
+  'use strict';
+  var el = MV.el;
+  var active = [];
+
+  MV.stopPlayers = function () {
+    active.forEach(function (p) { p.stop(); });
+    active = [];
+  };
+
+  /* lines: array of strings. opts: secs per line, onDone. */
+  MV.player = function (lines, opts) {
+    opts = opts || {};
+    var secs = opts.secs || 9;
+    var i = -1, timer = null, playing = false;
+
+    var orb = el('div', { class: 'orb', 'aria-hidden': 'true' });
+    var line = el('p', { class: 'pline', 'aria-live': 'polite', text: 'Find a comfortable position. Press play when you are ready.' });
+    var dots = el('div', { class: 'pdots', 'aria-hidden': 'true' });
+    lines.forEach(function () { dots.appendChild(el('i')); });
+    var bBack = el('button', { type: 'button', class: 'pbtn', 'aria-label': 'Previous line', text: 'Back' });
+    var bPlay = el('button', { type: 'button', class: 'pbtn main', text: 'Begin' });
+    var bNext = el('button', { type: 'button', class: 'pbtn', 'aria-label': 'Next line', text: 'Next' });
+    var root = el('div', { class: 'player' }, [orb, line, dots, el('div', { class: 'pctl' }, [bBack, bPlay, bNext])]);
+
+    function paint() {
+      var kids = dots.children;
+      for (var k = 0; k < kids.length; k++) kids[k].className = k < i ? 'seen' : k === i ? 'now' : '';
+      root.classList.toggle('playing', playing);
+      bPlay.textContent = playing ? 'Pause' : (i < 0 ? 'Begin' : 'Play');
+    }
+    function show() {
+      line.textContent = lines[i];
+      line.classList.remove('fade');
+      void line.offsetWidth;
+      line.classList.add('fade');
+      paint();
+    }
+    function finish() {
+      stop();
+      line.textContent = 'Take your time. Open your eyes when you are ready.';
+      i = lines.length;
+      paint();
+      if (opts.onDone) opts.onDone();
+    }
+    function tick() {
+      if (!root.isConnected) { stop(); return; }
+      if (i >= lines.length - 1) { finish(); return; }
+      i++; show();
+    }
+    function stop() {
+      playing = false;
+      clearInterval(timer);
+      timer = null;
+      paint();
+    }
+    function play() {
+      if (i >= lines.length) i = -1;
+      if (i < 0) { i = 0; show(); }
+      playing = true;
+      clearInterval(timer);
+      timer = setInterval(tick, secs * 1000);
+      paint();
+    }
+    bPlay.addEventListener('click', function () { playing ? stop() : play(); });
+    bNext.addEventListener('click', function () {
+      if (i >= lines.length - 1) { finish(); return; }
+      i = Math.max(0, i + 1); show();
+      if (playing) { clearInterval(timer); timer = setInterval(tick, secs * 1000); }
+    });
+    bBack.addEventListener('click', function () {
+      if (i <= 0) return;
+      i = Math.min(i, lines.length) - 1; show();
+      if (playing) { clearInterval(timer); timer = setInterval(tick, secs * 1000); }
+    });
+
+    var api = { el: root, stop: stop };
+    active.push(api);
+    paint();
+    return root;
+  };
+})(window.MV);
+
+</script>
+<script>
+/* js/sky.js */
+/* The constellation map: layout, drawing, camera, zoom, pan, hover and taps. */
+window.MV = window.MV || {};
+(function (MV) {
+  'use strict';
+  var S = MV.S, CONS = MV.CONS, TOP = MV.TOPICS, D = MV.data, TAU = Math.PI * 2;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var stage, canvas, ctx, labelsEl, meBtn, panel, navEl;
+  var W = 0, H = 0, dpr = 1, mobile = false, t = 0;
+  var L = { cx: 0, cy: 0, rx: 0, ry: 0, s: 40, labelH: 40, labelHalfW: 70 };
+  var me = { r: 21 }, meHov = 0;
+  var cons = [], bg = [], clusters = [], orbs = [], dust = [], labels = [], links = [];
+  var cam = { k: 1, fx: 0, fy: 0, ax: 0, ay: 0 };
+  var camT = { k: 1, fx: 0, fy: 0, ax: 0, ay: 0 };
+  var px = 0, py = 0, tpx = 0, tpy = 0, burstFx = null;
+  var meGlow, SPR, conGlow = [];
+  var MINK = 0.55, MAXK = 4.2;
+
+  function mulberry(seed) {
+    return function () {
+      seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+      var x = Math.imul(seed ^ seed >>> 15, 1 | seed);
+      x = x + Math.imul(x ^ x >>> 7, 61 | x) ^ x;
+      return ((x ^ x >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  function hexRgb(h) {
+    var n = parseInt(h.slice(1), 16);
+    return (n >> 16 & 255) + ',' + (n >> 8 & 255) + ',' + (n & 255);
+  }
+  function makeGlow(rgb) {
+    var c = document.createElement('canvas');
+    c.width = c.height = 128;
+    var g = c.getContext('2d');
+    var gr = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+    gr.addColorStop(0, 'rgba(' + rgb + ',0.95)');
+    gr.addColorStop(0.18, 'rgba(' + rgb + ',0.45)');
+    gr.addColorStop(0.45, 'rgba(' + rgb + ',0.12)');
+    gr.addColorStop(1, 'rgba(' + rgb + ',0)');
+    g.fillStyle = gr;
+    g.fillRect(0, 0, 128, 128);
+    return c;
+  }
+  function sparkle(x, y, Lg, fill) {
+    var m = Lg * 0.14;
+    ctx.fillStyle = fill;
+    ctx.beginPath();
+    ctx.moveTo(x, y - Lg);
+    ctx.quadraticCurveTo(x + m, y - m, x + Lg, y);
+    ctx.quadraticCurveTo(x + m, y + m, x, y + Lg);
+    ctx.quadraticCurveTo(x - m, y + m, x - Lg, y);
+    ctx.quadraticCurveTo(x - m, y - m, x, y - Lg);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  /* ---------- camera ---------- */
+  function toScreen(x, y) { return [(x - cam.fx) * cam.k + cam.ax, (y - cam.fy) * cam.k + cam.ay]; }
+  function toWorld(x, y) { return [(x - cam.ax) / cam.k + cam.fx, (y - cam.ay) / cam.k + cam.fy]; }
+  function syncT() { camT.k = cam.k; camT.fx = cam.fx; camT.fy = cam.fy; camT.ax = cam.ax; camT.ay = cam.ay; }
+  function snap() { cam.k = camT.k; cam.fx = camT.fx; cam.fy = camT.fy; cam.ax = camT.ax; cam.ay = camT.ay; }
+  function zoomAt(sx, sy, nk) {
+    nk = Math.max(MINK, Math.min(MAXK, nk));
+    var w = toWorld(sx, sy);
+    cam.k = nk;
+    cam.fx = w[0] - (sx - cam.ax) / nk;
+    cam.fy = w[1] - (sy - cam.ay) / nk;
+    syncT();
+  }
+
+  function focus() {
+    if (S.sel === null) {
+      camT = { k: 1, fx: L.cx, fy: L.cy, ax: L.cx, ay: L.cy };
+      if (reduce) snap();
+      return;
+    }
+    var x0 = 0, x1 = W, y0 = mobile ? 62 : 72, y1 = H;
+    var open = panel && panel.classList.contains('open');
+    if (open) {
+      if (mobile) y1 = H - Math.min(panel.offsetHeight, H * 0.6) - (navEl ? navEl.offsetHeight : 58);
+      else x1 = W - panel.offsetWidth;
+    }
+    var fw = Math.max(120, x1 - x0), fh = Math.max(120, y1 - y0);
+    var ax = (x0 + x1) / 2, ay = (y0 + y1) / 2;
+    if (S.sel === 'me') {
+      var kx = (fw - 12) / (2 * (L.rx + Math.max(L.s, L.labelHalfW)));
+      var ky = (fh - 12) / (2 * (L.ry + L.s) + L.labelH);
+      camT = { k: Math.min(1, kx, ky), fx: L.cx, fy: L.cy + L.labelH / 2, ax: ax, ay: ay };
+    } else {
+      var c = cons[S.sel];
+      var k = Math.max(1, Math.min(2.6, Math.min(fw, fh) * (mobile ? 0.3 : 0.25) / c.s));
+      camT = { k: k, fx: c.cx, fy: c.cy + 8, ax: ax, ay: ay };
+    }
+    if (reduce) snap();
+  }
+
+  /* ---------- layout ---------- */
+  function layout() {
+    var r = stage.getBoundingClientRect();
+    W = r.width; H = r.height;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+    mobile = W < 720;
+
+    var top = mobile ? 78 : 88;
+    var bottom = mobile ? 118 : 118;
+    var labelH = mobile ? 48 : 40;
+    var labelHalfW = mobile ? 52 : 80;
+    var availW = W / 2 - 10;
+    var availH = (H - top - bottom - labelH) / 2;
+    var f = mobile ? 0.22 : 0.27;
+    var s = Math.max(24, Math.min(Math.min(availW, availH + labelH / 2) * f, 96));
+    var rx = Math.max(availW - Math.max(s, labelHalfW) - 6, s * 1.5);
+    var ry = Math.max(availH - s, s * 1.4);
+    var cx = W / 2;
+    var cy = top + ry + s;
+    L = { cx: cx, cy: cy, rx: rx, ry: ry, s: s, labelH: labelH, labelHalfW: labelHalfW };
+    me.r = mobile ? 18 : 21;
+
+    var old = cons;
+    cons = CONS.map(function (c, i) {
+      var th = -Math.PI / 2 + i * Math.PI / 4;
+      var ccx = cx + rx * Math.cos(th), ccy = cy + ry * Math.sin(th);
+      var rnd = mulberry(1000 + i * 37);
+      var stars = c.pts.map(function (p) {
+        return {
+          x: ccx + (p[0] + (rnd() - 0.5) * 0.06) * s,
+          y: ccy + (p[1] + (rnd() - 0.5) * 0.06) * s,
+          r: (1.6 + rnd() * 1.7) * Math.max(0.85, Math.min(1.35, s / 62)),
+          ph: rnd() * TAU, sp: 0.45 + rnd() * 0.8
+        };
+      });
+      var hub = 0, bd = 1e9;
+      stars.forEach(function (st, j) {
+        var d = Math.hypot(st.x - cx, st.y - cy);
+        if (d < bd) { bd = d; hub = j; }
+      });
+      var motes = [];
+      for (var m = 0; m < 6; m++) {
+        motes.push({ a: rnd() * TAU, rad: s * (0.95 + rnd() * 0.65), sp: (0.05 + rnd() * 0.07) * (rnd() < 0.5 ? -1 : 1), ph: rnd() * TAU, R: 5 + rnd() * 6 });
+      }
+      return {
+        i: i, name: c.name, color: c.color, rgb: c.rgb, glow: conGlow[i], edges: c.edges,
+        cx: ccx, cy: ccy, s: s, stars: stars, hub: hub, motes: motes, n: 0, frac: 0,
+        hov: old[i] ? old[i].hov : 0, vis: old[i] ? old[i].vis : 1
+      };
+    });
+    refresh();
+
+    links = MV.LINKS.map(function (l) {
+      return { a: cons[l.a[0]].stars[l.a[1]], b: cons[l.b[0]].stars[l.b[1]], ca: cons[l.a[0]], cb: cons[l.b[0]], la: l.a, lb: l.b };
+    });
+
+    var rb = mulberry(77);
+    var tints = ['rgb(255,255,255)', 'rgb(205,215,255)', 'rgb(255,238,215)', 'rgb(235,215,255)', 'rgb(255,222,238)'];
+    var n = Math.max(120, Math.min(360, Math.round(W * H / 4800)));
+    bg = [];
+    for (var q = 0; q < n; q++) {
+      var spark = rb() < 0.09;
+      var o = {
+        x: rb(), y: rb(), r: 0.35 + rb() * rb() * 1.2, d: 0.2 + rb() * 0.8,
+        a: 0.22 + rb() * 0.5, ph: rb() * TAU, sp: 0.35 + rb() * 1.1,
+        col: tints[Math.floor(rb() * tints.length)], spark: spark, L: 2.4 + rb() * 2.6
+      };
+      if (spark) o.a = 0.35 + rb() * 0.4;
+      bg.push(o);
+    }
+    var cpos = [[0.07, 0.2], [0.92, 0.34], [0.1, 0.7], [0.88, 0.76], [0.3, 0.08], [0.7, 0.9]];
+    clusters = cpos.map(function (p) {
+      var pts = [[0, 0]], x = 0, y = 0;
+      var cnt = 4 + Math.floor(rb() * 2);
+      for (var u = 1; u < cnt; u++) { x += 14 + rb() * 18; y += (rb() - 0.5) * 34; pts.push([x, y]); }
+      return { x: p[0], y: p[1], pts: pts, ph: rb() * TAU };
+    });
+    orbs = [];
+    var mn = Math.min(W, H);
+    for (var o2 = 0; o2 < 6; o2++) {
+      orbs.push({ x: rb(), y: rb(), R: mn * (0.1 + rb() * 0.14), c: Math.floor(rb() * SPR.length), a: 0.07 + rb() * 0.07, ph: rb() * TAU, sp: 0.04 + rb() * 0.05, ax: 20 + rb() * 40, ay: 15 + rb() * 30 });
+    }
+    var dn = Math.max(28, Math.min(70, Math.round(W * H / 16000)));
+    dust = [];
+    for (var m2 = 0; m2 < dn; m2++) {
+      dust.push({ x: rb(), y: rb(), vx: (rb() - 0.5) * 0.004, vy: -(0.004 + rb() * 0.008), z: 0.3 + rb() * 0.7, r: 0.6 + rb() * 1.4, a: 0.25 + rb() * 0.35, ph: rb() * TAU, sp: 0.5 + rb() * 1.0, c: Math.floor(rb() * SPR.length) });
+    }
+  }
+
+  function refresh() {
+    cons.forEach(function (c) {
+      c.n = D.lit(c.i);
+      c.frac = c.n / c.stars.length;
+    });
+  }
+
+  /* ---------- drawing ---------- */
+  function sameStar(s, ci, j) { return s && s.ci === ci && s.j === j; }
+
+  function draw() {
+    var i, j, c, st;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    ctx.globalCompositeOperation = 'source-over';
+
+    for (i = 0; i < bg.length; i++) {
+      var b = bg[i];
+      var tw = reduce ? 1 : 0.6 + 0.4 * Math.sin(t * b.sp + b.ph);
+      var bx = b.x * W - px * b.d * 12, by = b.y * H - py * b.d * 12;
+      ctx.globalAlpha = tw * b.a;
+      if (b.spark) sparkle(bx, by, b.L, b.col);
+      else { ctx.fillStyle = b.col; ctx.beginPath(); ctx.arc(bx, by, b.r, 0, TAU); ctx.fill(); }
+    }
+    ctx.globalAlpha = 1;
+
+    var cs = Math.max(0.7, Math.min(1.3, Math.min(W, H) / 800));
+    ctx.lineWidth = 1;
+    for (i = 0; i < clusters.length; i++) {
+      var cl = clusters[i], ox = cl.x * W - px * 10, oy = cl.y * H - py * 10;
+      ctx.strokeStyle = 'rgba(200,190,245,0.13)';
+      ctx.beginPath();
+      for (j = 0; j < cl.pts.length; j++) {
+        var qx = ox + cl.pts[j][0] * cs, qy = oy + cl.pts[j][1] * cs;
+        if (j) ctx.lineTo(qx, qy); else ctx.moveTo(qx, qy);
+      }
+      ctx.stroke();
+      ctx.fillStyle = 'rgb(236,230,255)';
+      for (j = 0; j < cl.pts.length; j++) {
+        var tq = reduce ? 1 : 0.55 + 0.45 * Math.sin(t * 0.9 + cl.ph + j);
+        ctx.globalAlpha = 0.5 * tq;
+        ctx.beginPath(); ctx.arc(ox + cl.pts[j][0] * cs, oy + cl.pts[j][1] * cs, 1.3, 0, TAU); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    ctx.globalCompositeOperation = 'lighter';
+    for (i = 0; i < orbs.length; i++) {
+      var o = orbs[i];
+      var ox2 = o.x * W + Math.sin(t * o.sp + o.ph) * o.ax - px * 18;
+      var oy2 = o.y * H + Math.cos(t * o.sp * 0.8 + o.ph) * o.ay - py * 18;
+      ctx.globalAlpha = o.a * (reduce ? 1 : 0.85 + 0.15 * Math.sin(t * 0.3 + o.ph));
+      ctx.drawImage(SPR[o.c], ox2 - o.R, oy2 - o.R, 2 * o.R, 2 * o.R);
+    }
+    for (i = 0; i < dust.length; i++) {
+      var d = dust[i];
+      var dx = (((d.x + t * d.vx) % 1) + 1) % 1 * W - px * d.z * 22;
+      var dy = (((d.y + t * d.vy) % 1) + 1) % 1 * H - py * d.z * 22;
+      var twd = reduce ? 1 : 0.55 + 0.45 * Math.sin(t * d.sp + d.ph);
+      var DR = d.r * 5;
+      ctx.globalAlpha = d.a * twd;
+      ctx.drawImage(SPR[d.c], dx - DR, dy - DR, 2 * DR, 2 * DR);
+    }
+    ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = 'source-over';
+
+    /* world space */
+    var k = cam.k, lw = 1 / k;
+    ctx.setTransform(dpr * k, 0, 0, dpr * k, dpr * (cam.ax - cam.fx * k), dpr * (cam.ay - cam.fy * k));
+
+    ctx.lineWidth = lw;
+    ctx.setLineDash([2 * lw, 8 * lw]);
+    ctx.strokeStyle = 'rgba(241,222,174,0.17)';
+    ctx.beginPath(); ctx.ellipse(L.cx, L.cy, L.rx, L.ry, 0, 0, TAU); ctx.stroke();
+    ctx.strokeStyle = 'rgba(200,185,245,0.14)';
+    ctx.beginPath(); ctx.ellipse(L.cx, L.cy, L.rx * 0.38, L.ry * 0.38, 0, 0, TAU); ctx.stroke();
+    ctx.setLineDash([]);
+
+    var a1 = t * 0.07 + 0.6, a2 = -t * 0.025 + 2.4;
+    var m1x = L.cx + L.rx * 0.38 * Math.cos(a1), m1y = L.cy + L.ry * 0.38 * Math.sin(a1);
+    var m2x = L.cx + L.rx * Math.cos(a2), m2y = L.cy + L.ry * Math.sin(a2);
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.globalAlpha = 0.7; ctx.drawImage(meGlow, m1x - 11, m1y - 11, 22, 22);
+    ctx.globalAlpha = 0.5; ctx.drawImage(SPR[0], m2x - 10, m2y - 10, 20, 20);
+    ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.fillStyle = '#f9ecc8'; ctx.beginPath(); ctx.arc(m1x, m1y, 2.2, 0, TAU); ctx.fill();
+    ctx.fillStyle = '#e8e0ff'; ctx.beginPath(); ctx.arc(m2x, m2y, 1.8, 0, TAU); ctx.fill();
+
+    /* spokes from ME */
+    var meAll = S.sel === 'me';
+    for (i = 0; i < cons.length; i++) {
+      c = cons[i];
+      var h = c.stars[c.hub];
+      var a = (meAll ? 0.55 : 0.2 + 0.55 * c.hov) * c.vis;
+      var g = ctx.createLinearGradient(L.cx, L.cy, h.x, h.y);
+      g.addColorStop(0, 'rgba(246,224,160,' + (a * 0.75) + ')');
+      g.addColorStop(1, 'rgba(' + c.rgb + ',' + a + ')');
+      ctx.strokeStyle = g;
+      ctx.lineWidth = (1 + 0.6 * c.hov) * lw;
+      ctx.beginPath(); ctx.moveTo(L.cx, L.cy); ctx.lineTo(h.x, h.y); ctx.stroke();
+    }
+
+    /* links between related topics */
+    var hs = S.hoverStar, ss = S.star;
+    for (i = 0; i < links.length; i++) {
+      var lk = links[i];
+      var inv = sameStar(hs, lk.la[0], lk.la[1]) || sameStar(hs, lk.lb[0], lk.lb[1]) || sameStar(ss, lk.la[0], lk.la[1]) || sameStar(ss, lk.lb[0], lk.lb[1]);
+      var near = S.sel === lk.la[0] || S.sel === lk.lb[0];
+      var va = (inv || near) ? 1 : Math.min(lk.ca.vis, lk.cb.vis);
+      var al = (inv ? 0.85 : near ? 0.34 : 0.12) * va;
+      var mx = (lk.a.x + lk.b.x) / 2, my = (lk.a.y + lk.b.y) / 2;
+      var qxc = mx + (L.cx - mx) * 0.38, qyc = my + (L.cy - my) * 0.38;
+      var gg = ctx.createLinearGradient(lk.a.x, lk.a.y, lk.b.x, lk.b.y);
+      gg.addColorStop(0, 'rgba(' + lk.ca.rgb + ',' + al + ')');
+      gg.addColorStop(1, 'rgba(' + lk.cb.rgb + ',' + al + ')');
+      ctx.strokeStyle = gg;
+      ctx.lineWidth = (inv ? 1.9 : 1) * lw;
+      if (!inv) ctx.setLineDash([3 * lw, 5 * lw]);
+      ctx.beginPath(); ctx.moveTo(lk.a.x, lk.a.y); ctx.quadraticCurveTo(qxc, qyc, lk.b.x, lk.b.y); ctx.stroke();
+      ctx.setLineDash([]);
+      if (inv && !reduce) {
+        var p = (t * 0.35) % 1, u = 1 - p;
+        var sx = u * u * lk.a.x + 2 * u * p * qxc + p * p * lk.b.x;
+        var sy = u * u * lk.a.y + 2 * u * p * qyc + p * p * lk.b.y;
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.globalAlpha = 0.9 * Math.sin(p * Math.PI);
+        ctx.drawImage(meGlow, sx - 9, sy - 9, 18, 18);
+        ctx.globalAlpha = 1;
+        ctx.globalCompositeOperation = 'source-over';
+      }
+    }
+
+    if (!reduce) {
+      ctx.globalCompositeOperation = 'lighter';
+      for (i = 0; i < cons.length; i++) {
+        c = cons[i];
+        var on = meAll ? 0.6 : c.hov;
+        if (on < 0.05) continue;
+        var hh = c.stars[c.hub];
+        var pp = (t * 0.28 + c.i * 0.13) % 1;
+        ctx.globalAlpha = on * 0.9 * Math.sin(pp * Math.PI);
+        ctx.drawImage(c.glow, L.cx + (hh.x - L.cx) * pp - 10, L.cy + (hh.y - L.cy) * pp - 10, 20, 20);
+      }
+      ctx.globalAlpha = 1;
+      ctx.globalCompositeOperation = 'source-over';
+    }
+
+    /* constellations */
+    for (i = 0; i < cons.length; i++) {
+      c = cons[i];
+      var v = c.vis, hv = c.hov;
+      var hi = hs && hs.ci === c.i ? hs.j : (ss && ss.ci === c.i ? ss.j : -1);
+
+      if (c.frac >= 1) {
+        ctx.strokeStyle = 'rgba(246,226,170,' + (0.32 * v) + ')';
+        ctx.lineWidth = lw;
+        ctx.setLineDash([2 * lw, 6 * lw]);
+        ctx.beginPath(); ctx.arc(c.cx, c.cy, c.s * 1.22, 0, TAU); ctx.stroke();
+        ctx.setLineDash([]);
+      }
+
+      ctx.strokeStyle = 'rgba(' + c.rgb + ',' + ((0.5 + 0.4 * hv + 0.12 * c.frac) * v) + ')';
+      ctx.lineWidth = (1.2 + 0.8 * hv) * lw;
+      ctx.beginPath();
+      c.edges.forEach(function (e) {
+        var A = c.stars[e[0]], B = c.stars[e[1]];
+        ctx.moveTo(A.x, A.y); ctx.lineTo(B.x, B.y);
+      });
+      ctx.stroke();
+
+      if (hi >= 0) {
+        for (var pass = 0; pass < 2; pass++) {
+          ctx.strokeStyle = pass ? 'rgba(255,255,255,' + (0.85 * v) + ')' : 'rgba(' + c.rgb + ',' + (0.9 * v) + ')';
+          ctx.lineWidth = (pass ? 1.8 : 4.2) * lw;
+          ctx.globalAlpha = pass ? 1 : 0.35;
+          ctx.beginPath();
+          c.edges.forEach(function (e) {
+            if (e[0] === hi || e[1] === hi) {
+              var A = c.stars[e[0]], B = c.stars[e[1]];
+              ctx.moveTo(A.x, A.y); ctx.lineTo(B.x, B.y);
+            }
+          });
+          ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
+      }
+
+      ctx.globalCompositeOperation = 'lighter';
+      for (j = 0; j < c.stars.length; j++) {
+        st = c.stars[j];
+        var tws = reduce ? 1 : 0.78 + 0.22 * Math.sin(t * st.sp + st.ph);
+        var sh = hi === j ? 1 : 0;
+        var R = st.r * (9 + 5 * hv + 5 * sh);
+        ctx.globalAlpha = (0.7 + 0.25 * hv) * tws * v;
+        ctx.drawImage(c.glow, st.x - R, st.y - R, 2 * R, 2 * R);
+        var R2 = st.r * 20;
+        ctx.globalAlpha = (0.18 + 0.12 * hv) * tws * v;
+        ctx.drawImage(c.glow, st.x - R2, st.y - R2, 2 * R2, 2 * R2);
+        if (D.isDone(c.i, j)) {
+          var RD = st.r * (15 + (reduce ? 0 : 2 * Math.sin(t * 1.1 + st.ph)));
+          ctx.globalAlpha = 0.55 * v;
+          ctx.drawImage(meGlow, st.x - RD, st.y - RD, 2 * RD, 2 * RD);
+        }
+      }
+      for (j = 0; j < c.motes.length; j++) {
+        var mo = c.motes[j];
+        var mx2 = c.cx + Math.cos(mo.a + t * mo.sp) * mo.rad, my2 = c.cy + Math.sin(mo.a + t * mo.sp * 0.8) * mo.rad * 0.85;
+        var tm = reduce ? 1 : 0.5 + 0.5 * Math.sin(t * 0.8 + mo.ph);
+        ctx.globalAlpha = (0.2 + 0.3 * tm + 0.2 * hv) * v;
+        ctx.drawImage(c.glow, mx2 - mo.R, my2 - mo.R, 2 * mo.R, 2 * mo.R);
+      }
+      ctx.globalCompositeOperation = 'source-over';
+
+      for (j = 0; j < c.stars.length; j++) {
+        st = c.stars[j];
+        var dn = D.isDone(c.i, j);
+        ctx.globalAlpha = 0.95 * v;
+        ctx.fillStyle = dn ? '#fff8e0' : '#fff';
+        ctx.beginPath(); ctx.arc(st.x, st.y, st.r * (1.1 + 0.3 * hv + (dn ? 0.25 : 0)), 0, TAU); ctx.fill();
+        if (dn) { ctx.globalAlpha = 0.85 * v; sparkle(st.x, st.y, st.r * 3.4, 'rgba(255,240,200,1)'); }
+      }
+      ctx.globalAlpha = 1;
+
+      var SL = Math.max(7, c.s * 0.2) * (1 + 0.3 * hv + 0.35 * c.frac) * (reduce ? 1 : 1 + 0.06 * Math.sin(t * 1.6 + c.i));
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.globalAlpha = (0.55 + 0.3 * hv + 0.2 * c.frac) * v;
+      ctx.drawImage(c.glow, c.cx - SL * 3.4, c.cy - SL * 3.4, SL * 6.8, SL * 6.8);
+      ctx.globalCompositeOperation = 'source-over';
+      sparkle(c.cx, c.cy, SL, 'rgba(' + c.rgb + ',' + (0.95 * v) + ')');
+      sparkle(c.cx, c.cy, SL * 0.5, 'rgba(255,255,255,' + (0.92 * v) + ')');
+      ctx.globalAlpha = 1;
+
+      if (hi >= 0 && c.stars[hi]) {
+        st = c.stars[hi];
+        var pr = reduce ? 0 : Math.sin(t * 2.4) * 0.5 + 0.5;
+        ctx.strokeStyle = 'rgba(255,255,255,0.9)';
+        ctx.lineWidth = 1.3 * lw;
+        ctx.beginPath(); ctx.arc(st.x, st.y, st.r * 3.6 + pr * 2, 0, TAU); ctx.stroke();
+      }
+    }
+
+    if (burstFx) {
+      var bp = (t - burstFx.t0) / 1.8;
+      if (bp >= 1 || reduce) burstFx = null;
+      else {
+        var bs = cons[burstFx.ci].stars[burstFx.j];
+        ctx.strokeStyle = 'rgba(246,226,170,' + (0.7 * (1 - bp)) + ')';
+        ctx.lineWidth = 1.4 * lw;
+        ctx.beginPath(); ctx.arc(bs.x, bs.y, bs.r * (3 + 16 * bp), 0, TAU); ctx.stroke();
+      }
+    }
+
+    /* ME */
+    var mh = meHov;
+    var tf = D.total() / (cons.length * 6);
+    var pulse = reduce ? 0 : Math.sin(t * 1.1);
+    var MR = me.r * (6 + mh * 1.4 + pulse * 0.5 + tf * 1.6);
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.globalAlpha = 0.9;
+    ctx.drawImage(meGlow, L.cx - MR, L.cy - MR, 2 * MR, 2 * MR);
+    ctx.globalAlpha = 0.5 + 0.25 * mh;
+    ctx.save();
+    ctx.translate(L.cx, L.cy);
+    ctx.rotate(reduce ? 0 : t * 0.03);
+    for (var q = 0; q < 2; q++) {
+      if (q) ctx.rotate(Math.PI / 2);
+      var Lg = me.r * (3.4 + mh * 0.6), w = me.r * 0.16;
+      ctx.fillStyle = 'rgba(255,236,190,0.55)';
+      ctx.beginPath(); ctx.moveTo(0, -Lg); ctx.lineTo(w, 0); ctx.lineTo(0, Lg); ctx.lineTo(-w, 0); ctx.closePath(); ctx.fill();
+    }
+    ctx.restore();
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.globalAlpha = 1;
+    ctx.strokeStyle = 'rgba(241,222,174,0.3)';
+    ctx.lineWidth = lw;
+    ctx.setLineDash([3 * lw, 6 * lw]);
+    ctx.lineDashOffset = reduce ? 0 : -t * 4 * lw;
+    ctx.beginPath(); ctx.arc(L.cx, L.cy, me.r * 2.3, 0, TAU); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.lineDashOffset = 0;
+    var dg = ctx.createRadialGradient(L.cx - me.r * 0.3, L.cy - me.r * 0.3, 0, L.cx, L.cy, me.r);
+    dg.addColorStop(0, '#fffaf0'); dg.addColorStop(0.6, '#f7e6b8'); dg.addColorStop(1, '#e8cb8a');
+    ctx.fillStyle = dg;
+    ctx.beginPath(); ctx.arc(L.cx, L.cy, me.r, 0, TAU); ctx.fill();
+  }
+
+  function placeUI() {
+    var ms = toScreen(L.cx, L.cy);
+    var d = me.r * 2 * cam.k;
+    meBtn.style.transform = 'translate(' + ms[0].toFixed(1) + 'px,' + ms[1].toFixed(1) + 'px) translate(-50%,-50%)';
+    meBtn.style.width = meBtn.style.height = d.toFixed(1) + 'px';
+    meBtn.style.fontSize = (me.r * cam.k * 0.85).toFixed(1) + 'px';
+    var vis = ms[0] > -d && ms[0] < W + d && ms[1] > -d && ms[1] < H + d;
+    meBtn.style.visibility = vis ? 'visible' : 'hidden';
+    for (var i = 0; i < labels.length; i++) {
+      var c = cons[i], p = toScreen(c.cx, c.cy);
+      labels[i].style.transform = 'translate(' + p[0].toFixed(1) + 'px,' + (p[1] + c.s * cam.k + 6).toFixed(1) + 'px) translate(-50%,0)';
+    }
+    if (S.hoverStar) {
+      var sp = toScreen(cons[S.hoverStar.ci].stars[S.hoverStar.j].x, cons[S.hoverStar.ci].stars[S.hoverStar.j].y);
+      MV.tip.move(sp[0], sp[1]);
+    }
+  }
+
+  /* ---------- input ---------- */
+  function localPt(e) {
+    var r = canvas.getBoundingClientRect();
+    return [e.clientX - r.left, e.clientY - r.top];
+  }
+  function hitStar(sx, sy, rad) {
+    var best = null, bd = rad;
+    cons.forEach(function (c) {
+      if (c.vis < 0.5) return;
+      c.stars.forEach(function (st, j) {
+        var p = toScreen(st.x, st.y), d = Math.hypot(sx - p[0], sy - p[1]);
+        if (d < bd) { bd = d; best = { ci: c.i, j: j, sx: p[0], sy: p[1] }; }
+      });
+    });
+    return best;
+  }
+  function hitAny(sx, sy, touch) {
+    var s = hitStar(sx, sy, touch ? 24 : 15);
+    if (s) return { type: 'star', s: s };
+    var ms = toScreen(L.cx, L.cy);
+    if (Math.hypot(sx - ms[0], sy - ms[1]) < me.r * cam.k + 14) return { type: 'me' };
+    var w = toWorld(sx, sy), best = null, bd = 1e9;
+    cons.forEach(function (c) {
+      var d = Math.hypot(w[0] - c.cx, w[1] - c.cy);
+      if (d < c.s * 1.2 && d < bd) { bd = d; best = c.i; }
+    });
+    return best !== null ? { type: 'con', i: best } : null;
+  }
+
+  function setHover(h, star) {
+    S.hover = h;
+    var prev = S.hoverStar;
+    S.hoverStar = star ? { ci: star.ci, j: star.j } : null;
+    if (S.hoverStar) MV.tip.show(S.hoverStar.ci, S.hoverStar.j, star.sx, star.sy);
+    else if (prev) MV.tip.hide();
+    canvas.style.cursor = (h !== null || star) ? 'pointer' : '';
+    MV.go.sync();
+  }
+
+  var pts = {}, ptCount = 0, drag = null, pinch = null;
+
+  function onDown(e) {
+    var p = localPt(e);
+    pts[e.pointerId] = p; ptCount++;
+    try { canvas.setPointerCapture(e.pointerId); } catch (x) {}
+    if (ptCount === 1) drag = { sx: p[0], sy: p[1], lx: p[0], ly: p[1], moved: false, touch: e.pointerType === 'touch' };
+    else if (ptCount === 2) {
+      var ks = Object.keys(pts);
+      var a = pts[ks[0]], b = pts[ks[1]];
+      pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, k: cam.k };
+      if (drag) drag.moved = true;
+    }
+  }
+  function onMove(e) {
+    var p = localPt(e);
+    if (pts[e.pointerId]) pts[e.pointerId] = p;
+    if (!reduce) { tpx = (p[0] / W - 0.5) * 2; tpy = (p[1] / H - 0.5) * 2; }
+    if (ptCount >= 2 && pinch) {
+      var ks = Object.keys(pts);
+      var a = pts[ks[0]], b = pts[ks[1]];
+      var d = Math.hypot(a[0] - b[0], a[1] - b[1]) || 1;
+      zoomAt((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, pinch.k * d / pinch.d);
+      MV.tip.hide();
+      return;
+    }
+    if (ptCount === 1 && drag) {
+      if (!drag.moved && Math.hypot(p[0] - drag.sx, p[1] - drag.sy) > 6) { drag.moved = true; canvas.classList.add('grabbing'); setHover(null, null); }
+      if (drag.moved) {
+        var dx = p[0] - drag.lx, dy = p[1] - drag.ly;
+        cam.fx -= dx / cam.k; cam.fy -= dy / cam.k; syncT();
+      }
+      drag.lx = p[0]; drag.ly = p[1];
+      return;
+    }
+    if (e.pointerType === 'mouse' && ptCount === 0) {
+      var h = hitAny(p[0], p[1], false);
+      if (!h) setHover(null, null);
+      else if (h.type === 'star') setHover(h.s.ci, h.s);
+      else if (h.type === 'con') setHover(h.i, null);
+      else setHover('me', null);
+    }
+  }
+  function onUp(e) {
+    var p = localPt(e);
+    var wasDrag = drag;
+    if (pts[e.pointerId]) { delete pts[e.pointerId]; ptCount = Math.max(0, ptCount - 1); }
+    try { canvas.releasePointerCapture(e.pointerId); } catch (x) {}
+    if (ptCount < 2) pinch = null;
+    canvas.classList.remove('grabbing');
+    if (ptCount === 0) {
+      drag = null;
+      if (wasDrag && !wasDrag.moved && e.type === 'pointerup') {
+        var h = hitAny(p[0], p[1], wasDrag.touch);
+        if (h && h.type === 'star') MV.go.openTopic(h.s.ci, h.s.j);
+        else if (h && h.type === 'con') MV.go.openCon(h.i);
+        else if (h && h.type === 'me') MV.go.openMe();
+        else if (S.sel !== null) MV.go.closePanel();
+      }
+    }
+  }
+
+  /* ---------- loop ---------- */
+  var last = performance.now();
+  function frame(ts) {
+    var dt = Math.min(0.05, (ts - last) / 1000);
+    last = ts;
+    if (!reduce) t += dt;
+    var a = reduce ? 1 : 1 - Math.exp(-dt * 5.5);
+    cam.k += (camT.k - cam.k) * a;
+    cam.fx += (camT.fx - cam.fx) * a;
+    cam.fy += (camT.fy - cam.fy) * a;
+    cam.ax += (camT.ax - cam.ax) * a;
+    cam.ay += (camT.ay - cam.ay) * a;
+    var pa = reduce ? 0 : Math.min(1, dt * 3);
+    px += (tpx - px) * pa; py += (tpy - py) * pa;
+    var b = reduce ? 1 : 1 - Math.exp(-dt * 8);
+    var linked = {};
+    if (S.star) MV.linksFor(S.star.ci, S.star.j).forEach(function (l) { linked[l.to[0]] = 1; });
+    for (var i = 0; i < cons.length; i++) {
+      var c = cons[i];
+      c.hov += (((S.hover === c.i || S.sel === c.i) ? 1 : 0) - c.hov) * b;
+      var tv = (S.sel === null || S.sel === 'me' || S.sel === c.i) ? 1 : (linked[c.i] ? 0.55 : 0.18);
+      c.vis += (tv - c.vis) * b;
+    }
+    meHov += (((S.hover === 'me' || S.sel === 'me') ? 1 : 0) - meHov) * b;
+    draw();
+    placeUI();
+    requestAnimationFrame(frame);
+  }
+
+  MV.sky = {
+    init: function () {
+      stage = document.getElementById('stage');
+      canvas = document.getElementById('sky');
+      ctx = canvas.getContext('2d');
+      labelsEl = document.getElementById('labels');
+      meBtn = document.getElementById('me-btn');
+      panel = document.getElementById('panel');
+      navEl = document.getElementById('nav');
+
+      CONS.forEach(function (c, i) {
+        c.rgb = hexRgb(c.color);
+        conGlow[i] = makeGlow(c.rgb);
+      });
+      meGlow = makeGlow('246,224,160');
+      SPR = [makeGlow('200,185,245'), makeGlow('240,168,207'), makeGlow('160,200,245'), makeGlow('246,224,160'), makeGlow('147,128,228')];
+
+      CONS.forEach(function (c, i) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'label';
+        b.style.setProperty('--c', c.color);
+        b.textContent = c.name;
+        b.setAttribute('aria-label', 'Open ' + c.name);
+        b.addEventListener('mouseenter', function () { setHover(i, null); });
+        b.addEventListener('mouseleave', function () { setHover(null, null); });
+        b.addEventListener('focus', function () { setHover(i, null); });
+        b.addEventListener('blur', function () { setHover(null, null); });
+        b.addEventListener('click', function () { MV.go.openCon(i); });
+        labelsEl.appendChild(b);
+        labels.push(b);
+      });
+      meBtn.addEventListener('mouseenter', function () { setHover('me', null); });
+      meBtn.addEventListener('mouseleave', function () { setHover(null, null); });
+      meBtn.addEventListener('focus', function () { setHover('me', null); });
+      meBtn.addEventListener('blur', function () { setHover(null, null); });
+      meBtn.addEventListener('click', function () { MV.go.openMe(); });
+
+      canvas.addEventListener('pointerdown', onDown);
+      canvas.addEventListener('pointermove', onMove);
+      canvas.addEventListener('pointerup', onUp);
+      canvas.addEventListener('pointercancel', onUp);
+      canvas.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse' && ptCount === 0) { tpx = 0; tpy = 0; setHover(null, null); } });
+      canvas.addEventListener('wheel', function (e) {
+        e.preventDefault();
+        var p = localPt(e);
+        zoomAt(p[0], p[1], cam.k * Math.exp(-e.deltaY * 0.0016));
+        MV.tip.hide();
+      }, { passive: false });
+
+      layout();
+      focus();
+      snap();
+      requestAnimationFrame(frame);
+
+      var rt = null;
+      new ResizeObserver(function () {
+        clearTimeout(rt);
+        rt = setTimeout(function () { layout(); focus(); snap(); }, 60);
+      }).observe(stage);
+    },
+    focus: focus,
+    refresh: refresh,
+    zoomBy: function (f) {
+      zoomAt(camT.ax, camT.ay, cam.k * f);
+    },
+    burst: function (ci, j) { if (!reduce) burstFx = { ci: ci, j: j, t0: t }; },
+    isMobile: function () { return mobile; }
+  };
+})(window.MV);
+
+</script>
+<script>
+/* js/panel.js */
+/* Side panel (bottom sheet on phones): constellation list and the topic module. */
+window.MV = window.MV || {};
+(function (MV) {
+  'use strict';
+  var S = MV.S, D = MV.data, el = MV.el;
+  var panel, body;
+  var SECS = ['Understand it', 'Why it matters', 'Learn the technique', 'Question yourself', 'Visualise it', 'Take action', 'Reflect'];
+  var secEl = null, tabsEl = null, prevBtn = null, nextBtn = null, sec = 0, cur = null;
+
+  var ORN = '<svg class="orn" viewBox="0 0 220 14" aria-hidden="true" focusable="false"><defs><linearGradient id="og" gradientUnits="userSpaceOnUse" x1="0" x2="220" y1="0" y2="0"><stop offset="0" stop-color="#f1deae" stop-opacity="0"/><stop offset=".5" stop-color="#f1deae" stop-opacity=".75"/><stop offset="1" stop-color="#f1deae" stop-opacity="0"/></linearGradient></defs><path d="M0 7H92M128 7H220" stroke="url(#og)" stroke-width="1" fill="none"/><path d="M110 0Q111.5 5.5 117 7Q111.5 8.5 110 14Q108.5 8.5 103 7Q108.5 5.5 110 0Z" fill="#f1deae"/></svg>';
+
+  function ornament() { var d = el('div'); d.innerHTML = ORN; return d.firstChild; }
+
+  function head(color, phase, eyebrow, title) {
+    panel.style.setProperty('--c', color);
+    body.textContent = '';
+    var ph = el('span', { class: 'ph' }); ph.innerHTML = MV.moon(phase, 16);
+    body.appendChild(el('div', { class: 'p-eyebrow' }, [ph, el('span', { text: eyebrow })]));
+    var h = el('h2', { id: 'p-title', tabindex: '-1', text: title });
+    body.appendChild(h);
+    body.appendChild(ornament());
+    return h;
+  }
+
+  function sub(text, right) {
+    return el('h3', { class: 'sub' }, [el('span', { text: text }), right ? el('span', { class: 'cnt', text: right }) : null]);
+  }
+
+  function finish(h) {
+    panel.inert = false;
+    panel.classList.add('open');
+    panel.scrollTop = 0;
+    MV.go.sync();
+    MV.sky.focus();
+    if (h) requestAnimationFrame(function () { h.focus({ preventScroll: true }); });
+  }
+
+  function field(val, on, ph, rows) {
+    var ta = el('textarea', { class: 'field', rows: rows || 3, placeholder: ph || '' });
+    ta.value = val || '';
+    ta.addEventListener('input', function () { on(ta.value); });
+    return ta;
+  }
+
+  var P = MV.panel = {
+    init: function () {
+      panel = document.getElementById('panel');
+      body = document.getElementById('p-body');
+      document.getElementById('p-close').addEventListener('click', function () { MV.go.closePanel(); });
+    },
+    close: function () {
+      MV.stopPlayers();
+      panel.classList.remove('open');
+      panel.inert = true;
+      cur = null;
+    },
+
+    showCon: function (ci) {
+      MV.stopPlayers();
+      cur = null;
+      var C = MV.CONS[ci];
+      var h = head(C.color, ci, 'Constellation ' + (ci + 1) + ' of 8', C.name);
+      body.appendChild(el('p', { class: 'blurb', text: C.blurb }));
+      body.appendChild(sub('Stars in this constellation', D.lit(ci) + ' of 6 lit'));
+      var ul = el('ul', { class: 'stars' });
+      MV.TOPICS[ci].forEach(function (T, j) {
+        var b = el('button', { type: 'button', class: 'srow' + (D.isDone(ci, j) ? ' lit' : '') }, [
+          el('i', { class: 'dot' }), el('span', { class: 'sn', text: T.n }), el('span', { class: 'prog', text: D.isDone(ci, j) ? 'lit' : '' })
+        ]);
+        b.addEventListener('click', function () { MV.go.openTopic(ci, j); });
+        b.addEventListener('mouseenter', function () { S.hoverStar = { ci: ci, j: j }; });
+        b.addEventListener('mouseleave', function () { S.hoverStar = null; });
+        ul.appendChild(el('li', null, [b]));
+      });
+      body.appendChild(ul);
+      body.appendChild(el('div', { class: 'p-nav' }, [
+        el('button', { type: 'button', class: 'btn', text: 'Previous', onclick: function () { MV.go.openCon((ci + 7) % 8); } }),
+        el('button', { type: 'button', class: 'btn', text: 'Next', onclick: function () { MV.go.openCon((ci + 1) % 8); } })
+      ]));
+      finish(h);
+    },
+
+    showMe: function () {
+      MV.stopPlayers();
+      cur = null;
+      var h = head('#f3dfae', 4, 'The centre', 'ME');
+      body.appendChild(el('p', { class: 'blurb', text: 'Every constellation feeds the person you are becoming. Choose one to begin.' }));
+      body.appendChild(sub('The eight constellations', D.total() + ' of 48 lit'));
+      var ul = el('ul', { class: 'stars' });
+      MV.CONS.forEach(function (C, j) {
+        var dot = el('i', { class: 'dot' }); dot.style.setProperty('--dc', C.color);
+        var b = el('button', { type: 'button', class: 'srow pick' }, [dot, el('span', { class: 'sn', text: C.name }), el('span', { class: 'prog', text: D.lit(j) + '/6' })]);
+        b.addEventListener('click', function () { MV.go.openCon(j); });
+        ul.appendChild(el('li', null, [b]));
+      });
+      body.appendChild(ul);
+      finish(h);
+    },
+
+    showTopic: function (ci, j) {
+      MV.stopPlayers();
+      var C = MV.CONS[ci], T = MV.TOPICS[ci][j], key = ci + '-' + j;
+      cur = { ci: ci, j: j };
+      var h = head(C.color, ci, C.name + ' \u00B7 star ' + (j + 1) + ' of 6', T.n);
+      body.appendChild(el('p', { class: 'blurb', text: T.d }));
+      if (ci === 3 && j === 1) {
+        body.appendChild(el('button', { type: 'button', class: 'btn solid small pausenow', text: 'Take a pause now', onclick: function () { MV.pause.open(); } }));
+      }
+
+      var links = MV.linksFor(ci, j);
+      if (links.length) {
+        var row = el('div', { class: 'conn' }, [el('span', { class: 'conn-l', text: 'Connects to' })]);
+        links.forEach(function (l) {
+          var cc = MV.CONS[l.to[0]], tt = MV.TOPICS[l.to[0]][l.to[1]];
+          var chip = el('button', { type: 'button', class: 'chip', title: l.t }, [el('i', { class: 'dot' }), tt.n]);
+          chip.style.setProperty('--dc', cc.color);
+          chip.addEventListener('click', function () { MV.go.openTopic(l.to[0], l.to[1]); });
+          row.appendChild(chip);
+        });
+        body.appendChild(row);
+        body.appendChild(el('p', { class: 'conn-t', text: links[0].t }));
+      }
+
+      tabsEl = el('div', { class: 'tabs', role: 'tablist' });
+      SECS.forEach(function (name, i) {
+        var b = el('button', { type: 'button', class: 'tab', role: 'tab', 'aria-label': name, title: name, text: 'ABCDEFG'.charAt(i) });
+        b.addEventListener('click', function () { show(i); });
+        tabsEl.appendChild(b);
+      });
+      body.appendChild(tabsEl);
+      secEl = el('div', { class: 'sec' });
+      body.appendChild(secEl);
+      prevBtn = el('button', { type: 'button', class: 'btn', text: 'Back' });
+      nextBtn = el('button', { type: 'button', class: 'btn solid', text: 'Next' });
+      prevBtn.addEventListener('click', function () { show(sec - 1); });
+      nextBtn.addEventListener('click', function () { show(sec + 1); });
+      body.appendChild(el('div', { class: 'p-nav' }, [prevBtn, nextBtn]));
+
+      sec = 0;
+      render(ci, j, T, key);
+      finish(h);
+    }
+  };
+
+  function tabState(ci, j) {
+    var a = D.ans(ci, j);
+    var has = [false, false, false, a.q.some(function (x) { return x.trim(); }), false, !!a.a || !!a.an.trim(), a.r.some(function (x) { return x.trim(); })];
+    Array.prototype.forEach.call(tabsEl.children, function (b, i) {
+      b.classList.toggle('on', i === sec);
+      b.classList.toggle('has', has[i] && i !== sec);
+      b.setAttribute('aria-selected', i === sec ? 'true' : 'false');
+    });
+  }
+
+  function show(i) {
+    if (!cur || i < 0 || i > 6) return;
+    sec = i;
+    render(cur.ci, cur.j, MV.TOPICS[cur.ci][cur.j], cur.ci + '-' + cur.j);
+  }
+
+  function render(ci, j, T, key) {
+    MV.stopPlayers();
+    var a = D.ans(ci, j);
+    var save = MV.debounce(function () { D.saveAns(); tabState(ci, j); }, 350);
+    var touch = function () { a.ts = Date.now(); save(); };
+    secEl.textContent = '';
+    secEl.appendChild(el('h3', { class: 'stitle' }, [el('span', { class: 'let', text: 'ABCDEFG'.charAt(sec) }), SECS[sec]]));
+
+    if (sec === 0) secEl.appendChild(el('p', { text: T.u }));
+    if (sec === 1) secEl.appendChild(el('p', { text: T.w }));
+    if (sec === 2) {
+      var ol = el('ol', { class: 'steps' });
+      T.t.forEach(function (s) {
+        var ex = s.indexOf('Example:') === 0;
+        ol.appendChild(el('li', { class: ex ? 'ex' : '' }, [ex ? el('b', { text: 'Example ' }) : null, ex ? s.replace(/^Example:\s*/, '') : s]));
+      });
+      secEl.appendChild(ol);
+    }
+    if (sec === 3) {
+      secEl.appendChild(el('p', { class: 'hintp', text: 'Write freely. Your answers save as you type and stay in this browser.' }));
+      T.q.forEach(function (q, i) {
+        var id = 'q-' + key + '-' + i;
+        secEl.appendChild(el('label', { class: 'qlabel', for: id, text: q }));
+        var ta = field(a.q[i], function (v) { a.q[i] = v; touch(); }, 'Your answer...', 3);
+        ta.id = id;
+        secEl.appendChild(ta);
+      });
+    }
+    if (sec === 4) {
+      secEl.appendChild(el('p', { text: 'A short guided rehearsal, about a minute. Find a comfortable position and take your time.' }));
+      var lines = ['Settle in and let your breathing slow.'].concat(T.v, ['Take one slow breath, and carry this feeling into your day.']);
+      secEl.appendChild(MV.player(lines, { secs: 11 }));
+    }
+    if (sec === 5) {
+      secEl.appendChild(el('p', { class: 'challenge', text: T.a }));
+      var ck = el('button', { type: 'button', class: 'check' + (a.a ? ' on' : ''), 'aria-pressed': a.a ? 'true' : 'false' }, [el('i', { class: 'box' }), 'I did it']);
+      ck.addEventListener('click', function () {
+        a.a = a.a ? 0 : 1; touch();
+        ck.classList.toggle('on', !!a.a); ck.setAttribute('aria-pressed', a.a ? 'true' : 'false');
+        if (a.a) MV.toast('Well done. Small actions are how change happens.');
+      });
+      secEl.appendChild(ck);
+      var id = 'an-' + key;
+      secEl.appendChild(el('label', { class: 'qlabel', for: id, text: 'How did it go?' }));
+      var ta = field(a.an, function (v) { a.an = v; touch(); }, 'What happened, and how did it feel?', 3);
+      ta.id = id;
+      secEl.appendChild(ta);
+    }
+    if (sec === 6) {
+      var rq = ['What did I learn?', 'What would I do differently?'];
+      rq.forEach(function (q, i) {
+        var id = 'r-' + key + '-' + i;
+        secEl.appendChild(el('label', { class: 'qlabel', for: id, text: q }));
+        var ta = field(a.r[i], function (v) { a.r[i] = v; touch(); }, 'Your thoughts...', 3);
+        ta.id = id;
+        secEl.appendChild(ta);
+      });
+      var btn = el('button', { type: 'button', class: 'btn solid wide' });
+      var note = el('p', { class: 'hintp' });
+      function paint() {
+        var d = D.isDone(ci, j);
+        btn.textContent = d ? 'Lit. Tap to undo' : 'Mark as complete and light this star';
+        btn.classList.toggle('lit', d);
+        note.textContent = d ? 'You can come back to this lesson any time.' : 'Complete does not mean perfect. Mark it when you have given it a real go.';
+      }
+      btn.addEventListener('click', function () {
+        var v = !D.isDone(ci, j);
+        a.ts = Date.now(); D.saveAns();
+        D.setDone(ci, j, v);
+        MV.sky.refresh();
+        if (v) {
+          MV.sky.burst(ci, j);
+          MV.toast(D.lit(ci) === 6 ? 'Constellation complete: ' + MV.CONS[ci].name + '. Beautiful.' : 'A star lit. Small steps count.');
+        }
+        paint();
+      });
+      paint();
+      secEl.appendChild(btn);
+      secEl.appendChild(note);
+    }
+
+    prevBtn.disabled = sec === 0;
+    nextBtn.hidden = sec === 6;
+    nextBtn.textContent = SECS[Math.min(sec + 1, 6)];
+    tabState(ci, j);
+  }
+})(window.MV);
+
+</script>
+<script>
+/* js/views.js */
+/* Full-screen views: Today, Studio, Journal, Progress. */
+window.MV = window.MV || {};
+(function (MV) {
+  'use strict';
+  var D = MV.data, el = MV.el;
+  var root, todayRefresh = null;
+
+  function head(title, subtitle) {
+    return el('header', { class: 'vhead' }, [
+      el('h2', { text: title }),
+      subtitle ? el('p', { text: subtitle }) : null
+    ]);
+  }
+  function textField(id, val, on, ph, rows) {
+    var ta = el('textarea', { class: 'field', id: id, rows: rows || 2, placeholder: ph || '' });
+    ta.value = val || '';
+    ta.addEventListener('input', function () { on(ta.value); });
+    return ta;
+  }
+  var ICON = {
+    sunrise: '<svg viewBox="0 0 32 32" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M6 22h20M10 22a6 6 0 0 1 12 0M16 8v4M7.5 13.5l2.2 2.2M24.5 13.5l-2.2 2.2M3 18h3M26 18h3"/></svg>',
+    sun: '<svg viewBox="0 0 32 32" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="16" cy="16" r="5"/><path d="M16 4v4M16 24v4M4 16h4M24 16h4M7.5 7.5l2.8 2.8M21.7 21.7l2.8 2.8M24.5 7.5l-2.8 2.8M10.3 21.7l-2.8 2.8"/></svg>',
+    moon: '<svg viewBox="0 0 32 32" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 20.5A10 10 0 0 1 11.5 8a10 10 0 1 0 12.5 12.5z"/><path d="M23 6v4M21 8h4"/></svg>'
+  };
+
+  /* ================= TODAY ================= */
+  function renderToday(w) {
+    var date = MV.today(), d = D.day(date), total = D.dayTotal();
+    w.appendChild(head('Today', MV.fmt(date)));
+
+    var ringWrap = el('div', { class: 'ringwrap' });
+    var msg = el('p', { class: 'ringmsg' });
+    var step = D.currentStep();
+    var stepBox = el('div', { class: 'stepbox' });
+    if (step <= 30) {
+      var P = MV.PROGRAM[step - 1];
+      stepBox.appendChild(el('span', { class: 'conn-l', text: 'Your 30-day programme: day ' + step }));
+      stepBox.appendChild(el('strong', { text: P.title }));
+      stepBox.appendChild(el('span', { class: 'stepbtns' }, [
+        P.r ? el('button', { type: 'button', class: 'btn small', text: 'Open lesson', onclick: function () { MV.go.openTopic(P.r[0], P.r[1]); } }) : null,
+        el('button', { type: 'button', class: 'btn small', text: 'See programme', onclick: function () { MV.go.view('progress'); } })
+      ]));
+    } else {
+      stepBox.appendChild(el('strong', { text: 'You have completed the 30-day programme.' }));
+    }
+    w.appendChild(el('div', { class: 'todaytop' }, [ringWrap, el('div', { class: 'todaymsg' }, [msg, stepBox])]));
+
+    var rows = [], nums = {};
+    function upd() {
+      var n = D.dayDone(date);
+      var C = 2 * Math.PI * 34;
+      ringWrap.innerHTML = '<svg viewBox="0 0 84 84" width="96" height="96" role="img" aria-label="' + n + ' of ' + total + ' practices done today"><circle cx="42" cy="42" r="34" fill="none" stroke="rgba(190,175,240,.2)" stroke-width="4"/><circle cx="42" cy="42" r="34" fill="none" stroke="#f1deae" stroke-width="4" stroke-linecap="round" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + (C * (1 - n / total)).toFixed(1) + '" transform="rotate(-90 42 42)" style="filter:drop-shadow(0 0 5px rgba(241,222,174,.6))"/><text x="42" y="46" text-anchor="middle" fill="#eeebff" font-size="18" font-family="Cormorant Garamond, Georgia, serif" font-weight="600">' + n + '/' + total + '</text></svg>';
+      msg.textContent = n === 0 ? 'Begin anywhere. One small practice counts.' : n < 5 ? 'A good start. Anything you do today counts.' : n < 10 ? 'Lovely rhythm. The sky is brighter for it.' : 'A full sky today. Rest well.';
+      rows.forEach(function (r) { r.node.classList.toggle('done', D.itemDone(r.it, d, date)); });
+    }
+
+    todayRefresh = function () {
+      Object.keys(nums).forEach(function (k) { nums[k].textContent = String(d.n[k] || 0); });
+      upd();
+    };
+    var periods = el('div', { class: 'periods' });
+    MV.DAILY.forEach(function (p) {
+      var ic = el('span', { class: 'picon' }); ic.innerHTML = ICON[p.icon];
+      var col = el('section', { class: 'period' }, [
+        el('header', { class: 'phead' }, [ic, el('div', null, [el('h3', { text: p.t }), el('p', { text: p.sub })])])
+      ]);
+      p.items.forEach(function (it) {
+        var node = el('div', { class: 'item' });
+        var title = el('div', { class: 'ititle' }, [el('strong', { text: it.t }), el('span', { class: 'ih', text: it.h })]);
+        var mark = el('span', { class: 'imark', 'aria-hidden': 'true' });
+        function save() { D.saveDaily(); upd(); }
+
+        if (it.k === 'tick') {
+          var b = el('button', { type: 'button', class: 'chk', 'aria-pressed': d.c[it.id] ? 'true' : 'false', 'aria-label': 'Done: ' + it.t });
+          b.addEventListener('click', function () { d.c[it.id] = d.c[it.id] ? 0 : 1; b.setAttribute('aria-pressed', d.c[it.id] ? 'true' : 'false'); save(); });
+          node.appendChild(el('div', { class: 'irow' }, [b, title]));
+        } else if (it.k === 'player') {
+          var cb = el('button', { type: 'button', class: 'chk', 'aria-pressed': d.c[it.id] ? 'true' : 'false', 'aria-label': 'Done: ' + it.t });
+          cb.addEventListener('click', function () { d.c[it.id] = d.c[it.id] ? 0 : 1; cb.setAttribute('aria-pressed', d.c[it.id] ? 'true' : 'false'); save(); });
+          var holder = el('div', { class: 'pholder' });
+          var mins = 3;
+          var chips = el('div', { class: 'durs' }, [el('span', { text: 'Length' })]);
+          [3, 4, 5].forEach(function (m) {
+            var c = el('button', { type: 'button', class: 'chip' + (m === 3 ? ' on' : ''), text: m + ' min' });
+            c.addEventListener('click', function () { mins = m; Array.prototype.forEach.call(chips.querySelectorAll('.chip'), function (x) { x.classList.remove('on'); }); c.classList.add('on'); });
+            chips.appendChild(c);
+          });
+          var go = el('button', { type: 'button', class: 'btn small', text: 'Begin visualisation' });
+          go.addEventListener('click', function () {
+            holder.textContent = '';
+            holder.appendChild(MV.player(MV.MORNING, { secs: mins * 60 / MV.MORNING.length, onDone: function () { d.c[it.id] = 1; cb.setAttribute('aria-pressed', 'true'); save(); MV.toast('Beautiful. Visualisation done.'); } }));
+          });
+          node.appendChild(el('div', { class: 'irow' }, [cb, title]));
+          node.appendChild(el('div', { class: 'iextra' }, [chips, go]));
+          node.appendChild(holder);
+        } else if (it.k === 'text') {
+          node.appendChild(el('div', { class: 'irow' }, [mark, title]));
+          var sv = MV.debounce(function () { D.saveDaily(); upd(); }, 350);
+          node.appendChild(textField('t-' + it.id, d.t[it.id], function (v) { d.t[it.id] = v; sv(); }, it.ph, 2));
+        } else if (it.k === 'count') {
+          var num = el('span', { class: 'num', text: String(d.n[it.id] || 0) });
+          nums[it.id] = num;
+          var plus = el('button', { type: 'button', class: 'tap', 'aria-label': 'Add one: ' + it.t, text: '+1' });
+          var minus = el('button', { type: 'button', class: 'tapm', 'aria-label': 'Remove one: ' + it.t, text: '\u2212' });
+          function set(v) { d.n[it.id] = Math.max(0, v); num.textContent = String(d.n[it.id]); save(); }
+          plus.addEventListener('click', function () { set((d.n[it.id] || 0) + 1); });
+          minus.addEventListener('click', function () { set((d.n[it.id] || 0) - 1); });
+          node.appendChild(el('div', { class: 'irow' }, [mark, title, el('span', { class: 'counter' }, [minus, num, plus])]));
+          if (it.id === 'd4') node.appendChild(el('div', { class: 'iextra' }, [el('button', { type: 'button', class: 'btn small solid', text: 'Take a pause now', onclick: function () { MV.pause.open(); } })]));
+        } else if (it.k === 'journal') {
+          node.appendChild(el('div', { class: 'irow' }, [mark, title]));
+          node.appendChild(el('div', { class: 'iextra' }, [el('button', { type: 'button', class: 'btn small', text: 'Open journal', onclick: function () { MV.go.view('journal'); } })]));
+        }
+        rows.push({ it: it, node: node });
+        col.appendChild(node);
+      });
+      periods.appendChild(col);
+    });
+    w.appendChild(periods);
+    w.appendChild(el('p', { class: 'fine', text: 'Your entries save automatically and stay in this browser. A day counts as practised when you do any one thing here.' }));
+    upd();
+  }
+
+  /* ================= STUDIO ================= */
+  function renderStudio(w) {
+    w.appendChild(head('Visualisation Studio', 'Pick a scene and rehearse it slowly. A guided script, a few questions, and room to write.'));
+    var grid = el('div', { class: 'sgrid' });
+    w.appendChild(grid);
+    var sess = el('div', { class: 'session' });
+    sess.hidden = true;
+    w.appendChild(sess);
+
+    MV.STUDIO.forEach(function (sc, idx) {
+      var s = D.studio(sc.id);
+      var b = el('button', { type: 'button', class: 'scard' }, [
+        el('span', { class: 'sorb', 'aria-hidden': 'true' }),
+        el('span', { class: 'st', text: sc.t }),
+        el('span', { class: 'sc', text: s.log.length ? 'Practised ' + s.log.length + (s.log.length === 1 ? ' time' : ' times') : 'Not yet practised' })
+      ]);
+      b.style.setProperty('--c', sc.c);
+      b.addEventListener('click', function () { open(sc); });
+      grid.appendChild(b);
+    });
+
+    function open(sc) {
+      MV.stopPlayers();
+      var s = D.studio(sc.id);
+      grid.hidden = true; sess.hidden = false; sess.textContent = '';
+      sess.style.setProperty('--c', sc.c);
+      var save = MV.debounce(function () { D.saveStudio(); }, 350);
+      sess.appendChild(el('button', { type: 'button', class: 'btn small back', text: 'All scenes', onclick: function () { MV.stopPlayers(); sess.hidden = true; grid.hidden = false; MV.views.open('studio'); } }));
+      sess.appendChild(el('h3', { class: 'sh', text: sc.t }));
+      sess.appendChild(el('p', { class: 'sintro', text: sc.intro }));
+      var lines = ['Settle into a comfortable position. Let your breathing slow.'].concat(sc.s, ['Take one slow breath, and carry this feeling into your day.']);
+      var marked = false;
+      sess.appendChild(MV.player(lines, { secs: 11, onDone: function () { if (!marked) { marked = true; D.studioMark(sc.id); MV.toast('Scene practised. Lovely.'); } } }));
+      sess.appendChild(el('h4', { class: 'sq', text: 'Questions' }));
+      sc.q.forEach(function (q, i) {
+        var id = 'sq-' + sc.id + '-' + i;
+        sess.appendChild(el('label', { class: 'qlabel', for: id, text: q }));
+        sess.appendChild(textField(id, s.q[i], function (v) { s.q[i] = v; s.ts = Date.now(); save(); }, 'Your answer...', 3));
+      });
+      sess.appendChild(el('h4', { class: 'sq', text: 'Record a reflection' }));
+      sess.appendChild(textField('sr-' + sc.id, s.r, function (v) { s.r = v; s.ts = Date.now(); save(); }, 'How did that feel? What stood out?', 4));
+      sess.appendChild(el('div', { class: 'srow2' }, [
+        el('button', { type: 'button', class: 'btn solid', text: 'Mark as practised', onclick: function () { D.studioMark(sc.id); marked = true; MV.toast('Scene practised. Lovely.'); } }),
+        el('span', { class: 'fine', text: 'Saved as you type.' })
+      ]));
+      root.scrollTop = 0;
+    }
+  }
+
+  /* ================= JOURNAL ================= */
+  function renderJournal(w) {
+    w.appendChild(head('Journal', 'A quiet place to think. Everything here stays private to this browser.'));
+    var tabs = el('div', { class: 'jtabs', role: 'tablist' });
+    var body = el('div', { class: 'jbody' });
+    var tw = el('button', { type: 'button', class: 'jt on', role: 'tab', text: 'Write' });
+    var tr = el('button', { type: 'button', class: 'jt', role: 'tab', text: 'Review' });
+    tabs.appendChild(tw); tabs.appendChild(tr);
+    w.appendChild(tabs); w.appendChild(body);
+    tw.addEventListener('click', function () { tw.classList.add('on'); tr.classList.remove('on'); write(); });
+    tr.addEventListener('click', function () { tr.classList.add('on'); tw.classList.remove('on'); review('all'); });
+
+    var di = Math.floor(MV.parse(MV.today()).getTime() / 86400000);
+    var pi = ((di % MV.PROMPTS.length) + MV.PROMPTS.length) % MV.PROMPTS.length;
+
+    function write() {
+      body.textContent = '';
+      var chips = el('div', { class: 'pchips' });
+      var title = el('p', { class: 'jprompt' });
+      var ta = el('textarea', { class: 'field journal', id: 'j-text', rows: 9, placeholder: 'Start writing...' });
+      function setP(i) {
+        pi = i;
+        title.textContent = MV.PROMPTS[i];
+        Array.prototype.forEach.call(chips.children, function (c, k) { c.classList.toggle('on', k === i); });
+      }
+      MV.PROMPTS.forEach(function (p, i) {
+        var c = el('button', { type: 'button', class: 'chip', text: p });
+        c.addEventListener('click', function () { setP(i); ta.focus(); });
+        chips.appendChild(c);
+      });
+      var save = el('button', { type: 'button', class: 'btn solid', text: 'Save entry' });
+      save.addEventListener('click', function () {
+        var v = ta.value.trim();
+        if (!v) { MV.toast('Write a few words first.'); return; }
+        D.addEntry(MV.PROMPTS[pi], v);
+        ta.value = '';
+        MV.toast('Saved to your journal.');
+        todays();
+      });
+      var shuffle = el('button', { type: 'button', class: 'btn small', text: 'Another prompt', onclick: function () { setP((pi + 1) % MV.PROMPTS.length); } });
+      body.appendChild(el('p', { class: 'conn-l', text: 'Prompt for today' }));
+      body.appendChild(title);
+      body.appendChild(el('div', { class: 'jtools' }, [shuffle]));
+      body.appendChild(ta);
+      body.appendChild(el('div', { class: 'srow2' }, [save, el('span', { class: 'fine', text: 'Or choose any prompt below.' })]));
+      body.appendChild(chips);
+      var list = el('div', { class: 'jtoday' });
+      body.appendChild(list);
+      setP(pi);
+      function todays() {
+        list.textContent = '';
+        var t = D.entries().filter(function (e) { return e.date === MV.today(); }).sort(function (a, b) { return b.ts - a.ts; });
+        if (!t.length) return;
+        list.appendChild(el('h4', { class: 'sq', text: 'Written today' }));
+        t.forEach(function (e) { list.appendChild(entry({ src: 'journal', id: e.id, ts: e.ts, title: e.p, text: e.x }, todays)); });
+      }
+      todays();
+    }
+
+    function entry(r, after) {
+      var node = el('article', { class: 'entry ' + r.src }, [
+        el('div', { class: 'emeta' }, [
+          el('span', { class: 'etag', text: r.src === 'journal' ? 'Journal' : r.src === 'lesson' ? 'Lesson' : 'Studio' }),
+          el('span', { text: new Date(r.ts || Date.now()).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) })
+        ]),
+        el('h4', { text: r.title }),
+        el('p', { text: r.text })
+      ]);
+      if (r.src === 'journal') {
+        node.appendChild(el('button', { type: 'button', class: 'del', text: 'Delete', onclick: function () { D.removeEntry(r.id); after(); } }));
+      }
+      return node;
+    }
+
+    function review(filter) {
+      body.textContent = '';
+      var all = D.reflections();
+      var fl = el('div', { class: 'pchips' });
+      [['all', 'All'], ['journal', 'Journal'], ['lesson', 'Lessons'], ['studio', 'Studio']].forEach(function (f) {
+        var c = el('button', { type: 'button', class: 'chip' + (f[0] === filter ? ' on' : ''), text: f[1] });
+        c.addEventListener('click', function () { review(f[0]); });
+        fl.appendChild(c);
+      });
+      body.appendChild(fl);
+      var items = all.filter(function (r) { return filter === 'all' || r.src === filter; });
+      if (!items.length) {
+        body.appendChild(el('p', { class: 'empty', text: 'Nothing here yet. Your journal entries, lesson reflections and studio reflections will gather in this place.' }));
+        return;
+      }
+      var last = '';
+      items.forEach(function (r) {
+        if (r.date !== last) { body.appendChild(el('h4', { class: 'dayhead', text: MV.fmt(r.date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) })); last = r.date; }
+        body.appendChild(entry(r, function () { review(filter); }));
+      });
+    }
+    write();
+  }
+
+  /* ================= PROGRESS ================= */
+  function renderProgress(w) {
+    w.appendChild(head('Progress', 'Consistency matters more than perfection. Every practice lights the sky a little more.'));
+    var R = D.rhythm();
+    var stats = el('div', { class: 'stats' });
+    [[D.total() + ' / 48', 'stars lit'], [String(D.pauseCount()), 'pauses taken'], [String(R.total), 'days practised'], [String(R.current), 'day rhythm'], [String(R.best), 'best rhythm']].forEach(function (s) {
+      stats.appendChild(el('div', { class: 'stat' }, [el('strong', { text: s[0] }), el('span', { text: s[1] })]));
+    });
+    w.appendChild(stats);
+    w.appendChild(el('p', { class: 'fine', text: 'Your rhythm keeps going if you miss a single day. Rest days are part of it. Start again whenever you like.' }));
+
+    /* last 14 days */
+    var set = D.practised(), today = MV.today();
+    var strip = el('div', { class: 'strip' });
+    for (var i = 13; i >= 0; i--) {
+      var k = MV.addDays(today, -i), n = D.dayDone(k);
+      var lvl = n >= 10 ? 3 : n >= 5 ? 2 : set[k] ? 1 : 0;
+      var cell = el('div', { class: 'day l' + lvl + (k === today ? ' today' : ''), title: MV.fmt(k) + (set[k] ? ': practised' : '') }, [
+        el('i'), el('span', { text: MV.parse(k).toLocaleDateString('en-GB', { weekday: 'narrow' }) })
+      ]);
+      strip.appendChild(cell);
+    }
+    w.appendChild(el('h3', { class: 'psub', text: 'The last 14 days' }));
+    w.appendChild(strip);
+
+    /* pauses */
+    var pz = D.pauses();
+    w.appendChild(el('h3', { class: 'psub', text: 'Your pauses' }));
+    if (!pz.length) {
+      w.appendChild(el('p', { class: 'empty', text: 'The pause is the most important skill here. Tap the Pause button any time you feel yourself about to react.' }));
+    } else {
+      var pl = el('ul', { class: 'plist' });
+      pz.slice(0, 5).forEach(function (p) {
+        var bits = [];
+        if (p.f) bits.push('Felt ' + p.f.toLowerCase());
+        if (p.r) bits.push('chose to ' + p.r.charAt(0).toLowerCase() + p.r.slice(1));
+        pl.appendChild(el('li', null, [el('span', { class: 'pdate', text: MV.fmt(p.date, { day: 'numeric', month: 'short' }) }), el('span', { text: bits.length ? bits.join(', ') + '.' : 'A pause, taken.' })]));
+      });
+      w.appendChild(pl);
+    }
+
+    /* constellations */
+    w.appendChild(el('h3', { class: 'psub', text: 'Your stars' }));
+    var cl = el('div', { class: 'crows' });
+    MV.CONS.forEach(function (C, ci) {
+      var gl = el('span', { class: 'glyphs' });
+      for (var j = 0; j < 6; j++) {
+        var g = el('i', { class: 'g' + (D.isDone(ci, j) ? ' lit' : ''), title: MV.TOPICS[ci][j].n });
+        gl.appendChild(g);
+      }
+      var b = el('button', { type: 'button', class: 'crow' }, [el('span', { class: 'cn', text: C.name }), gl, el('span', { class: 'cc', text: D.lit(ci) + '/6' })]);
+      b.style.setProperty('--c', C.color);
+      b.addEventListener('click', function () { MV.go.view('map'); MV.go.openCon(ci); });
+      cl.appendChild(b);
+    });
+    w.appendChild(cl);
+
+    /* programme */
+    w.appendChild(el('h3', { class: 'psub', text: '30-day mental fitness programme' }));
+    w.appendChild(el('p', { class: 'fine', text: MV.data.progCount() + ' of 30 days complete. Take them in your own time. Missing a day never loses your place.' }));
+    var cur = D.currentStep(), pick = cur <= 30 ? cur : 30;
+    var detail = el('div', { class: 'pdetail' });
+    var grid = el('div', { class: 'pgrid' });
+    function paintDetail() {
+      detail.textContent = '';
+      var P = MV.PROGRAM[pick - 1];
+      var week = MV.WEEKS.filter(function (x) { return pick >= x.from && pick <= x.to; })[0];
+      detail.appendChild(el('span', { class: 'conn-l', text: 'Day ' + pick + ' \u00B7 ' + week.t }));
+      detail.appendChild(el('h4', { text: P.title }));
+      detail.appendChild(el('p', { text: P.task }));
+      detail.appendChild(el('div', { class: 'stepbtns' }, [
+        P.r ? el('button', { type: 'button', class: 'btn small', text: 'Open lesson', onclick: function () { MV.go.openTopic(P.r[0], P.r[1]); } }) : el('button', { type: 'button', class: 'btn small', text: 'Open journal', onclick: function () { MV.go.view('journal'); } }),
+        el('button', { type: 'button', class: 'btn small solid', text: D.progDone(pick) ? 'Completed. Tap to undo' : 'Mark day complete', onclick: function () { D.toggleProg(pick); if (D.progDone(pick)) MV.toast('Day ' + pick + ' complete. Well done.'); MV.views.open('progress'); } })
+      ]));
+    }
+    MV.WEEKS.forEach(function (wk) {
+      grid.appendChild(el('p', { class: 'wk', text: 'Week ' + (MV.WEEKS.indexOf(wk) + 1) + ': ' + wk.t }));
+      var row = el('div', { class: 'prow' });
+      for (var d = wk.from; d <= wk.to; d++) {
+        (function (day) {
+          var b = el('button', { type: 'button', class: 'pd' + (D.progDone(day) ? ' done' : '') + (day === cur ? ' now' : '') + (day === pick ? ' sel' : ''), text: String(day), 'aria-label': 'Day ' + day + (D.progDone(day) ? ', complete' : '') });
+          b.addEventListener('click', function () {
+            pick = day;
+            Array.prototype.forEach.call(grid.querySelectorAll('.pd'), function (x) { x.classList.toggle('sel', x === b); });
+            paintDetail();
+          });
+          row.appendChild(b);
+        })(d);
+      }
+      grid.appendChild(row);
+    });
+    w.appendChild(grid);
+    w.appendChild(detail);
+    paintDetail();
+
+    /* reflections */
+    var refl = D.reflections();
+    w.appendChild(el('h3', { class: 'psub', text: 'Personal reflections' }));
+    if (!refl.length) {
+      w.appendChild(el('p', { class: 'empty', text: 'Your reflections will appear here as you write them.' }));
+    } else {
+      w.appendChild(el('p', { class: 'fine', text: refl.length + (refl.length === 1 ? ' reflection' : ' reflections') + ' so far. Here are the latest.' }));
+      refl.slice(0, 3).forEach(function (r) {
+        w.appendChild(el('article', { class: 'entry ' + r.src }, [
+          el('div', { class: 'emeta' }, [el('span', { class: 'etag', text: r.src === 'journal' ? 'Journal' : r.src === 'lesson' ? 'Lesson' : 'Studio' }), el('span', { text: MV.fmt(r.date) })]),
+          el('h4', { text: r.title }),
+          el('p', { text: r.text.length > 220 ? r.text.slice(0, 220) + '...' : r.text })
+        ]));
+      });
+      w.appendChild(el('button', { type: 'button', class: 'btn small', text: 'Read all in your journal', onclick: function () { MV.go.view('journal'); } }));
+    }
+  }
+
+  MV.on('paused', function () {
+    if (MV.S.view === 'today' && todayRefresh) todayRefresh();
+    else if (MV.S.view === 'progress') MV.views.open('progress');
+  });
+
+  var R = { today: renderToday, studio: renderStudio, journal: renderJournal, progress: renderProgress };
+
+  MV.views = {
+    init: function () { root = document.getElementById('view'); },
+    open: function (name) {
+      MV.stopPlayers();
+      root.className = 'view open v-' + name;
+      root.textContent = '';
+      var wrap = el('div', { class: 'vwrap' });
+      root.appendChild(wrap);
+      R[name](wrap);
+      root.scrollTop = 0;
+    },
+    close: function () {
+      MV.stopPlayers();
+      root.className = 'view';
+      root.textContent = '';
+    }
+  };
+})(window.MV);
+
+</script>
+<script>
+/* js/pause.js */
+/* The Pause: a guided stop, breathe, name it, control, choose flow. Reachable from every screen. */
+window.MV = window.MV || {};
+(function (MV) {
+  'use strict';
+  var el = MV.el, D = MV.data;
+  var root = null, timers = [], state = null, openerEl = null;
+
+  var FEELS = ['Angry', 'Anxious', 'Hurt', 'Embarrassed', 'Overwhelmed', 'Frustrated', 'Sad', 'Jealous', 'Disappointed', 'Not sure'];
+  var RESP = ['Wait a little longer', 'Speak calmly', 'Ask a question', 'Set a boundary', 'Walk away for now', 'Let it go'];
+  var LAST = 4;
+  var X = '<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14"/></svg>';
+
+  function clear() { timers.forEach(clearTimeout); timers = []; }
+  function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+
+  function chips(list, current, onPick) {
+    var wrap = el('div', { class: 'pchips2' });
+    list.forEach(function (name) {
+      var b = el('button', { type: 'button', class: 'chip' + (current === name ? ' on' : ''), 'aria-pressed': current === name ? 'true' : 'false', text: name });
+      b.addEventListener('click', function () {
+        var on = !b.classList.contains('on');
+        Array.prototype.forEach.call(wrap.children, function (x) { x.classList.remove('on'); x.setAttribute('aria-pressed', 'false'); });
+        if (on) { b.classList.add('on'); b.setAttribute('aria-pressed', 'true'); }
+        onPick(on ? name : '');
+      });
+      wrap.appendChild(b);
+    });
+    return wrap;
+  }
+
+  function breathe(cue, count, next) {
+    var n = 0, TOTAL = 3;
+    function cycle() {
+      if (!root || root.hidden) return;
+      if (n >= TOTAL) {
+        cue.textContent = 'Well done. Continue when you are ready.';
+        count.textContent = '';
+        next.classList.add('pulse');
+        return;
+      }
+      n++;
+      count.textContent = 'Breath ' + n + ' of ' + TOTAL;
+      cue.textContent = 'Breathe in';
+      later(function () { cue.textContent = 'Breathe out'; }, 4000);
+      later(cycle, 10000);
+    }
+    cycle();
+  }
+
+  function render() {
+    clear();
+    root.textContent = '';
+    var dots = el('div', { class: 'pdots2', 'aria-hidden': 'true' });
+    for (var i = 0; i <= LAST; i++) dots.appendChild(el('i', { class: i < state.step ? 'seen' : i === state.step ? 'now' : '' }));
+    var closeBtn = el('button', { type: 'button', class: 'pclose', 'aria-label': 'Close the pause', onclick: close });
+    closeBtn.innerHTML = X;
+    root.appendChild(el('div', { class: 'ptop' }, [el('span', { class: 'plabel', text: 'The pause' }), dots, closeBtn]));
+
+    var body = el('div', { class: 'pbody' });
+    var foot = el('div', { class: 'pfoot' });
+    root.appendChild(body);
+    root.appendChild(foot);
+
+    var back = el('button', { type: 'button', class: 'btn', text: 'Back' });
+    var next = el('button', { type: 'button', class: 'btn solid', text: 'Continue' });
+    back.addEventListener('click', function () { go(state.step - 1); });
+    next.addEventListener('click', function () { go(state.step + 1); });
+    if (state.step > 0 && state.step < LAST) foot.appendChild(back);
+    if (state.step < LAST) foot.appendChild(next);
+
+    var h = el('h2', { class: 'ph2', tabindex: '-1' });
+    body.appendChild(h);
+
+    if (state.step === 0) {
+      h.textContent = 'Stop.';
+      body.appendChild(el('p', { class: 'pp', text: 'Whatever just happened, you do not have to react yet.' }));
+      body.appendChild(el('div', { class: 'porb', 'aria-hidden': 'true' }));
+      var cue = el('p', { class: 'pcue', 'aria-live': 'polite', text: 'Breathe in' });
+      var count = el('p', { class: 'pcount', text: 'Breath 1 of 3' });
+      body.appendChild(cue);
+      body.appendChild(count);
+      breathe(cue, count, next);
+    } else if (state.step === 1) {
+      h.textContent = 'Name it.';
+      body.appendChild(el('p', { class: 'pp', text: 'What am I feeling right now? A name takes the edge off.' }));
+      body.appendChild(chips(FEELS, state.feel, function (v) { state.feel = v; }));
+    } else if (state.step === 2) {
+      h.textContent = 'What is in my control?';
+      body.appendChild(el('p', { class: 'pp', text: 'What can I influence here, and what is not mine to carry? Writing is optional.' }));
+      var ta = el('textarea', { class: 'field', id: 'pause-ctl', rows: 4, placeholder: 'In my control: ... Not in my control: ...' });
+      ta.value = state.ctl;
+      ta.addEventListener('input', function () { state.ctl = ta.value; });
+      body.appendChild(ta);
+    } else if (state.step === 3) {
+      h.textContent = 'Choose your response.';
+      body.appendChild(el('p', { class: 'pp', text: 'What would the person I am becoming do next?' }));
+      body.appendChild(chips(RESP, state.resp, function (v) { state.resp = v; }));
+      next.textContent = 'Finish';
+    } else {
+      h.textContent = 'You paused.';
+      if (!state.logged) { D.addPause(state.feel, state.resp, state.ctl); state.logged = true; MV.toast('Pause logged. That is the skill.'); }
+      body.appendChild(el('p', { class: 'pp', text: 'Between what happens and what you do, there is a space. You just used it.' }));
+      var bits = [];
+      if (state.feel) bits.push('Feeling: ' + state.feel);
+      if (state.resp) bits.push('Chosen response: ' + state.resp);
+      if (bits.length) body.appendChild(el('p', { class: 'psum', text: bits.join('. ') + '.' }));
+      body.appendChild(el('p', { class: 'pcount', text: 'Pauses taken so far: ' + D.pauseCount() }));
+      body.appendChild(el('div', { class: 'pfoot' }, [
+        el('button', { type: 'button', class: 'btn', text: 'Write about it', onclick: function () { close(); MV.go.view('journal'); } }),
+        el('button', { type: 'button', class: 'btn solid', text: 'Done', onclick: close })
+      ]));
+    }
+    requestAnimationFrame(function () { h.focus({ preventScroll: true }); });
+  }
+
+  function go(n) {
+    state.step = Math.max(0, Math.min(LAST, n));
+    render();
+  }
+
+  function open() {
+    if (!root || !root.hidden) return;
+    MV.stopPlayers();
+    MV.tip.hide();
+    openerEl = document.activeElement;
+    state = { step: 0, feel: '', resp: '', ctl: '', logged: false };
+    root.hidden = false;
+    render();
+  }
+  function close() {
+    if (!root || root.hidden) return;
+    clear();
+    var logged = state && state.logged;
+    root.hidden = true;
+    root.textContent = '';
+    state = null;
+    if (openerEl && openerEl.focus) { try { openerEl.focus({ preventScroll: true }); } catch (e) {} }
+    if (logged) MV.emit('paused');
+  }
+
+  MV.pause = {
+    init: function () {
+      root = document.getElementById('pause');
+      document.getElementById('pausebtn').addEventListener('click', open);
+    },
+    open: open,
+    close: close,
+    isOpen: function () { return !!root && !root.hidden; }
+  };
+})(window.MV);
+
+</script>
+<script>
+/* js/app.js */
+/* Wiring: navigation, tooltip, map controls and keyboard. */
+window.MV = window.MV || {};
+(function (MV) {
+  'use strict';
+  var S = MV.S, D = MV.data, el = MV.el;
+  var stage, nav, tipEl;
+
+  var NAV = [
+    ['map', 'Map', '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="17" r="1.4"/><circle cx="10" cy="8" r="1.4"/><circle cx="17" cy="13" r="1.4"/><circle cx="19" cy="5" r="1.4"/><path d="M5 17l5-9 7 5 2-8"/></svg>'],
+    ['today', 'Today', '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M18.4 5.6l-1.8 1.8M7.4 16.6l-1.8 1.8"/></svg>'],
+    ['studio', 'Studio', '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 15A8 8 0 0 1 9 5a8 8 0 1 0 10 10z"/></svg>'],
+    ['journal', 'Journal', '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M9 9h6M9 13h4"/></svg>'],
+    ['progress', 'Progress', '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M12 3l2.3 5.2 5.7.5-4.3 3.8 1.3 5.5L12 15l-5 3 1.3-5.5L4 8.7l5.7-.5z"/></svg>']
+  ];
+
+  /* ---------- tooltip ---------- */
+  MV.tip = {
+    show: function (ci, j, x, y) {
+      var C = MV.CONS[ci], T = MV.TOPICS[ci][j];
+      tipEl.textContent = '';
+      tipEl.style.setProperty('--c', C.color);
+      tipEl.appendChild(el('span', { class: 'te', text: C.name }));
+      tipEl.appendChild(el('strong', { class: 'tn', text: T.n }));
+      tipEl.appendChild(el('span', { class: 'td', text: T.d }));
+      tipEl.appendChild(el('span', { class: 'ts', text: D.isDone(ci, j) ? 'Lit. Click to revisit' : 'Click to open the lesson' }));
+      tipEl.classList.add('show');
+      MV.tip.move(x, y);
+    },
+    move: function (x, y) {
+      var W = stage.clientWidth, w = tipEl.offsetWidth || 230, h = tipEl.offsetHeight || 100;
+      var left = Math.max(w / 2 + 8, Math.min(W - w / 2 - 8, x));
+      var above = y - h - 22 > 70;
+      tipEl.style.left = left + 'px';
+      tipEl.style.top = (above ? y - h - 18 : y + 22) + 'px';
+    },
+    hide: function () { tipEl.classList.remove('show'); }
+  };
+
+  /* ---------- navigation ---------- */
+  MV.go = {
+    sync: function () {
+      stage.classList.toggle('open', S.sel !== null);
+      stage.classList.toggle('focus', typeof S.sel === 'number');
+      stage.classList.toggle('inview', S.view !== 'map');
+      Array.prototype.forEach.call(document.querySelectorAll('.label'), function (b, i) {
+        b.classList.toggle('hot', S.hover === i || S.sel === i);
+        b.classList.toggle('on', S.sel === i);
+      });
+      Array.prototype.forEach.call(nav.children, function (b) {
+        var on = b.getAttribute('data-v') === S.view;
+        b.classList.toggle('on', on);
+        if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+      });
+    },
+    view: function (name) {
+      if (name === S.view && name === 'map') return;
+      MV.tip.hide();
+      S.hoverStar = null; S.hover = null;
+      if (S.sel !== null) { S.sel = null; S.star = null; MV.panel.close(); }
+      S.view = name;
+      if (name === 'map') MV.views.close(); else MV.views.open(name);
+      MV.go.sync();
+      MV.sky.focus();
+    },
+    openCon: function (ci) {
+      if (S.view !== 'map') MV.go.view('map');
+      MV.tip.hide();
+      S.sel = ci; S.star = null;
+      MV.panel.showCon(ci);
+    },
+    openMe: function () {
+      if (S.view !== 'map') MV.go.view('map');
+      MV.tip.hide();
+      S.sel = 'me'; S.star = null;
+      MV.panel.showMe();
+    },
+    openTopic: function (ci, j) {
+      if (S.view !== 'map') MV.go.view('map');
+      MV.tip.hide();
+      S.sel = ci; S.star = { ci: ci, j: j };
+      MV.panel.showTopic(ci, j);
+    },
+    closePanel: function () {
+      S.sel = null; S.star = null; S.hoverStar = null;
+      MV.panel.close();
+      MV.go.sync();
+      MV.sky.focus();
+    }
+  };
+
+  function boot() {
+    stage = document.getElementById('stage');
+    nav = document.getElementById('nav');
+    tipEl = document.getElementById('tip');
+
+    NAV.forEach(function (n) {
+      var b = el('button', { type: 'button', 'data-v': n[0] });
+      b.innerHTML = n[2] + '<span>' + n[1] + '</span>';
+      b.addEventListener('click', function () { MV.go.view(n[0]); });
+      nav.appendChild(b);
+    });
+
+    document.getElementById('z-in').addEventListener('click', function () { MV.sky.zoomBy(1.35); });
+    document.getElementById('z-out').addEventListener('click', function () { MV.sky.zoomBy(1 / 1.35); });
+    document.getElementById('z-home').addEventListener('click', function () { MV.go.view('map'); MV.go.closePanel(); });
+
+    MV.panel.init();
+    MV.views.init();
+    MV.sky.init();
+    MV.pause.init();
+    MV.go.sync();
+
+    window.addEventListener('keydown', function (e) {
+      var tag = (e.target && e.target.tagName) || '';
+      if (e.key === 'Escape') {
+        if (MV.pause.isOpen()) MV.pause.close();
+        else if (S.view !== 'map') MV.go.view('map');
+        else MV.go.closePanel();
+      } else if ((e.key === 'p' || e.key === 'P') && tag !== 'TEXTAREA' && tag !== 'INPUT' && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        MV.pause.open();
+      } else if (tag !== 'TEXTAREA' && tag !== 'INPUT' && S.view === 'map' && typeof S.sel === 'number' && !S.star) {
+        if (e.key === 'ArrowRight') MV.go.openCon((S.sel + 1) % 8);
+        else if (e.key === 'ArrowLeft') MV.go.openCon((S.sel + 7) % 8);
+      }
+    });
+  }
+  boot();
+})(window.MV);
+
+</script>
+
+</body>
+</html>

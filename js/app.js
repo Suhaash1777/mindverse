@@ -1,0 +1,128 @@
+/* Wiring: navigation, tooltip, map controls and keyboard. */
+window.MV = window.MV || {};
+(function (MV) {
+  'use strict';
+  var S = MV.S, D = MV.data, el = MV.el;
+  var stage, nav, tipEl;
+
+  var NAV = [
+    ['map', 'Map', '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="17" r="1.4"/><circle cx="10" cy="8" r="1.4"/><circle cx="17" cy="13" r="1.4"/><circle cx="19" cy="5" r="1.4"/><path d="M5 17l5-9 7 5 2-8"/></svg>'],
+    ['today', 'Today', '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M18.4 5.6l-1.8 1.8M7.4 16.6l-1.8 1.8"/></svg>'],
+    ['studio', 'Studio', '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 15A8 8 0 0 1 9 5a8 8 0 1 0 10 10z"/></svg>'],
+    ['journal', 'Journal', '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M9 9h6M9 13h4"/></svg>'],
+    ['progress', 'Progress', '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M12 3l2.3 5.2 5.7.5-4.3 3.8 1.3 5.5L12 15l-5 3 1.3-5.5L4 8.7l5.7-.5z"/></svg>']
+  ];
+
+  /* ---------- tooltip ---------- */
+  MV.tip = {
+    show: function (ci, j, x, y) {
+      var C = MV.CONS[ci], T = MV.TOPICS[ci][j];
+      tipEl.textContent = '';
+      tipEl.style.setProperty('--c', C.color);
+      tipEl.appendChild(el('span', { class: 'te', text: C.name }));
+      tipEl.appendChild(el('strong', { class: 'tn', text: T.n }));
+      tipEl.appendChild(el('span', { class: 'td', text: T.d }));
+      tipEl.appendChild(el('span', { class: 'ts', text: D.isDone(ci, j) ? 'Lit. Click to revisit' : 'Click to open the lesson' }));
+      tipEl.classList.add('show');
+      MV.tip.move(x, y);
+    },
+    move: function (x, y) {
+      var W = stage.clientWidth, w = tipEl.offsetWidth || 230, h = tipEl.offsetHeight || 100;
+      var left = Math.max(w / 2 + 8, Math.min(W - w / 2 - 8, x));
+      var above = y - h - 22 > 70;
+      tipEl.style.left = left + 'px';
+      tipEl.style.top = (above ? y - h - 18 : y + 22) + 'px';
+    },
+    hide: function () { tipEl.classList.remove('show'); }
+  };
+
+  /* ---------- navigation ---------- */
+  MV.go = {
+    sync: function () {
+      stage.classList.toggle('open', S.sel !== null);
+      stage.classList.toggle('focus', typeof S.sel === 'number');
+      stage.classList.toggle('inview', S.view !== 'map');
+      Array.prototype.forEach.call(document.querySelectorAll('.label'), function (b, i) {
+        b.classList.toggle('hot', S.hover === i || S.sel === i);
+        b.classList.toggle('on', S.sel === i);
+      });
+      Array.prototype.forEach.call(nav.children, function (b) {
+        var on = b.getAttribute('data-v') === S.view;
+        b.classList.toggle('on', on);
+        if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+      });
+    },
+    view: function (name) {
+      if (name === S.view && name === 'map') return;
+      MV.tip.hide();
+      S.hoverStar = null; S.hover = null;
+      if (S.sel !== null) { S.sel = null; S.star = null; MV.panel.close(); }
+      S.view = name;
+      if (name === 'map') MV.views.close(); else MV.views.open(name);
+      MV.go.sync();
+      MV.sky.focus();
+    },
+    openCon: function (ci) {
+      if (S.view !== 'map') MV.go.view('map');
+      MV.tip.hide();
+      S.sel = ci; S.star = null;
+      MV.panel.showCon(ci);
+    },
+    openMe: function () {
+      if (S.view !== 'map') MV.go.view('map');
+      MV.tip.hide();
+      S.sel = 'me'; S.star = null;
+      MV.panel.showMe();
+    },
+    openTopic: function (ci, j) {
+      if (S.view !== 'map') MV.go.view('map');
+      MV.tip.hide();
+      S.sel = ci; S.star = { ci: ci, j: j };
+      MV.panel.showTopic(ci, j);
+    },
+    closePanel: function () {
+      S.sel = null; S.star = null; S.hoverStar = null;
+      MV.panel.close();
+      MV.go.sync();
+      MV.sky.focus();
+    }
+  };
+
+  function boot() {
+    stage = document.getElementById('stage');
+    nav = document.getElementById('nav');
+    tipEl = document.getElementById('tip');
+
+    NAV.forEach(function (n) {
+      var b = el('button', { type: 'button', 'data-v': n[0] });
+      b.innerHTML = n[2] + '<span>' + n[1] + '</span>';
+      b.addEventListener('click', function () { MV.go.view(n[0]); });
+      nav.appendChild(b);
+    });
+
+    document.getElementById('z-in').addEventListener('click', function () { MV.sky.zoomBy(1.35); });
+    document.getElementById('z-out').addEventListener('click', function () { MV.sky.zoomBy(1 / 1.35); });
+    document.getElementById('z-home').addEventListener('click', function () { MV.go.view('map'); MV.go.closePanel(); });
+
+    MV.panel.init();
+    MV.views.init();
+    MV.sky.init();
+    MV.pause.init();
+    MV.go.sync();
+
+    window.addEventListener('keydown', function (e) {
+      var tag = (e.target && e.target.tagName) || '';
+      if (e.key === 'Escape') {
+        if (MV.pause.isOpen()) MV.pause.close();
+        else if (S.view !== 'map') MV.go.view('map');
+        else MV.go.closePanel();
+      } else if ((e.key === 'p' || e.key === 'P') && tag !== 'TEXTAREA' && tag !== 'INPUT' && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        MV.pause.open();
+      } else if (tag !== 'TEXTAREA' && tag !== 'INPUT' && S.view === 'map' && typeof S.sel === 'number' && !S.star) {
+        if (e.key === 'ArrowRight') MV.go.openCon((S.sel + 1) % 8);
+        else if (e.key === 'ArrowLeft') MV.go.openCon((S.sel + 7) % 8);
+      }
+    });
+  }
+  boot();
+})(window.MV);
