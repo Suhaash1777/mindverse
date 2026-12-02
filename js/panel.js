@@ -3,7 +3,7 @@ window.MV = window.MV || {};
 (function (MV) {
   'use strict';
   var S = MV.S, D = MV.data, el = MV.el;
-  var panel, body, scrim;
+  var panel, body;
   var SECS = ['Understand it', 'Why it matters', 'Learn the technique', 'Question yourself', 'Visualise it', 'Take action', 'Reflect'];
   var secEl = null, tabsEl = null, prevBtn = null, nextBtn = null, sec = 0, cur = null;
 
@@ -29,7 +29,6 @@ window.MV = window.MV || {};
   function finish(h) {
     panel.inert = false;
     panel.classList.add('open');
-    scrim.classList.add('open');
     panel.scrollTop = 0;
     MV.go.sync();
     MV.sky.focus();
@@ -47,14 +46,11 @@ window.MV = window.MV || {};
     init: function () {
       panel = document.getElementById('panel');
       body = document.getElementById('p-body');
-      scrim = document.getElementById('scrim');
-      scrim.addEventListener('click', function () { MV.go.closePanel(); });
       document.getElementById('p-close').addEventListener('click', function () { MV.go.closePanel(); });
     },
     close: function () {
       MV.stopPlayers();
       panel.classList.remove('open');
-      scrim.classList.remove('open');
       panel.inert = true;
       cur = null;
     },

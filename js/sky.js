@@ -69,7 +69,7 @@ window.MV = window.MV || {};
   }
 
   function focus() {
-    if (S.sel === null || (panel && panel.classList.contains('open'))) {
+    if (S.sel === null) {
       camT = { k: 1, fx: L.cx, fy: L.cy, ax: L.cx, ay: L.cy };
       if (reduce) snap();
       return;
