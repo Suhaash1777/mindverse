@@ -58,6 +58,8 @@ window.MV = window.MV || {};
 
   function finish(then) {
     gate.hidden = true;
+    gate.scrollLeft = gate.scrollTop = 0;
+    var st = document.getElementById('stage'); if (st) st.scrollLeft = st.scrollTop = 0;
     MV.store.set(KEY, 1);
     if (typeof then === 'function') then();
   }

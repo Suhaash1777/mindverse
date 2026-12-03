@@ -386,7 +386,7 @@ window.MV = window.MV || {};
     else if (MV.S.view === 'progress') MV.views.open('progress');
   });
 
-  var R = { today: renderToday, studio: renderStudio, journal: renderJournal, progress: renderProgress };
+  var R = { today: renderToday, studio: renderStudio, journal: renderJournal, progress: renderProgress, code: function (w) { MV.learn.render(w); } };
 
   MV.views = {
     init: function () { root = document.getElementById('view'); },
