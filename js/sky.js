@@ -347,8 +347,8 @@ window.MV = window.MV || {};
         ctx.setLineDash([]);
       }
 
-      ctx.strokeStyle = 'rgba(' + c.rgb + ',' + ((0.5 + 0.4 * hv + 0.12 * c.frac) * v) + ')';
-      ctx.lineWidth = (1.2 + 0.8 * hv) * lw;
+      ctx.strokeStyle = 'rgba(' + c.rgb + ',' + ((0.7 + 0.3 * hv + 0.1 * c.frac) * v) + ')';
+      ctx.lineWidth = (1.45 + 0.8 * hv) * lw;
       ctx.beginPath();
       c.edges.forEach(function (e) {
         var A = c.stars[e[0]], B = c.stars[e[1]];
@@ -409,9 +409,9 @@ window.MV = window.MV || {};
       }
       ctx.globalAlpha = 1;
 
-      var SL = Math.max(7, c.s * 0.2) * (1 + 0.3 * hv + 0.35 * c.frac) * (reduce ? 1 : 1 + 0.06 * Math.sin(t * 1.6 + c.i));
+      var SL = Math.max(8, c.s * 0.22) * (1 + 0.3 * hv + 0.35 * c.frac) * (reduce ? 1 : 1 + 0.06 * Math.sin(t * 1.6 + c.i));
       ctx.globalCompositeOperation = 'lighter';
-      ctx.globalAlpha = (0.55 + 0.3 * hv + 0.2 * c.frac) * v;
+      ctx.globalAlpha = (0.8 + 0.2 * hv + 0.15 * c.frac) * v;
       ctx.drawImage(c.glow, c.cx - SL * 3.4, c.cy - SL * 3.4, SL * 6.8, SL * 6.8);
       ctx.globalCompositeOperation = 'source-over';
       sparkle(c.cx, c.cy, SL, 'rgba(' + c.rgb + ',' + (0.95 * v) + ')');
