@@ -133,7 +133,7 @@ window.MV = window.MV || {};
     MV.STUDIO.forEach(function (sc, idx) {
       var s = D.studio(sc.id);
       var b = el('button', { type: 'button', class: 'scard' }, [
-        el('span', { class: 'sorb', 'aria-hidden': 'true' }),
+        el('span', { class: 'sfig', 'aria-hidden': 'true' }, [MV.warrior.make({ color: sc.c })]),
         el('span', { class: 'st', text: sc.t }),
         el('span', { class: 'sc', text: s.log.length ? 'Practised ' + s.log.length + (s.log.length === 1 ? ' time' : ' times') : 'Not yet practised' })
       ]);
@@ -153,7 +153,7 @@ window.MV = window.MV || {};
       sess.appendChild(el('p', { class: 'sintro', text: sc.intro }));
       var lines = ['Settle into a comfortable position. Let your breathing slow.'].concat(sc.s, ['Take one slow breath, and carry this feeling into your day.']);
       var marked = false;
-      sess.appendChild(MV.player(lines, { secs: 11, onDone: function () { if (!marked) { marked = true; D.studioMark(sc.id); MV.toast('Scene practised. Lovely.'); } } }));
+      sess.appendChild(MV.player(lines, { secs: 11, color: sc.c, onDone: function () { if (!marked) { marked = true; D.studioMark(sc.id); MV.toast('Scene practised. Lovely.'); } } }));
       sess.appendChild(el('h4', { class: 'sq', text: 'Questions' }));
       sc.q.forEach(function (q, i) {
         var id = 'sq-' + sc.id + '-' + i;

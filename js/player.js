@@ -16,7 +16,7 @@ window.MV = window.MV || {};
     var secs = opts.secs || 9;
     var i = -1, timer = null, playing = false;
 
-    var fig = el('div', { class: 'pfig', 'aria-hidden': 'true' }), svg = MV.warrior.make({ lit: 0 });
+    var fig = el('div', { class: 'pfig', 'aria-hidden': 'true' }), svg = MV.warrior.make({ color: opts.color });
     fig.appendChild(svg);
     var bub = el('p', { class: 'pbub', 'aria-hidden': 'true' });
     var line = el('p', { class: 'pline', 'aria-live': 'polite', text: 'Find a comfortable position. Press play when you are ready.' });

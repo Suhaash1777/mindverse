@@ -29,14 +29,25 @@ window.MV = window.MV || {};
     return ya - yb;
   });
 
+  function mix(a, b, t) {
+    function p(h) { h = h.replace('#', ''); return [0, 2, 4].map(function (i) { return parseInt(h.substr(i, 2), 16); }); }
+    var x = p(a), y = p(b);
+    return '#' + x.map(function (v, i) { var n = Math.round(v + (y[i] - v) * t); return (n < 16 ? '0' : '') + n.toString(16); }).join('');
+  }
   var K = '#0c0a22';   /* outline */
-  var P = '#4b4a9a', PL = '#7370d6', PD = '#2d2b66', G = '#e2c586', GL = '#8fe3ff';
+  var G = '#e2c586';
   function st(x, y, r) { return '<path d="M' + x + ' ' + (y - r) + ' L' + (x + r * 0.28) + ' ' + (y - r * 0.28) + ' L' + (x + r) + ' ' + y + ' L' + (x + r * 0.28) + ' ' + (y + r * 0.28) + ' L' + x + ' ' + (y + r) + ' L' + (x - r * 0.28) + ' ' + (y + r * 0.28) + ' L' + (x - r) + ' ' + y + ' L' + (x - r * 0.28) + ' ' + (y - r * 0.28) + ' Z" fill="#fff6d8"/>'; }
-  var BODY =
-    '<ellipse cx="200" cy="514" rx="86" ry="9" fill="#000" opacity=".3"/>' +
+  function body(col) {
+    var P = '#4b4a9a', PL = '#7370d6', PD = '#2d2b66', C1 = '#1c1844', C2 = '#2f2a6a', GL = '#8fe3ff';
+    if (col) {
+      var D = '#0a0a1e';
+      P = mix(col, '#10102a', 0.5); PL = mix(col, '#10102a', 0.15); PD = mix(col, D, 0.72);
+      C1 = mix(col, D, 0.82); C2 = mix(col, D, 0.66); GL = mix(col, '#ffffff', 0.55);
+    }
+    return     '<ellipse cx="200" cy="514" rx="86" ry="9" fill="#000" opacity=".3"/>' +
     /* starry cape */
-    '<path d="M126 288 Q200 264 274 288 L318 494 Q200 516 82 494 Z" fill="#1c1844" stroke="' + K + '" stroke-width="3" stroke-linejoin="round"/>' +
-    '<path d="M158 300 L118 484 M242 300 L282 484" stroke="#2f2a6a" stroke-width="2.5" fill="none" stroke-linecap="round"/>' +
+    '<path d="M126 288 Q200 264 274 288 L318 494 Q200 516 82 494 Z" fill="' + C1 + '" stroke="' + K + '" stroke-width="3" stroke-linejoin="round"/>' +
+    '<path d="M158 300 L118 484 M242 300 L282 484" stroke="' + C2 + '" stroke-width="2.5" fill="none" stroke-linecap="round"/>' +
     '<circle cx="112" cy="440" r="2" fill="#fff6d8"/><circle cx="292" cy="420" r="2" fill="#fff6d8"/><circle cx="130" cy="380" r="1.6" fill="#8fe3ff"/><circle cx="276" cy="470" r="1.6" fill="#8fe3ff"/><circle cx="98" cy="486" r="1.6" fill="#fff6d8"/>' +
     /* legs: thighs, knee guards, shins, boots */
     '<g stroke-linecap="round" stroke-linejoin="round" fill="none">' +
@@ -89,12 +100,13 @@ window.MV = window.MV || {};
     '<path d="M112 150 Q200 118 288 150 L286 164 Q200 134 114 164 Z" fill="' + G + '" stroke="' + K + '" stroke-width="3"/>' +
     '<path d="M104 176 L122 182 L120 214 L106 204 Z M296 176 L278 182 L280 214 L294 204 Z" fill="' + PL + '" stroke="' + K + '" stroke-width="3"/></g>' +
     st(200, 106, 13) + '<circle cx="160" cy="100" r="2" fill="#fff6d8"/><circle cx="244" cy="92" r="2" fill="#8fe3ff"/>';
+  }
 
   function make(o) {
     o = o || {};
     var stars = false, lit = o.lit === undefined ? 1 : o.lit;
     var s = '<svg class="wr' + (o.bust ? ' bust' : '') + '" viewBox="' + (o.bust ? '100 40 200 300' : '0 0 400 540') + '" role="img" aria-label="A warrior in full space armour" focusable="false">' +
-      '<g class="wr-body">' + BODY + '</g>';
+      '<g class="wr-body">' + body(o.color) + '</g>';
     if (stars) {
       s += '<g class="wr-net">';
       FREE.forEach(function (f) { var j = J[f[2]]; s += '<line class="wl free on" x1="' + f[0] + '" y1="' + f[1] + '" x2="' + j[0] + '" y2="' + j[1] + '"/>'; });

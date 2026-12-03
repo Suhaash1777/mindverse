@@ -245,6 +245,8 @@ canvas.grabbing { cursor: grabbing; }
 .scard { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 22px 14px 18px; border: 1px solid var(--line); border-radius: 20px; background: rgba(14, 14, 50, 0.5); cursor: pointer; text-align: center; transition: border-color 0.3s, transform 0.3s; }
 .scard:hover { border-color: var(--c); transform: translateY(-3px); }
 .scard:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.sfig { display: block; width: 74px; height: 100px; filter: drop-shadow(0 0 14px color-mix(in srgb, var(--c) 45%, transparent)); animation: float 9s ease-in-out infinite alternate; }
+.sfig .wr { width: 100%; height: 100%; display: block; }
 .sorb { width: 58px; height: 58px; border-radius: 50%; background: radial-gradient(circle at 36% 32%, #fff, var(--c) 40%, transparent 72%); box-shadow: 0 0 28px color-mix(in srgb, var(--c) 55%, transparent); animation: float 9s ease-in-out infinite alternate; }
 .st { font: 500 1.2rem/1.2 var(--font-display); color: #fff; text-wrap: balance; }
 .sc { font: 400 10.5px/1.3 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
@@ -348,7 +350,7 @@ canvas.grabbing { cursor: grabbing; }
   .pd { width: 40px; height: 40px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .neb, .moon, .tw, .sorb, .pline.fade, .view.open { animation: none; }
+  .neb, .moon, .tw, .sfig, .sorb, .pline.fade, .view.open { animation: none; }
   .panel, .panel.open, .label, .hint, .toast, .tip, .nav, .scard { transition: none; }
 }
 
