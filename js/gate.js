@@ -1,11 +1,11 @@
-/* First-visit gate: the warrior speaks, then the screen fades into the map. */
+/* First-visit gate: a message from the black hole, then the screen fades into the map. */
 window.MV = window.MV || {};
 (function (MV) {
   'use strict';
   var KEY = 'mv.gate.seen';
   var LINES = [
-    'Hello, traveller. I have walked a long road to reach this place.',
-    'Everything here bends toward one thing: a steadier, stronger mind. Walk it with me.'
+    'Hello, traveller. I am the quiet at the centre of this place.',
+    'Everything here bends toward one thing: a steadier, stronger mind. Come and see.'
   ];
   var gate, typed = false, busy = false, timers = [];
 
@@ -44,17 +44,6 @@ window.MV = window.MV || {};
     later(function () { finish(); }, reduced() ? 300 : 950);
   }
 
-  /* the warrior's stars light up one by one, head first */
-  function light() {
-    var host = document.getElementById('gate-fig');
-    if (!host || !MV.warrior) return;
-    host.textContent = '';
-    var svg = MV.warrior.make({ lit: 0 }); host.appendChild(svg);
-    if (reduced()) { MV.warrior.setProgress(svg, 1); return; }
-    var p = 0, t = setInterval(function () { p += 0.05; MV.warrior.setProgress(svg, p); if (p >= 1 || !svg.isConnected) clearInterval(t); }, 110);
-    timers.push(t);
-  }
-
   MV.gate = {
     isOpen: function () { return !!gate && !gate.hidden; },
     skip: function () { if (MV.gate.isOpen()) leave(false); },
@@ -64,7 +53,7 @@ window.MV = window.MV || {};
       gate.classList.remove('leaving', 'talked');
       document.getElementById('gate-type').textContent = '';
       gate.hidden = false;
-      light(); type();
+      type();
     },
     init: function () {
       gate = document.getElementById('gate');
@@ -75,7 +64,7 @@ window.MV = window.MV || {};
       gate.addEventListener('click', function (e) { if (!typed && !busy && !e.target.closest('button')) { typed = true; timers.forEach(clearTimeout); document.getElementById('gate-type').textContent = LINES.join(' '); gate.classList.add('talked'); } });
       if (!force && MV.store.get(KEY, 0)) { gate.hidden = true; return; }
       gate.hidden = false;
-      light(); type();
+      type();
     }
   };
 })(window.MV);

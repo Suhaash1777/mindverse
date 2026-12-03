@@ -104,7 +104,7 @@ window.MV = window.MV || {};
         steps: [
           ['One stage', 'Everything lives inside a single positioned container. Layers (sky, labels, panel, nav, intro) stack on top of each other using CSS position and z-index.'],
           ['The canvas', 'The constellation map is not HTML at all. It is a <canvas>, a blank surface JavaScript paints on. aria-hidden tells screen readers to skip it because the stars also exist as real buttons.'],
-          ['The warrior is a button', 'Using a real <button> instead of a clickable div gives you keyboard focus, Enter and Space for free, which is the accessible choice.'],
+          ['The black hole is a button', 'Using a real <button> instead of a clickable div gives you keyboard focus, Enter and Space for free, which is the accessible choice.'],
           ['Empty containers', 'The view and the side panel start empty. JavaScript fills them when you open a tab or a lesson. "inert" makes the closed panel unreachable by keyboard until it opens.'],
           ['Nav built by JS', 'The tab bar is an empty <nav>. app.js loops over a list of tabs and creates the buttons, so adding a tab (like this Code one) means adding one line of data.'],
           ['The landing gate', 'The first-visit screen is a dialog that starts with the hidden attribute. gate.js removes hidden on a first visit and the CSS handles the rest.'],
@@ -136,7 +136,7 @@ window.MV = window.MV || {};
           '5|}',
           '5|.wn.on { animation: twinkle 3.2s infinite; animation-delay: var(--d); }',
           '6|@media (prefers-reduced-motion: reduce) {',
-          '6|  .gate-fig { animation: none; }',
+          '6|  .gate-hole { animation: none; }',
           '6|}'
         ].join('\n')),
         steps: [
@@ -381,8 +381,8 @@ window.MV = window.MV || {};
       }]
     },
     {
-      id: 'gate', file: 'js/gate.js', title: 'The warrior intro', tech: ['js', 'dom', 'css', 'aria'],
-      intro: 'The landing screen: a warrior made of stars speaks to you in typed text, then the screen fades into the map. JavaScript lights the stars, CSS does the fade.',
+      id: 'gate', file: 'js/gate.js', title: 'The black hole intro', tech: ['js', 'dom', 'css', 'aria'],
+      intro: 'The landing screen: a typed message from the black hole, then the screen fades into the map. JavaScript types and times it, CSS does the fade.',
       demo: 'type',
       snips: [{
         lang: 'js', cap: 'The typewriter',
@@ -400,7 +400,7 @@ window.MV = window.MV || {};
           ['The message', 'The lines are joined into one string. i counts how many letters are visible so far.'],
           ['One letter at a time', 'Each tick shows one more letter by slicing the string from the start up to i.'],
           ['Human rhythm', 'After a full stop or comma, wait 200 ms instead of 20 ms. Those tiny pauses are what make it feel like speech.'],
-          ['Start after a beat', 'The first tick waits 900 ms so the warrior has time to appear. later() is a setTimeout that also remembers the timer so it can be cancelled when you skip.']
+          ['Start after a beat', 'The first tick waits 900 ms so the black hole has time to appear. later() is a setTimeout that also remembers the timer so it can be cancelled when you skip.']
         ]
       }, {
         lang: 'js', cap: 'The fade',
@@ -464,7 +464,7 @@ window.MV = window.MV || {};
   ];
 
   var FLOW = [
-    ['You describe it', 'You write what you want in plain English, like "put the warrior at the top and make it say click here".'],
+    ['You describe it', 'You write what you want in plain English, like "put the black hole at the top and make it say click here".'],
     ['Claude Code writes the files', 'It edits the HTML, CSS and JavaScript files in a private workspace, one small module at a time.'],
     ['Playwright tests it', 'A script opens the site in a real headless browser, clicks through it, takes screenshots and checks for errors.'],
     ['Git saves a version', 'The change is committed and pushed to GitHub, so every version stays in history and nothing is ever lost.'],
@@ -802,7 +802,7 @@ window.MV = window.MV || {};
     w.appendChild(el('h3', { class: 'psub', text: 'How the files fit together' }));
     w.appendChild(el('p', { class: 'fine', text: 'No framework, so the order matters. Each file adds to the shared MV object and can use whatever loaded before it. Tap a file to open its explanation.' }));
     var order = el('ol', { class: 'lt-order' });
-    [['util.js', 'util', 'Helpers and saving'], ['content.js', 'content', 'The lessons as data'], ['extras.js', null, 'Extra data (30-day plan, Studio scenes)'], ['state.js', 'state', 'Your progress'], ['player.js', null, 'Guided audio-style players'], ['sky.js', 'sky', 'The canvas map'], ['panel.js', 'panel', 'Side panel'], ['views.js', 'views', 'Tabs'], ['pause.js', null, 'The pause tool'], ['gate.js', 'gate', 'The warrior intro'], ['app.js', 'app', 'Starts everything']].forEach(function (f) {
+    [['util.js', 'util', 'Helpers and saving'], ['content.js', 'content', 'The lessons as data'], ['extras.js', null, 'Extra data (30-day plan, Studio scenes)'], ['state.js', 'state', 'Your progress'], ['player.js', null, 'Guided audio-style players'], ['sky.js', 'sky', 'The canvas map'], ['panel.js', 'panel', 'Side panel'], ['views.js', 'views', 'Tabs'], ['pause.js', null, 'The pause tool'], ['gate.js', 'gate', 'The black hole intro'], ['app.js', 'app', 'Starts everything']].forEach(function (f) {
       var li = el('li');
       if (f[1]) li.appendChild(el('button', { type: 'button', class: 'lt-file', text: f[0], onclick: function () { openCard(f[1], true); } }));
       else li.appendChild(el('span', { class: 'lt-file plain', text: f[0] }));

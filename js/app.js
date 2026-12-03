@@ -110,7 +110,6 @@ window.MV = window.MV || {};
     MV.sky.init();
     MV.pause.init();
 
-    var hf = document.getElementById('hole-fig'); if (hf && MV.warrior) hf.appendChild(MV.warrior.make({ bust: true, stars: false }));
     var intro = document.getElementById('intro'), holeBtn = document.getElementById('hole');
     function introOpen() { intro.hidden = false; document.getElementById('intro-h').focus({ preventScroll: true }); }
     function introClose() { intro.hidden = true; holeBtn.focus({ preventScroll: true }); }
