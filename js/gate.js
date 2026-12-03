@@ -35,12 +35,22 @@ window.MV = window.MV || {};
       if (r > 0 && r < rows) y += (Math.random() - 0.5) * 11;
       pts[r][c] = [x, y];
     } }
+    var W = host.clientWidth, H = host.clientHeight;
     function tri(a, b, d) {
+      /* each shard is only as big as its own triangle (a full-screen layer per shard crashes phones) */
+      var minX = Math.min(a[0], b[0], d[0]), maxX = Math.max(a[0], b[0], d[0]);
+      var minY = Math.min(a[1], b[1], d[1]), maxY = Math.max(a[1], b[1], d[1]);
+      var bw = Math.max(0.01, maxX - minX), bh = Math.max(0.01, maxY - minY);
       var s = document.createElement('div'); s.className = 'shard';
-      s.style.clipPath = s.style.webkitClipPath = 'polygon(' + [a, b, d].map(function (p) { return p[0].toFixed(2) + '% ' + p[1].toFixed(2) + '%'; }).join(',') + ')';
+      s.style.inset = 'auto';
+      s.style.left = minX.toFixed(2) + '%'; s.style.top = minY.toFixed(2) + '%';
+      s.style.width = bw.toFixed(2) + '%'; s.style.height = bh.toFixed(2) + '%';
+      s.style.backgroundSize = W + 'px ' + H + 'px';
+      s.style.backgroundPosition = (-minX / 100 * W).toFixed(1) + 'px ' + (-minY / 100 * H).toFixed(1) + 'px';
+      s.style.clipPath = s.style.webkitClipPath = 'polygon(' + [a, b, d].map(function (p) { return ((p[0] - minX) / bw * 100).toFixed(2) + '% ' + ((p[1] - minY) / bh * 100).toFixed(2) + '%'; }).join(',') + ')';
       var cx = (a[0] + b[0] + d[0]) / 3, cy = (a[1] + b[1] + d[1]) / 3;
       var dx = cx - 50, dy = cy - 38, dist = Math.sqrt(dx * dx + dy * dy) || 1;
-      var W = host.clientWidth, H = host.clientHeight, k = 1.1 + Math.random() * 0.7;
+      var k = 1.1 + Math.random() * 0.7;
       s.style.setProperty('--x', (dx / dist * W * 0.55 * k + (Math.random() - 0.5) * 120).toFixed(0) + 'px');
       s.style.setProperty('--y', (dy / dist * H * 0.55 * k + 160 + Math.random() * 220).toFixed(0) + 'px');
       s.style.setProperty('--r', ((Math.random() - 0.5) * 70).toFixed(0) + 'deg');

@@ -423,7 +423,7 @@ canvas.grabbing { cursor: grabbing; }
 .gate[hidden] { display: none; }
 .gate.shatter { background: none; pointer-events: none; }
 .gate-shards { position: absolute; inset: 0; pointer-events: none; }
-.shard { position: absolute; inset: 0; background: radial-gradient(60% 50% at 50% 38%, #1b1650 0%, #0b0d2e 55%, #04051a 100%); will-change: transform, opacity; }
+.shard { position: absolute; inset: 0; background: radial-gradient(60% 50% at 50% 38%, #1b1650 0%, #0b0d2e 55%, #04051a 100%); }
 .shard::after { content: ""; position: absolute; inset: 0; background: linear-gradient(var(--a, 135deg), rgba(241, 222, 174, var(--g, 0.07)), transparent 60%); }
 .shard.fly { animation: shardfly var(--d, 2.8s) cubic-bezier(0.45, 0, 0.7, 1) var(--w, 0s) forwards; }
 @keyframes shardfly { 0% { transform: none; opacity: 1; } 18% { transform: translate3d(calc(var(--x) * 0.04), calc(var(--y) * 0.04), 0) rotate(calc(var(--r) * 0.06)); opacity: 1; } 100% { transform: translate3d(var(--x), var(--y), 0) rotate(var(--r)) scale(0.82); opacity: 0; } }
