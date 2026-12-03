@@ -118,9 +118,11 @@ window.MV = window.MV || {};
     document.getElementById('intro-go').addEventListener('click', introClose);
     intro.addEventListener('click', function (e) { if (e.target === intro) introClose(); });
     MV.go.sync();
+    MV.gate.init();
 
     window.addEventListener('keydown', function (e) {
       var tag = (e.target && e.target.tagName) || '';
+      if (MV.gate.isOpen()) { if (e.key === 'Escape') MV.gate.skip(); return; }
       if (e.key === 'Escape') {
         if (MV.intro.isOpen()) MV.intro.close();
         else if (MV.pause.isOpen()) MV.pause.close();

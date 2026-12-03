@@ -429,6 +429,40 @@ canvas.grabbing { cursor: grabbing; }
 @media (max-width: 719px) { .wordmark { letter-spacing: 0.2em; } .tagline { max-width: calc(50vw - 44px); line-height: 1.5; } .hole { top: 6px; } .hole-art { width: 46px; height: 46px; } .hole-art .core { inset: 15px; } .hole-art .r2 { inset: 6px; } .hole-txt { font-size: 9px; } .intro-card { padding: 24px 20px; } }
 @media (prefers-reduced-motion: reduce) { .hole-art .r1, .hole-art .r2, .intro { animation: none; } }
 
+/* ---------- first-visit gate ---------- */
+.gate { position: absolute; inset: 0; z-index: 40; display: grid; place-items: center; padding: 24px max(16px, env(safe-area-inset-left, 0px)); overflow: hidden; background: radial-gradient(60% 50% at 50% 38%, #1b1650 0%, #0b0d2e 55%, #04051a 100%); }
+.gate[hidden] { display: none; }
+.gate.shatter { background: none; pointer-events: none; }
+.gate-shards { position: absolute; inset: 0; pointer-events: none; }
+.shard { position: absolute; inset: 0; background: radial-gradient(60% 50% at 50% 38%, #1b1650 0%, #0b0d2e 55%, #04051a 100%); will-change: transform, opacity; }
+.shard::after { content: ""; position: absolute; inset: 0; background: linear-gradient(var(--a, 135deg), rgba(241, 222, 174, var(--g, 0.07)), transparent 60%); }
+.shard.fly { animation: shardfly var(--d, 2.8s) cubic-bezier(0.45, 0, 0.7, 1) var(--w, 0s) forwards; }
+@keyframes shardfly { 0% { transform: none; opacity: 1; } 18% { transform: translate3d(calc(var(--x) * 0.04), calc(var(--y) * 0.04), 0) rotate(calc(var(--r) * 0.06)); opacity: 1; } 100% { transform: translate3d(var(--x), var(--y), 0) rotate(var(--r)) scale(0.82); opacity: 0; } }
+.gate-flash { position: absolute; left: 50%; top: 38%; width: 10px; height: 10px; border-radius: 50%; transform: translate(-50%, -50%) scale(0); opacity: 0; background: radial-gradient(circle, #fff, rgba(241, 222, 174, 0.8) 30%, transparent 70%); pointer-events: none; }
+.gate.shatter .gate-flash { animation: gflash 1.1s ease-out forwards; }
+@keyframes gflash { 0% { opacity: 0; transform: translate(-50%, -50%) scale(0); } 25% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -50%) scale(90); } }
+.gate-inner { position: relative; width: min(620px, 100%); display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0; transition: opacity 0.7s ease, transform 0.9s ease, filter 0.9s ease; }
+.gate.shatter .gate-inner { opacity: 0; transform: scale(1.12); filter: blur(6px); }
+.gate-brand { margin: 0 0 18px; font: 600 14px/1 var(--font-display); letter-spacing: 0.34em; text-transform: uppercase; color: var(--gold); text-shadow: 0 0 18px rgba(241, 222, 174, 0.35); animation: fadein 1.2s ease both; }
+.gate-hole { width: clamp(110px, 24vmin, 170px); aspect-ratio: 1; animation: holein 2.2s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.gate-hole .hole-art { width: 100%; height: 100%; }
+.gate-hole .hole-art .core { inset: 33%; }
+.gate-hole .hole-art .r2 { inset: 14%; }
+@keyframes holein { from { transform: scale(0.1); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.gate-voice { margin: 22px 0 0; min-height: 3.9em; max-width: 30em; font: italic 500 clamp(19px, 3.2vw, 24px)/1.4 var(--font-display); color: #e4dcff; text-wrap: balance; text-shadow: 0 0 16px rgba(125, 105, 220, 0.5); }
+.gate-voice .caret { display: inline-block; width: 2px; height: 1em; margin-left: 3px; vertical-align: -0.12em; background: var(--gold); animation: blink 0.9s steps(1) infinite; }
+.gate.talked .gate-voice .caret { display: none; }
+@keyframes blink { 50% { opacity: 0; } }
+.gate-main { margin-top: 14px; opacity: 0; visibility: hidden; transform: translateY(10px); transition: opacity 0.9s ease, transform 0.9s ease, visibility 0s 0.9s; }
+.gate.talked .gate-main { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.gate-main h2 { margin: 0; font: 600 clamp(30px, 6vw, 50px)/1.1 var(--font-display); color: #fff; text-wrap: balance; text-shadow: 0 0 26px rgba(241, 222, 174, 0.25); }
+.gate-main h2:focus { outline: none; }
+.gate-sub { margin: 14px auto 0; max-width: 32em; font: 400 15px/1.6 var(--font-body); color: #c8bfe8; text-wrap: balance; }
+.gate-actions { margin-top: 26px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.gate-go { min-height: 48px; padding-inline: 26px; box-shadow: 0 0 26px rgba(241, 222, 174, 0.35); }
+.gate-alt { min-height: 48px; padding-inline: 22px; }
+@media (max-width: 520px) { .gate-actions .btn { width: 100%; } }
+@media (prefers-reduced-motion: reduce) { .gate-hole, .gate-brand, .gate-voice .caret { animation: none; } .gate-inner, .gate-main { transition: opacity 0.4s; } .gate.shatter .gate-flash { animation: none; } .shard.fly { animation-duration: 0.5s; animation-delay: 0s; } }
 </style>
 
 <main class="stage" id="stage">
@@ -499,6 +533,23 @@ canvas.grabbing { cursor: grabbing; }
       <p>All the information here comes from <a href="https://www.linkedin.com/in/maya-raichoora/" target="_blank" rel="noopener noreferrer">Maya Raichoora</a>'s LinkedIn page, so all credit goes to her.</p>
       <p>I vibe coded this with Claude, just to make a daily way for me to practise mental training. I wanted to be consistent, so I made this.</p>
       <button class="btn solid" id="intro-go" type="button">Begin</button>
+    </div>
+  </div>
+  <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-h" hidden>
+    <div class="gate-shards" id="gate-shards" aria-hidden="true"></div>
+    <div class="gate-flash" id="gate-flash" aria-hidden="true"></div>
+    <div class="gate-inner" id="gate-inner">
+      <p class="gate-brand">The Mindverse</p>
+      <div class="gate-hole" aria-hidden="true"><span class="hole-art"><i class="ring r1"></i><i class="ring r2"></i><i class="core"></i></span></div>
+      <p class="gate-voice" id="gate-voice" aria-live="polite"><span id="gate-type"></span><i class="caret" aria-hidden="true"></i></p>
+      <div class="gate-main" id="gate-main">
+        <h2 id="gate-h" tabindex="-1">Become the person you're capable of being.</h2>
+        <p class="gate-sub">A guided journey to build confidence, strengthen your habits and understand your mind.</p>
+        <div class="gate-actions">
+          <button class="btn solid gate-go" id="gate-start" type="button">Start Your Journey</button>
+          <button class="btn gate-alt" id="gate-explore" type="button">Explore the Constellations</button>
+        </div>
+      </div>
     </div>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -601,7 +652,6 @@ window.MV = window.MV || {};
   /* Shared UI state for the map and the panel. */
   MV.S = { sel: null, star: null, hover: null, hoverStar: null, view: 'map' };
 })(window.MV);
-
 </script>
 <script>
 /* Constellations, all 48 topics, and the links between related topics. */
@@ -1040,7 +1090,6 @@ window.MV = window.MV || {};
     return out;
   };
 })(window.MV);
-
 </script>
 <script>
 /* Studio scenarios, journal prompts, the daily plan and the 30-day programme. */
@@ -1158,7 +1207,6 @@ window.MV = window.MV || {};
     return { day: i + 1, title: T.n, task: T.a, r: r };
   });
 })(window.MV);
-
 </script>
 <script>
 /* Everything the person saves. Stored in this browser only. */
@@ -1337,7 +1385,6 @@ window.MV = window.MV || {};
     }
   };
 })(window.MV);
-
 </script>
 <script>
 /* Guided visualisation player: one line at a time, slow and calm. */
@@ -1424,7 +1471,6 @@ window.MV = window.MV || {};
     return root;
   };
 })(window.MV);
-
 </script>
 <script>
 /* The constellation map: layout, drawing, camera, zoom, pan, hover and taps. */
@@ -2119,7 +2165,6 @@ window.MV = window.MV || {};
     isMobile: function () { return mobile; }
   };
 })(window.MV);
-
 </script>
 <script>
 /* Side panel (bottom sheet on phones): constellation list and the topic module. */
@@ -2369,7 +2414,6 @@ window.MV = window.MV || {};
     tabState(ci, j);
   }
 })(window.MV);
-
 </script>
 <script>
 /* Full-screen views: Today, Studio, Journal, Progress. */
@@ -2780,7 +2824,6 @@ window.MV = window.MV || {};
     }
   };
 })(window.MV);
-
 </script>
 <script>
 /* The Pause: a guided stop, breathe, name it, control, choose flow. Reachable from every screen. */
@@ -2933,7 +2976,104 @@ window.MV = window.MV || {};
     isOpen: function () { return !!root && !root.hidden; }
   };
 })(window.MV);
+</script>
+<script>
+/* First-visit gate: a message from the black hole, then a slow shatter into the map. */
+window.MV = window.MV || {};
+(function (MV) {
+  'use strict';
+  var KEY = 'mv.gate.seen';
+  var LINES = [
+    'Hello, traveller. I am the quiet at the centre of this place.',
+    'Everything here bends toward one thing: a steadier, stronger mind. Come and see.'
+  ];
+  var gate, typed = false, busy = false, timers = [];
 
+  function later(fn, ms) { var t = setTimeout(fn, ms); timers.push(t); return t; }
+  function reduced() { return window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; }
+
+  function type() {
+    var out = document.getElementById('gate-type'), text = LINES.join(' '), i = 0;
+    function done() { typed = true; out.textContent = text; gate.classList.add('talked'); var h = document.getElementById('gate-h'); if (h && !busy) h.focus({ preventScroll: true }); }
+    if (reduced()) { done(); return; }
+    function tick() {
+      if (typed) return;
+      i++; out.textContent = text.slice(0, i);
+      if (i >= text.length) { later(done, 250); return; }
+      var ch = text.charAt(i - 1);
+      later(tick, ch === '.' || ch === ',' ? 200 : 20);
+    }
+    later(tick, 900);
+  }
+
+  /* jittered triangle mesh, each triangle a full-size layer clipped by polygon */
+  function build(host) {
+    var cols = 8, rows = 6, pts = [], r, c;
+    for (r = 0; r <= rows; r++) { pts[r] = []; for (c = 0; c <= cols; c++) {
+      var x = c / cols * 100, y = r / rows * 100;
+      if (c > 0 && c < cols) x += (Math.random() - 0.5) * 9;
+      if (r > 0 && r < rows) y += (Math.random() - 0.5) * 11;
+      pts[r][c] = [x, y];
+    } }
+    function tri(a, b, d) {
+      var s = document.createElement('div'); s.className = 'shard';
+      s.style.clipPath = s.style.webkitClipPath = 'polygon(' + [a, b, d].map(function (p) { return p[0].toFixed(2) + '% ' + p[1].toFixed(2) + '%'; }).join(',') + ')';
+      var cx = (a[0] + b[0] + d[0]) / 3, cy = (a[1] + b[1] + d[1]) / 3;
+      var dx = cx - 50, dy = cy - 38, dist = Math.sqrt(dx * dx + dy * dy) || 1;
+      var W = host.clientWidth, H = host.clientHeight, k = 1.1 + Math.random() * 0.7;
+      s.style.setProperty('--x', (dx / dist * W * 0.55 * k + (Math.random() - 0.5) * 120).toFixed(0) + 'px');
+      s.style.setProperty('--y', (dy / dist * H * 0.55 * k + 160 + Math.random() * 220).toFixed(0) + 'px');
+      s.style.setProperty('--r', ((Math.random() - 0.5) * 70).toFixed(0) + 'deg');
+      s.style.setProperty('--w', (dist / 70 * 0.9 + Math.random() * 0.5).toFixed(2) + 's');
+      s.style.setProperty('--d', (2.4 + Math.random() * 1.2).toFixed(2) + 's');
+      s.style.setProperty('--a', Math.floor(Math.random() * 360) + 'deg');
+      s.style.setProperty('--g', (0.03 + Math.random() * 0.09).toFixed(3));
+      host.appendChild(s);
+    }
+    for (r = 0; r < rows; r++) for (c = 0; c < cols; c++) {
+      var p00 = pts[r][c], p10 = pts[r][c + 1], p01 = pts[r + 1][c], p11 = pts[r + 1][c + 1];
+      if ((r + c) % 2) { tri(p00, p10, p11); tri(p00, p11, p01); } else { tri(p00, p10, p01); tri(p10, p11, p01); }
+    }
+  }
+
+  function finish(then) {
+    gate.hidden = true;
+    MV.store.set(KEY, 1);
+    if (typeof then === 'function') then();
+  }
+
+  function leave(startJourney) {
+    if (busy) return; busy = true; typed = true;
+    timers.forEach(clearTimeout);
+    document.getElementById('gate-type').textContent = LINES.join(' ');
+    var after = function () { if (!startJourney) return; var P = MV.PROGRAM[0]; if (P && P.r) MV.go.openTopic(P.r[0], P.r[1]); else MV.go.view('progress'); };
+    if (reduced()) { gate.style.transition = 'opacity .4s'; gate.style.opacity = 0; later(function () { gate.style.opacity = ''; gate.style.transition = ''; finish(after); }, 450); return; }
+    var host = document.getElementById('gate-shards');
+    build(host);
+    gate.classList.add('shatter');
+    void host.offsetWidth;
+    Array.prototype.forEach.call(host.children, function (s) { s.classList.add('fly'); });
+    /* shards are slow; the map is already visible beneath as they clear */
+    later(function () { finish(after); }, 4300);
+    if (startJourney) later(after, 2300);
+  }
+
+  MV.gate = {
+    isOpen: function () { return !!gate && !gate.hidden; },
+    skip: function () { if (MV.gate.isOpen()) leave(false); },
+    init: function () {
+      gate = document.getElementById('gate');
+      if (!gate) return;
+      var force = /[?&]intro\b/.test(location.search);
+      if (!force && MV.store.get(KEY, 0)) { gate.hidden = true; return; }
+      gate.hidden = false;
+      document.getElementById('gate-start').addEventListener('click', function () { leave(true); });
+      document.getElementById('gate-explore').addEventListener('click', function () { leave(false); });
+      gate.addEventListener('click', function (e) { if (!typed && !busy && !e.target.closest('button')) { typed = true; timers.forEach(clearTimeout); document.getElementById('gate-type').textContent = LINES.join(' '); gate.classList.add('talked'); } });
+      type();
+    }
+  };
+})(window.MV);
 </script>
 <script>
 /* Wiring: navigation, tooltip, map controls and keyboard. */
@@ -3056,9 +3196,11 @@ window.MV = window.MV || {};
     document.getElementById('intro-go').addEventListener('click', introClose);
     intro.addEventListener('click', function (e) { if (e.target === intro) introClose(); });
     MV.go.sync();
+    MV.gate.init();
 
     window.addEventListener('keydown', function (e) {
       var tag = (e.target && e.target.tagName) || '';
+      if (MV.gate.isOpen()) { if (e.key === 'Escape') MV.gate.skip(); return; }
       if (e.key === 'Escape') {
         if (MV.intro.isOpen()) MV.intro.close();
         else if (MV.pause.isOpen()) MV.pause.close();
@@ -3074,7 +3216,6 @@ window.MV = window.MV || {};
   }
   boot();
 })(window.MV);
-
 </script>
 </body>
 </html>
