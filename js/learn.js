@@ -7,7 +7,7 @@ window.MV = window.MV || {};
   /* ---------- tech stack ---------- */
   var TECH = [
     { id: 'html', n: 'HTML5', c: '#ff9fb2', what: 'The skeleton of the page. Every button, panel and dialog starts life as an HTML element.', here: 'One <main> holds every layer. Real <button>s and <dialog>-style roles make it usable by keyboard and screen reader.' },
-    { id: 'css', n: 'CSS3', c: '#7aa8ff', what: 'Styling and animation. Custom properties (variables), gradients, backdrop-filter and @keyframes do the visual work.', here: 'The glass panels, the colour of each constellation (one variable, --c) the screen fade and the twinkling stars are all CSS.' },
+    { id: 'css', n: 'CSS3', c: '#7aa8ff', what: 'Styling and animation. Custom properties (variables), gradients, backdrop-filter and @keyframes do the visual work.', here: 'The glass panels, the colour of each constellation (one variable, --c) the screen fade and the spinning black hole are all CSS.' },
     { id: 'js', n: 'Vanilla JavaScript', c: '#f6dc94', what: 'The programming language of the browser. "Vanilla" means no framework (no React, no jQuery), just the language itself.', here: 'Each file is a small module on a shared object called window.MV. Plain ES5 style so it runs everywhere.' },
     { id: 'dom', n: 'DOM API', c: '#86e4d6', what: 'The set of browser functions that let JavaScript create, change and listen to page elements.', here: 'createElement, addEventListener, classList and textContent build the panels, lessons and tabs on the fly.' },
     { id: 'canvas', n: 'Canvas 2D API', c: '#b79dff', what: 'A blank pixel surface you draw on with code: lines, circles, gradients, images.', here: 'The whole constellation map, the glowing stars and the twinkling background are drawn on one <canvas>.' },
@@ -97,7 +97,6 @@ window.MV = window.MV || {};
           '6|  </div>',
           '|</main>',
           '7|<script src="js/util.js"><\/script>',
-          '7|<script src="js/warrior.js"><\/script>',
           '7|<script src="js/gate.js"><\/script>',
           '7|<script src="js/app.js"><\/script>'
         ].join('\n')),
@@ -131,10 +130,10 @@ window.MV = window.MV || {};
           '|}',
           '4|.gate { transition: opacity 0.9s ease; }',
           '4|.gate.leaving { opacity: 0; pointer-events: none; }',
-          '5|@keyframes twinkle {',
-          '5|  50% { opacity: 0.45; }',
+          '5|@keyframes spin {',
+          '5|  to { transform: rotate(360deg); }',
           '5|}',
-          '5|.wn.on { animation: twinkle 3.2s infinite; animation-delay: var(--d); }',
+          '5|.hole-art .r1 { animation: spin 7s linear infinite; }',
           '6|@media (prefers-reduced-motion: reduce) {',
           '6|  .gate-hole { animation: none; }',
           '6|}'
@@ -144,7 +143,7 @@ window.MV = window.MV || {};
           ['A variable per element', '--c is not defined in the stylesheet. JavaScript sets it on each constellation label and the panel (element.style.setProperty). color-mix then lightens it so text stays readable.'],
           ['Frosted glass', 'backdrop-filter blurs whatever is behind an element, so the nav and panels feel like glass over the sky.'],
           ['Fading out', 'Adding the class "leaving" in JavaScript is the only trigger. The transition on .gate decides how long the fade takes.'],
-          ['Keyframes read variables', 'Every star gets its own --d (a delay) from JavaScript, so one @keyframes rule makes each star twinkle at a different moment.'],
+          ['Keyframes and spinning', 'One @keyframes rule describes the movement (a full turn). The animation property plays it: 7 seconds per turn, linear for a steady speed, infinite so it never stops.'],
           ['Respecting the user', 'Some people get motion sick. prefers-reduced-motion is a setting in their system, and this media query turns the movement off for them.']
         ]
       }]
@@ -420,22 +419,6 @@ window.MV = window.MV || {};
           ['Clean up after', 'When the fade has had time to finish, finish() hides the gate for good.']
         ],
         demo2: 'fade'
-      }, {
-        lang: 'js', cap: 'Lighting the stars',
-        code: parse([
-          'function setProgress(svg, p) {',
-          '1|  var n = Math.round(p * order.length);',
-          '2|  lines.forEach(function (l, k) {',
-          "3|    l.classList.toggle('on', rank[k] < n);",
-          '|  });',
-          '|}'
-        ].join('\n')),
-        steps: [
-          ['Progress becomes a count', 'A number from 0 to 1 is turned into "how many lines are lit". Half the progress means half the lines.'],
-          ['Visit every line', 'The lines are sorted from head to feet, so each one has a rank in that order.'],
-          ['Toggle the class', 'A line whose rank is below the count gets "on". CSS makes "on" bright, so the warrior fills in from the head down.']
-        ],
-        demo2: 'warrior'
       }]
     },
     {
@@ -664,15 +647,6 @@ window.MV = window.MV || {};
       h.appendChild(el('p', { class: 'ld-note', text: 'The real intro does the same thing to the whole screen. Change how long the fade takes, then fade out.' }));
       h.appendChild(box);
       h.appendChild(row([btn('Fade out', go, 'solid'), btn('Reset', reset), lab('Fade time (seconds)', range(0.2, 3, 1, 0.1, function (v) { box.style.setProperty('--t', v + 's'); }))]));
-    },
-
-    warrior: function (h) {
-      var fig = el('div', { class: 'ld-fig' }), svg = MV.warrior.make({ lit: 0 }), out = el('p', { class: 'ld-note', text: '0% lit' });
-      fig.appendChild(svg);
-      function set(v) { MV.warrior.setProgress(svg, v / 100); out.textContent = v + '% lit'; }
-      h.appendChild(el('p', { class: 'ld-note', text: 'This is the same function that lights the warrior in the intro and in every visualisation. Drag the slider.' }));
-      h.appendChild(fig);
-      h.appendChild(row([lab('Progress', range(0, 100, 0, 1, set)), out]));
     }
   };
 

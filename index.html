@@ -435,7 +435,7 @@ canvas.grabbing { cursor: grabbing; }
 .gate[hidden] { display: none; }
 .gate.leaving { opacity: 0; pointer-events: none; }
 .gate.leaving .gate-inner { transform: scale(1.04); }
-.gate-hole { width: clamp(110px, 24vmin, 170px); aspect-ratio: 1; animation: holein 2.2s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.gate-hole { width: clamp(64px, 13vmin, 96px); aspect-ratio: 1; animation: holein 2.2s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 .gate-hole .hole-art { width: 100%; height: 100%; }
 .gate-hole .hole-art .core { inset: 33%; }
 .gate-hole .hole-art .r2 { inset: 14%; }
@@ -3185,7 +3185,7 @@ window.MV = window.MV || {};
   /* ---------- tech stack ---------- */
   var TECH = [
     { id: 'html', n: 'HTML5', c: '#ff9fb2', what: 'The skeleton of the page. Every button, panel and dialog starts life as an HTML element.', here: 'One <main> holds every layer. Real <button>s and <dialog>-style roles make it usable by keyboard and screen reader.' },
-    { id: 'css', n: 'CSS3', c: '#7aa8ff', what: 'Styling and animation. Custom properties (variables), gradients, backdrop-filter and @keyframes do the visual work.', here: 'The glass panels, the colour of each constellation (one variable, --c) the screen fade and the twinkling stars are all CSS.' },
+    { id: 'css', n: 'CSS3', c: '#7aa8ff', what: 'Styling and animation. Custom properties (variables), gradients, backdrop-filter and @keyframes do the visual work.', here: 'The glass panels, the colour of each constellation (one variable, --c) the screen fade and the spinning black hole are all CSS.' },
     { id: 'js', n: 'Vanilla JavaScript', c: '#f6dc94', what: 'The programming language of the browser. "Vanilla" means no framework (no React, no jQuery), just the language itself.', here: 'Each file is a small module on a shared object called window.MV. Plain ES5 style so it runs everywhere.' },
     { id: 'dom', n: 'DOM API', c: '#86e4d6', what: 'The set of browser functions that let JavaScript create, change and listen to page elements.', here: 'createElement, addEventListener, classList and textContent build the panels, lessons and tabs on the fly.' },
     { id: 'canvas', n: 'Canvas 2D API', c: '#b79dff', what: 'A blank pixel surface you draw on with code: lines, circles, gradients, images.', here: 'The whole constellation map, the glowing stars and the twinkling background are drawn on one <canvas>.' },
@@ -3275,7 +3275,6 @@ window.MV = window.MV || {};
           '6|  </div>',
           '|</main>',
           '7|<script src="js/util.js"><\/script>',
-          '7|<script src="js/warrior.js"><\/script>',
           '7|<script src="js/gate.js"><\/script>',
           '7|<script src="js/app.js"><\/script>'
         ].join('\n')),
@@ -3309,10 +3308,10 @@ window.MV = window.MV || {};
           '|}',
           '4|.gate { transition: opacity 0.9s ease; }',
           '4|.gate.leaving { opacity: 0; pointer-events: none; }',
-          '5|@keyframes twinkle {',
-          '5|  50% { opacity: 0.45; }',
+          '5|@keyframes spin {',
+          '5|  to { transform: rotate(360deg); }',
           '5|}',
-          '5|.wn.on { animation: twinkle 3.2s infinite; animation-delay: var(--d); }',
+          '5|.hole-art .r1 { animation: spin 7s linear infinite; }',
           '6|@media (prefers-reduced-motion: reduce) {',
           '6|  .gate-hole { animation: none; }',
           '6|}'
@@ -3322,7 +3321,7 @@ window.MV = window.MV || {};
           ['A variable per element', '--c is not defined in the stylesheet. JavaScript sets it on each constellation label and the panel (element.style.setProperty). color-mix then lightens it so text stays readable.'],
           ['Frosted glass', 'backdrop-filter blurs whatever is behind an element, so the nav and panels feel like glass over the sky.'],
           ['Fading out', 'Adding the class "leaving" in JavaScript is the only trigger. The transition on .gate decides how long the fade takes.'],
-          ['Keyframes read variables', 'Every star gets its own --d (a delay) from JavaScript, so one @keyframes rule makes each star twinkle at a different moment.'],
+          ['Keyframes and spinning', 'One @keyframes rule describes the movement (a full turn). The animation property plays it: 7 seconds per turn, linear for a steady speed, infinite so it never stops.'],
           ['Respecting the user', 'Some people get motion sick. prefers-reduced-motion is a setting in their system, and this media query turns the movement off for them.']
         ]
       }]
@@ -3598,22 +3597,6 @@ window.MV = window.MV || {};
           ['Clean up after', 'When the fade has had time to finish, finish() hides the gate for good.']
         ],
         demo2: 'fade'
-      }, {
-        lang: 'js', cap: 'Lighting the stars',
-        code: parse([
-          'function setProgress(svg, p) {',
-          '1|  var n = Math.round(p * order.length);',
-          '2|  lines.forEach(function (l, k) {',
-          "3|    l.classList.toggle('on', rank[k] < n);",
-          '|  });',
-          '|}'
-        ].join('\n')),
-        steps: [
-          ['Progress becomes a count', 'A number from 0 to 1 is turned into "how many lines are lit". Half the progress means half the lines.'],
-          ['Visit every line', 'The lines are sorted from head to feet, so each one has a rank in that order.'],
-          ['Toggle the class', 'A line whose rank is below the count gets "on". CSS makes "on" bright, so the warrior fills in from the head down.']
-        ],
-        demo2: 'warrior'
       }]
     },
     {
@@ -3842,15 +3825,6 @@ window.MV = window.MV || {};
       h.appendChild(el('p', { class: 'ld-note', text: 'The real intro does the same thing to the whole screen. Change how long the fade takes, then fade out.' }));
       h.appendChild(box);
       h.appendChild(row([btn('Fade out', go, 'solid'), btn('Reset', reset), lab('Fade time (seconds)', range(0.2, 3, 1, 0.1, function (v) { box.style.setProperty('--t', v + 's'); }))]));
-    },
-
-    warrior: function (h) {
-      var fig = el('div', { class: 'ld-fig' }), svg = MV.warrior.make({ lit: 0 }), out = el('p', { class: 'ld-note', text: '0% lit' });
-      fig.appendChild(svg);
-      function set(v) { MV.warrior.setProgress(svg, v / 100); out.textContent = v + '% lit'; }
-      h.appendChild(el('p', { class: 'ld-note', text: 'This is the same function that lights the warrior in the intro and in every visualisation. Drag the slider.' }));
-      h.appendChild(fig);
-      h.appendChild(row([lab('Progress', range(0, 100, 0, 1, set)), out]));
     }
   };
 
@@ -4055,7 +4029,7 @@ window.MV = window.MV || {};
     { id: 'f-util-iife', mod: 'util', lines: ['window.MV = window.MV || {};', '(function (MV) {', '  MV.hello = function () { return 1; };', '})(window.___);'], ans: ['MV'], hint: 'The shared namespace object.', why: 'The shared MV object is passed into the function so every file adds to the same namespace.' },
     { id: 'f-css-bd', mod: 'css', lines: ['.nav {', '  background: var(--glass);', '  ___-filter: blur(14px);', '}'], ans: ['backdrop'], hint: 'It blurs what is behind the element.', why: 'backdrop-filter blurs whatever is behind an element, which gives the frosted glass look.' },
     { id: 'f-css-var', mod: 'css', lines: ["label.style.setProperty('--___', constellation.color);"], ans: ['c'], hint: 'One letter. The CSS reads var(--?).', why: 'JavaScript sets --c on each element and the CSS reads var(--c), so one stylesheet gives every constellation its own colour.' },
-    { id: 'f-css-kf', mod: 'css', lines: ['@___ twinkle {', '  50% { opacity: 0.45; }', '}'], ans: ['keyframes'], hint: 'It defines the steps of an animation.', why: '@keyframes describes what an animation looks like at each point. The animation property then plays it.' },
+    { id: 'f-css-kf', mod: 'css', lines: ['@___ spin {', '  to { transform: rotate(360deg); }', '}'], ans: ['keyframes'], hint: 'It defines the steps of an animation.', why: '@keyframes describes what an animation looks like at each point. The animation property then plays it.' },
     { id: 'f-sky-add', mod: 'sky', lines: ["ctx.globalCompositeOperation = '___';", 'ctx.drawImage(glow, x, y);'], ans: ['lighter'], hint: 'It adds colours together, like light.', why: '"lighter" is additive blending. Where two glows overlap they get brighter instead of one covering the other.' },
     { id: 'f-sky-raf', mod: 'sky', lines: ['function frame(ts) {', '  draw();', '  requestAnimationFrame(___);', '}'], ans: ['frame'], hint: 'The function calls itself by name.', why: 'Passing the function back to requestAnimationFrame schedules the next frame. That self-scheduling is the loop.' },
     { id: 'f-sky-exp', mod: 'sky', lines: ['var a = 1 - Math.___(-dt * 5.5);'], ans: ['exp'], hint: 'e to the power of something.', why: 'This formula gives a smoothing amount that stays the same on slow and fast screens, because it uses the time since the last frame.' },
@@ -4080,12 +4054,12 @@ window.MV = window.MV || {};
   var EXPLAIN = [
     { id: 'e-store', mod: 'util', q: 'MV.store wraps localStorage in try/catch and also keeps a copy in memory. Why?', model: 'Storage can be blocked or throw an error (private windows, full disk, blocked site data). The try/catch stops the site crashing, and the memory copy means it still works for that visit, just without saving.', keys: [['it can fail / be blocked / throws an error', /block|throw|fail|error|crash|private|disabled|unavailable/i], ['a fallback copy in memory', /memory|mem\b|fallback|backup|copy/i]] },
     { id: 'e-text', mod: 'util', q: 'Why does el() use textContent instead of innerHTML for text?', model: 'textContent inserts plain text, so anything a person types (even HTML or a script tag) is shown as text and never runs. innerHTML would parse it as real HTML, which allows code injection.', keys: [['it is plain text / not parsed as HTML', /plain|text only|not (parsed|html)|literal|as text/i], ['prevents injection / scripts running', /inject|script|xss|run|execut|attack|safe|secur/i]] },
-    { id: 'e-css', mod: 'css', q: 'One @keyframes rule makes every star twinkle at a different moment. How?', model: 'The animation-delay reads a CSS custom property (--d). JavaScript sets a different value of it on each star, so the same animation starts at a different time for each one.', keys: [['animation uses a custom property / variable', /variable|custom propert|--d|var\(/i], ['a different value per star', /javascript|js|each (star|one|node)|per (star|node)|different (value|number|delay|time)|delay|random/i]] },
+    { id: 'e-css', mod: 'css', q: 'How does the black hole ring keep spinning without any JavaScript?', model: 'A @keyframes rule describes one full turn (rotate 360deg). The animation property on the ring plays it with a duration, linear timing so the speed is steady, and infinite so it repeats forever.', keys: [['@keyframes describes the rotation', /keyframe|rotate|360|turn|spin/i], ['animation repeats forever (infinite / linear)', /infinite|forever|repeat|loop|linear|animation/i]] },
     { id: 'e-glow', mod: 'sky', q: 'Why does the sky make a glow sprite once and stamp it, instead of building a gradient for every star every frame?', model: 'Creating gradients is comparatively expensive. Preparing one sprite and copying it with drawImage is much faster, which keeps the animation smooth at about 60 frames a second.', keys: [['building it each frame is slow / expensive', /slow|expensive|performance|cost|heavy|lag|fast|efficien/i], ['reuse / stamp / drawImage once made', /reuse|once|stamp|copy|drawimage|sprite|cache|prepare/i]] },
     { id: 'e-lerp', mod: 'sky', q: 'What does a = 1 - Math.exp(-dt * k) do, and why not just use a fixed 0.1 every frame?', model: 'It gives a smoothing amount based on the time since the last frame, so the camera eases at the same speed on slow and fast screens. A fixed 0.1 per frame would move faster on a 144 Hz display than a 60 Hz one.', keys: [['depends on time between frames (dt)', /\bdt\b|time|delta|elapsed|since/i], ['same on any screen / frame rate', /frame ?rate|refresh|hz|any screen|every screen|consistent|same speed|device|fps/i]] },
     { id: 'e-iife', mod: 'util', q: 'What is the point of wrapping each file in a function and attaching things to window.MV?', model: 'The function keeps variables private so files do not clash or leak onto the global page. Only what is attached to MV is shared, so MV acts as one namespace all files use.', keys: [['private scope / avoids clashes or globals', /private|scope|leak|clash|global|conflict|pollut|hidden/i], ['one shared namespace object', /namespace|shared|share|\bMV\b|one object|public/i]] },
     { id: 'e-regex', mod: 'state', q: 'state.js checks saved keys with the regex /^[0-7]-[0-5]$/ when loading. Why not trust what is in storage?', model: 'Stored data can be corrupted, out of date or edited by hand. Validating its shape means bad entries are ignored instead of breaking the app.', keys: [['data may be corrupted / edited / old', /corrupt|edit|old|bad|wrong|invalid|tamper|unexpected|changed/i], ['ignore bad entries so it does not break', /ignore|break|crash|skip|safe|valid|filter|reject/i]] },
-    { id: 'e-gate', mod: 'gate', q: 'Why is the warrior lit from the head down instead of all at once?', model: 'The lines are sorted top to bottom and given a rank. Progress decides how many are lit, so the figure fills in gradually, which feels like it is waking up and shows how far through a lesson you are.', keys: [['lines are sorted / ranked top to bottom', /sort|order|rank|top|head|down/i], ['progress sets how many are lit', /progress|count|how many|percent|number|gradual|step/i]] }
+    { id: 'e-gate', mod: 'gate', q: 'Why does leave() start with a busy flag and clear the timers?', model: 'The busy flag stops a second click starting the fade twice. Clearing the timers stops the typewriter from carrying on typing into a screen that is already going away.', keys: [['stops it running twice / double click', /twice|double|again|once|second|guard|busy/i], ['stops the old typing timers', /timer|typ|typewriter|cancel|stop|clear/i]] }
   ];
 
   var TECHQ = [
@@ -4516,8 +4490,8 @@ window.MV = window.MV || {};
 
   function make(o) {
     o = o || {};
-    var stars = o.stars !== false, lit = o.lit === undefined ? 1 : o.lit;
-    var s = '<svg class="wr' + (o.bust ? ' bust' : '') + '" viewBox="' + (o.bust ? '100 40 200 300' : '0 0 400 540') + '" role="img" aria-label="A warrior in full space armour with stars joined by lines across his body" focusable="false">' +
+    var stars = false, lit = o.lit === undefined ? 1 : o.lit;
+    var s = '<svg class="wr' + (o.bust ? ' bust' : '') + '" viewBox="' + (o.bust ? '100 40 200 300' : '0 0 400 540') + '" role="img" aria-label="A warrior in full space armour" focusable="false">' +
       '<g class="wr-body">' + BODY + '</g>';
     if (stars) {
       s += '<g class="wr-net">';

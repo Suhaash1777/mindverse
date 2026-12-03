@@ -92,8 +92,8 @@ window.MV = window.MV || {};
 
   function make(o) {
     o = o || {};
-    var stars = o.stars !== false, lit = o.lit === undefined ? 1 : o.lit;
-    var s = '<svg class="wr' + (o.bust ? ' bust' : '') + '" viewBox="' + (o.bust ? '100 40 200 300' : '0 0 400 540') + '" role="img" aria-label="A warrior in full space armour with stars joined by lines across his body" focusable="false">' +
+    var stars = false, lit = o.lit === undefined ? 1 : o.lit;
+    var s = '<svg class="wr' + (o.bust ? ' bust' : '') + '" viewBox="' + (o.bust ? '100 40 200 300' : '0 0 400 540') + '" role="img" aria-label="A warrior in full space armour" focusable="false">' +
       '<g class="wr-body">' + BODY + '</g>';
     if (stars) {
       s += '<g class="wr-net">';

@@ -423,7 +423,7 @@ canvas.grabbing { cursor: grabbing; }
 .gate[hidden] { display: none; }
 .gate.leaving { opacity: 0; pointer-events: none; }
 .gate.leaving .gate-inner { transform: scale(1.04); }
-.gate-hole { width: clamp(110px, 24vmin, 170px); aspect-ratio: 1; animation: holein 2.2s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.gate-hole { width: clamp(64px, 13vmin, 96px); aspect-ratio: 1; animation: holein 2.2s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 .gate-hole .hole-art { width: 100%; height: 100%; }
 .gate-hole .hole-art .core { inset: 33%; }
 .gate-hole .hole-art .r2 { inset: 14%; }
