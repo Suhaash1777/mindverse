@@ -546,3 +546,88 @@ canvas.grabbing { cursor: grabbing; }
 .lf p { margin: 4px 0 0; font-size: 13.5px; line-height: 1.55; color: #bdb7e2; }
 @media (max-width: 820px) { .ls-grid { grid-template-columns: minmax(0, 1fr); } .ls-side { position: static; } .lc-tags { order: 5; flex-basis: 100%; } .ld-lab input[type=range] { width: 100px; } }
 @media (prefers-reduced-motion: reduce) { .cl, .lc, .ld-chip { transition: none; } }
+
+/* ---------- Practice ---------- */
+.lrn-tabs { display: inline-flex; gap: 2px; padding: 4px; margin: -6px 0 22px; border-radius: 999px; background: var(--glass); border: 1px solid var(--line); }
+.lrn-tab { min-height: 40px; padding: 0 22px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); font: 500 12px/1 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; }
+.lrn-tab:hover { color: #fff; }
+.lrn-tab.on { color: var(--gold); background: rgba(241, 222, 174, 0.12); }
+.lrn-tab:focus-visible, .pq-chip:focus-visible, .pq-opt:focus-visible, .pq-line:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.pq-stats { display: flex; flex-wrap: wrap; gap: 12px; margin: 14px 0 6px; }
+.pq-stats div { flex: 1 1 130px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: rgba(10, 12, 42, 0.5); display: flex; flex-direction: column; gap: 2px; }
+.pq-stats strong { font: 500 2rem/1 var(--font-display); color: var(--gold); }
+.pq-stats span { font: 400 11.5px var(--font-mono); letter-spacing: 0.06em; color: #a99ccf; }
+.pq-sub { margin: 18px 0 8px; font: 500 10.5px/1.2 var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; color: #a99ccf; }
+.pq-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.pq-chip { min-height: 38px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(200, 185, 245, 0.28); background: rgba(255, 255, 255, 0.04); color: #cfc8f0; font: 500 12px/1 var(--font-mono); cursor: pointer; }
+.pq-chip:hover { border-color: var(--gold); color: #fff; }
+.pq-chip.on { background: rgba(241, 222, 174, 0.16); border-color: var(--gold); color: var(--gold); }
+.pq-start { margin-top: 20px; }
+.pq-mastery { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; max-width: 560px; }
+.pq-mastery li { display: flex; align-items: center; gap: 12px; font-size: 13px; }
+.pq-mf { width: 130px; flex: none; font: 400 12px var(--font-mono); color: var(--gold); }
+.pq-mb { flex: 1; height: 8px; border-radius: 99px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+.pq-mb i { display: block; height: 100%; background: linear-gradient(90deg, #86e4d6, #f1deae); border-radius: 99px; }
+.pq-mn { width: 40px; text-align: right; font: 400 12px var(--font-mono); color: #a99ccf; }
+
+.pq { max-width: 860px; }
+.pq-top { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.pq-count { font: 500 12px var(--font-mono); letter-spacing: 0.08em; color: #cfc8f0; }
+.pq-score { margin-left: auto; font: 500 12px var(--font-mono); letter-spacing: 0.08em; color: var(--gold); white-space: pre; }
+.pq-bar { height: 6px; margin: 12px 0 0; border-radius: 99px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+.pq-bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #7aa8ff, #f1deae); transition: width 0.4s ease; }
+.pq-badge { margin: 18px 0 0; font: 500 10.5px/1.2 var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; color: #a99ccf; }
+.pq-body { margin-top: 8px; }
+.pq-ask { margin: 6px 0 12px; font: 500 1.5rem/1.25 var(--font-display); color: #fff; }
+.pq-q { margin: 0 0 12px; font-size: 15.5px; line-height: 1.55; color: #e3defa; }
+.pq-code { margin-bottom: 16px; }
+.pq-opts { display: grid; gap: 10px; }
+.pq-opt { display: flex; gap: 12px; align-items: flex-start; width: 100%; padding: 12px 14px; text-align: left; border-radius: 12px; border: 1px solid rgba(200, 185, 245, 0.28); background: rgba(255, 255, 255, 0.04); color: var(--ink); font: 400 14px/1.5 var(--font-body); cursor: pointer; }
+.pq-opt:hover:not(:disabled) { border-color: var(--gold); background: rgba(241, 222, 174, 0.08); }
+.pq-opt:disabled { cursor: default; }
+.pq-k { flex: none; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(200, 185, 245, 0.4); font: 500 12px var(--font-mono); color: #bdb7e2; }
+.pq-opt.right { border-color: #86e4d6; background: rgba(134, 228, 214, 0.12); }
+.pq-opt.right .pq-k { background: #86e4d6; border-color: #86e4d6; color: #06261f; }
+.pq-opt.wrong { border-color: #ff9fb2; background: rgba(255, 159, 178, 0.1); }
+.pq-opt.wrong .pq-k { background: #ff9fb2; border-color: #ff9fb2; color: #2e0a14; }
+.pq-opt:disabled:not(.right):not(.wrong) { opacity: 0.55; }
+.pq-tok { border-bottom: 2px solid var(--gold); background: rgba(241, 222, 174, 0.2); border-radius: 3px; color: #fff; padding: 0 2px; }
+.pq-in { font: 500 12.5px var(--font-mono); color: #fff; background: rgba(241, 222, 174, 0.1); border: 0; border-bottom: 2px solid var(--gold); border-radius: 4px 4px 0 0; padding: 1px 6px; outline: none; }
+.pq-in:focus { background: rgba(241, 222, 174, 0.2); }
+.pq-in.right { border-bottom-color: #86e4d6; background: rgba(134, 228, 214, 0.16); }
+.pq-in.wrong { border-bottom-color: #ff9fb2; background: rgba(255, 159, 178, 0.14); }
+.pq-hint { margin: 10px 0 0; min-height: 1.4em; font-size: 13.5px; color: #e9d9a3; }
+.pq-pool { display: grid; gap: 8px; }
+.pq-line { width: 100%; text-align: left; padding: 9px 12px; border-radius: 10px; border: 1px solid rgba(200, 185, 245, 0.28); background: rgba(4, 5, 22, 0.7); color: #d9d3f5; font: 400 12.5px/1.5 var(--font-mono); white-space: pre; overflow-x: auto; cursor: pointer; }
+.pq-line:hover:not(:disabled) { border-color: var(--gold); }
+.pq-line:disabled { opacity: 0.3; cursor: default; }
+.pq-seq { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; counter-reset: s; }
+.pq-sl { display: flex; gap: 8px; align-items: center; padding: 8px 12px; border-radius: 10px; border: 1px dashed rgba(200, 185, 245, 0.25); font: 400 12.5px/1.5 var(--font-mono); color: #d9d3f5; background: rgba(241, 222, 174, 0.06); counter-increment: s; overflow-x: auto; }
+.pq-sl::before { content: counter(s); flex: none; width: 20px; color: #8c80bd; }
+.pq-sl.empty { color: #6f6699; background: transparent; }
+.pq-sl code { white-space: pre; font: inherit; }
+.pq-sl.right { border: 1px solid #86e4d6; background: rgba(134, 228, 214, 0.1); }
+.pq-sl.wrong { border: 1px solid #ff9fb2; background: rgba(255, 159, 178, 0.1); }
+.pq-m { flex: none; font-weight: 600; }
+.pq-reveal { margin-top: 14px; padding: 14px 16px; border-radius: 12px; border: 1px solid rgba(241, 222, 174, 0.3); background: rgba(241, 222, 174, 0.05); }
+.pq-reveal[hidden] { display: none; }
+.pq-model { margin: 0; font-size: 14.5px; line-height: 1.6; color: #efeaff; }
+.pq-keys { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 13.5px; color: #d6d0f2; }
+.pq-keys li { display: flex; gap: 8px; }
+.pq-keys .right .pq-m { color: #86e4d6; }
+.pq-keys .miss .pq-m { color: #f1deae; }
+.pq-fb { margin-top: 16px; padding: 14px 16px; border-radius: 12px; border: 1px solid; }
+.pq-fb.right { border-color: #86e4d6; background: rgba(134, 228, 214, 0.08); }
+.pq-fb.wrong { border-color: #ff9fb2; background: rgba(255, 159, 178, 0.08); }
+.pq-fb strong { font: 500 1.2rem var(--font-display); color: #fff; }
+.pq-fb p { margin: 6px 0 0; font-size: 14px; line-height: 1.6; color: #e3defa; }
+.pq-sum { text-align: center; padding: 18px 0 6px; }
+.pq-big { margin: 0; font: 500 3.4rem/1 var(--font-display); color: var(--gold); }
+.pq-sum p { margin: 8px 0 0; color: #d6d0f2; }
+.pq-res { list-style: none; margin: 14px 0; padding: 0; display: grid; gap: 6px; }
+.pq-res li { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line); font-size: 13.5px; color: #d6d0f2; }
+.pq-res li.right .pq-m { color: #86e4d6; }
+.pq-res li.wrong .pq-m { color: #ff9fb2; }
+.pq-res .lt-file { margin: 0 0 0 auto; }
+@media (max-width: 560px) { .pq-mf { width: 96px; } .pq-ask { font-size: 1.3rem; } }
+@media (prefers-reduced-motion: reduce) { .pq-bar i { transition: none; } }

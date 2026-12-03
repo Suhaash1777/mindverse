@@ -760,14 +760,32 @@ window.MV = window.MV || {};
     });
   }
 
+  var tab = 'learn';
   function render(w) {
-    techSel = null; chips = {}; cards = []; tagEls = [];
     w.classList.add('lrn');
     w.appendChild(el('header', { class: 'vhead' }, [
       el('h2', { text: 'Code' }),
-      el('p', { text: 'How The Mindverse is built, piece by piece. Click a line or press Next to see what it does, run the little demos, and tap any tech tag to see where it is used.' })
+      el('p', { text: 'How The Mindverse is built, piece by piece. Learn it step by step, then test yourself with the practice games.' })
     ]));
+    var tabs = el('div', { class: 'lrn-tabs', role: 'group', 'aria-label': 'Code sections' }), area = el('div', { class: 'lrn-area' }), tb = {};
+    [['learn', 'Learn'], ['practice', 'Practice']].forEach(function (t) {
+      var b = el('button', { type: 'button', class: 'lrn-tab', text: t[1], onclick: function () { show(t[0]); } });
+      tb[t[0]] = b; tabs.appendChild(b);
+    });
+    w.appendChild(tabs); w.appendChild(area);
+    function show(name, modId) {
+      tab = name;
+      Object.keys(tb).forEach(function (k) { tb[k].classList.toggle('on', k === name); tb[k].setAttribute('aria-pressed', k === name ? 'true' : 'false'); });
+      area.textContent = '';
+      var v = document.getElementById('view'); if (v) v.scrollTop = 0;
+      if (name === 'practice' && MV.practice) MV.practice.render(area, { learn: function (id) { show('learn', id); } });
+      else { buildLearn(area); if (modId) openCard(modId, true); }
+    }
+    show(tab);
+  }
 
+  function buildLearn(w) {
+    techSel = null; chips = {}; cards = []; tagEls = [];
     /* tech stack */
     w.appendChild(el('h3', { class: 'psub', text: 'The tech stack' }));
     w.appendChild(el('p', { class: 'fine', text: 'Tap a tag to see what it is and which files use it. Coloured underlines inside the code match these tags.' }));
@@ -827,5 +845,5 @@ window.MV = window.MV || {};
     w.appendChild(tools);
   }
 
-  MV.learn = { render: render };
+  MV.learn = { render: render, MODS: MODS, TECH: TECH, TBY: TBY, highlight: highlight };
 })(window.MV);
