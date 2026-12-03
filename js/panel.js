@@ -7,7 +7,7 @@ window.MV = window.MV || {};
   var SECS = ['Understand it', 'Why it matters', 'Learn the technique', 'Question yourself', 'Visualise it', 'Take action', 'Reflect'];
   var secEl = null, tabsEl = null, prevBtn = null, nextBtn = null, sec = 0, cur = null;
 
-  var ORN = '<svg class="orn" viewBox="0 0 220 14" aria-hidden="true" focusable="false"><defs><linearGradient id="og" gradientUnits="userSpaceOnUse" x1="0" x2="220" y1="0" y2="0"><stop offset="0" stop-color="#f1deae" stop-opacity="0"/><stop offset=".5" stop-color="#f1deae" stop-opacity=".75"/><stop offset="1" stop-color="#f1deae" stop-opacity="0"/></linearGradient></defs><path d="M0 7H92M128 7H220" stroke="url(#og)" stroke-width="1" fill="none"/><path d="M110 0Q111.5 5.5 117 7Q111.5 8.5 110 14Q108.5 8.5 103 7Q108.5 5.5 110 0Z" fill="#f1deae"/></svg>';
+  var ORN = '<svg class="orn" viewBox="0 0 220 14" aria-hidden="true" focusable="false"><defs><linearGradient id="og" gradientUnits="userSpaceOnUse" x1="0" x2="220" y1="0" y2="0"><stop offset="0" stop-color="#D9C59A" stop-opacity="0"/><stop offset=".5" stop-color="#D9C59A" stop-opacity=".75"/><stop offset="1" stop-color="#D9C59A" stop-opacity="0"/></linearGradient></defs><path d="M0 7H92M128 7H220" stroke="url(#og)" stroke-width="1" fill="none"/><path d="M110 0Q111.5 5.5 117 7Q111.5 8.5 110 14Q108.5 8.5 103 7Q108.5 5.5 110 0Z" fill="#D9C59A"/></svg>';
 
   function ornament() { var d = el('div'); d.innerHTML = ORN; return d.firstChild; }
 
@@ -83,7 +83,7 @@ window.MV = window.MV || {};
     showMe: function () {
       MV.stopPlayers();
       cur = null;
-      var h = head('#f3dfae', 4, 'The centre', 'ME');
+      var h = head('#D9C59A', 4, 'The centre', 'ME');
       body.appendChild(el('p', { class: 'blurb', text: 'Every constellation feeds the person you are becoming. Choose one to begin.' }));
       body.appendChild(sub('The eight constellations', D.total() + ' of 48 lit'));
       var ul = el('ul', { class: 'stars' });

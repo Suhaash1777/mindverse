@@ -153,7 +153,7 @@ window.MV = window.MV || {};
     });
 
     var rb = mulberry(77);
-    var tints = ['rgb(255,255,255)', 'rgb(205,215,255)', 'rgb(255,238,215)', 'rgb(235,215,255)', 'rgb(255,222,238)'];
+    var tints = ['rgb(245,235,215)', 'rgb(205,200,245)', 'rgb(245,235,215)', 'rgb(187,168,232)', 'rgb(225,210,245)'];
     var n = Math.max(120, Math.min(360, Math.round(W * H / 4800)));
     bg = [];
     for (var q = 0; q < n; q++) {
@@ -215,14 +215,14 @@ window.MV = window.MV || {};
     ctx.lineWidth = 1;
     for (i = 0; i < clusters.length; i++) {
       var cl = clusters[i], ox = cl.x * W - px * 10, oy = cl.y * H - py * 10;
-      ctx.strokeStyle = 'rgba(200,190,245,0.13)';
+      ctx.strokeStyle = 'rgba(187,168,232,0.13)';
       ctx.beginPath();
       for (j = 0; j < cl.pts.length; j++) {
         var qx = ox + cl.pts[j][0] * cs, qy = oy + cl.pts[j][1] * cs;
         if (j) ctx.lineTo(qx, qy); else ctx.moveTo(qx, qy);
       }
       ctx.stroke();
-      ctx.fillStyle = 'rgb(236,230,255)';
+      ctx.fillStyle = 'rgb(228,220,246)';
       for (j = 0; j < cl.pts.length; j++) {
         var tq = reduce ? 1 : 0.55 + 0.45 * Math.sin(t * 0.9 + cl.ph + j);
         ctx.globalAlpha = 0.5 * tq;
@@ -257,9 +257,9 @@ window.MV = window.MV || {};
 
     ctx.lineWidth = lw;
     ctx.setLineDash([2 * lw, 8 * lw]);
-    ctx.strokeStyle = 'rgba(241,222,174,0.17)';
+    ctx.strokeStyle = 'rgba(217,197,154,0.17)';
     ctx.beginPath(); ctx.ellipse(L.cx, L.cy, L.rx, L.ry, 0, 0, TAU); ctx.stroke();
-    ctx.strokeStyle = 'rgba(200,185,245,0.14)';
+    ctx.strokeStyle = 'rgba(187,168,232,0.14)';
     ctx.beginPath(); ctx.ellipse(L.cx, L.cy, L.rx * 0.38, L.ry * 0.38, 0, 0, TAU); ctx.stroke();
     ctx.setLineDash([]);
 
@@ -271,8 +271,8 @@ window.MV = window.MV || {};
     ctx.globalAlpha = 0.5; ctx.drawImage(SPR[0], m2x - 10, m2y - 10, 20, 20);
     ctx.globalAlpha = 1;
     ctx.globalCompositeOperation = 'source-over';
-    ctx.fillStyle = '#f9ecc8'; ctx.beginPath(); ctx.arc(m1x, m1y, 2.2, 0, TAU); ctx.fill();
-    ctx.fillStyle = '#e8e0ff'; ctx.beginPath(); ctx.arc(m2x, m2y, 1.8, 0, TAU); ctx.fill();
+    ctx.fillStyle = '#F5EBD7'; ctx.beginPath(); ctx.arc(m1x, m1y, 2.2, 0, TAU); ctx.fill();
+    ctx.fillStyle = '#E4DAF6'; ctx.beginPath(); ctx.arc(m2x, m2y, 1.8, 0, TAU); ctx.fill();
 
     /* spokes from ME */
     var meAll = S.sel === 'me';
@@ -281,7 +281,7 @@ window.MV = window.MV || {};
       var h = c.stars[c.hub];
       var a = (meAll ? 0.55 : 0.2 + 0.55 * c.hov) * c.vis;
       var g = ctx.createLinearGradient(L.cx, L.cy, h.x, h.y);
-      g.addColorStop(0, 'rgba(246,224,160,' + (a * 0.75) + ')');
+      g.addColorStop(0, 'rgba(217,197,154,' + (a * 0.75) + ')');
       g.addColorStop(1, 'rgba(' + c.rgb + ',' + a + ')');
       ctx.strokeStyle = g;
       ctx.lineWidth = (1 + 0.6 * c.hov) * lw;
@@ -340,7 +340,7 @@ window.MV = window.MV || {};
       var hi = hs && hs.ci === c.i ? hs.j : (ss && ss.ci === c.i ? ss.j : -1);
 
       if (c.frac >= 1) {
-        ctx.strokeStyle = 'rgba(246,226,170,' + (0.32 * v) + ')';
+        ctx.strokeStyle = 'rgba(217,197,154,' + (0.32 * v) + ')';
         ctx.lineWidth = lw;
         ctx.setLineDash([2 * lw, 6 * lw]);
         ctx.beginPath(); ctx.arc(c.cx, c.cy, c.s * 1.22, 0, TAU); ctx.stroke();
@@ -358,7 +358,7 @@ window.MV = window.MV || {};
 
       if (hi >= 0) {
         for (var pass = 0; pass < 2; pass++) {
-          ctx.strokeStyle = pass ? 'rgba(255,255,255,' + (0.85 * v) + ')' : 'rgba(' + c.rgb + ',' + (0.9 * v) + ')';
+          ctx.strokeStyle = pass ? 'rgba(245,235,215,' + (0.85 * v) + ')' : 'rgba(' + c.rgb + ',' + (0.9 * v) + ')';
           ctx.lineWidth = (pass ? 1.8 : 4.2) * lw;
           ctx.globalAlpha = pass ? 1 : 0.35;
           ctx.beginPath();
@@ -403,9 +403,9 @@ window.MV = window.MV || {};
         st = c.stars[j];
         var dn = D.isDone(c.i, j);
         ctx.globalAlpha = 0.95 * v;
-        ctx.fillStyle = dn ? '#fff8e0' : '#fff';
+        ctx.fillStyle = dn ? '#F5EBD7' : '#F5EBD7';
         ctx.beginPath(); ctx.arc(st.x, st.y, st.r * (1.1 + 0.3 * hv + (dn ? 0.25 : 0)), 0, TAU); ctx.fill();
-        if (dn) { ctx.globalAlpha = 0.85 * v; sparkle(st.x, st.y, st.r * 3.4, 'rgba(255,240,200,1)'); }
+        if (dn) { ctx.globalAlpha = 0.85 * v; sparkle(st.x, st.y, st.r * 3.4, 'rgba(236,222,190,1)'); }
       }
       ctx.globalAlpha = 1;
 
@@ -415,13 +415,13 @@ window.MV = window.MV || {};
       ctx.drawImage(c.glow, c.cx - SL * 3.4, c.cy - SL * 3.4, SL * 6.8, SL * 6.8);
       ctx.globalCompositeOperation = 'source-over';
       sparkle(c.cx, c.cy, SL, 'rgba(' + c.rgb + ',' + (0.95 * v) + ')');
-      sparkle(c.cx, c.cy, SL * 0.5, 'rgba(255,255,255,' + (0.92 * v) + ')');
+      sparkle(c.cx, c.cy, SL * 0.5, 'rgba(245,235,215,' + (0.92 * v) + ')');
       ctx.globalAlpha = 1;
 
       if (hi >= 0 && c.stars[hi]) {
         st = c.stars[hi];
         var pr = reduce ? 0 : Math.sin(t * 2.4) * 0.5 + 0.5;
-        ctx.strokeStyle = 'rgba(255,255,255,0.9)';
+        ctx.strokeStyle = 'rgba(245,235,215,0.9)';
         ctx.lineWidth = 1.3 * lw;
         ctx.beginPath(); ctx.arc(st.x, st.y, st.r * 3.6 + pr * 2, 0, TAU); ctx.stroke();
       }
@@ -432,7 +432,7 @@ window.MV = window.MV || {};
       if (bp >= 1 || reduce) burstFx = null;
       else {
         var bs = cons[burstFx.ci].stars[burstFx.j];
-        ctx.strokeStyle = 'rgba(246,226,170,' + (0.7 * (1 - bp)) + ')';
+        ctx.strokeStyle = 'rgba(217,197,154,' + (0.7 * (1 - bp)) + ')';
         ctx.lineWidth = 1.4 * lw;
         ctx.beginPath(); ctx.arc(bs.x, bs.y, bs.r * (3 + 16 * bp), 0, TAU); ctx.stroke();
       }
@@ -453,13 +453,13 @@ window.MV = window.MV || {};
     for (var q = 0; q < 2; q++) {
       if (q) ctx.rotate(Math.PI / 2);
       var Lg = me.r * (3.4 + mh * 0.6), w = me.r * 0.16;
-      ctx.fillStyle = 'rgba(255,236,190,0.55)';
+      ctx.fillStyle = 'rgba(230,214,176,0.55)';
       ctx.beginPath(); ctx.moveTo(0, -Lg); ctx.lineTo(w, 0); ctx.lineTo(0, Lg); ctx.lineTo(-w, 0); ctx.closePath(); ctx.fill();
     }
     ctx.restore();
     ctx.globalCompositeOperation = 'source-over';
     ctx.globalAlpha = 1;
-    ctx.strokeStyle = 'rgba(241,222,174,0.3)';
+    ctx.strokeStyle = 'rgba(217,197,154,0.3)';
     ctx.lineWidth = lw;
     ctx.setLineDash([3 * lw, 6 * lw]);
     ctx.lineDashOffset = reduce ? 0 : -t * 4 * lw;
@@ -467,7 +467,7 @@ window.MV = window.MV || {};
     ctx.setLineDash([]);
     ctx.lineDashOffset = 0;
     var dg = ctx.createRadialGradient(L.cx - me.r * 0.3, L.cy - me.r * 0.3, 0, L.cx, L.cy, me.r);
-    dg.addColorStop(0, '#fffaf0'); dg.addColorStop(0.6, '#f7e6b8'); dg.addColorStop(1, '#e8cb8a');
+    dg.addColorStop(0, '#F5EBD7'); dg.addColorStop(0.6, '#E6D5AE'); dg.addColorStop(1, '#D9C59A');
     ctx.fillStyle = dg;
     ctx.beginPath(); ctx.arc(L.cx, L.cy, me.r, 0, TAU); ctx.fill();
   }
