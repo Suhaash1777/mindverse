@@ -17,6 +17,11 @@
     <p class="tagline">Mental fitness training system</p>
   </header>
 
+  <button class="hole" id="hole" type="button" aria-label="What is this? Click to find out" aria-haspopup="dialog">
+    <span class="hole-art" aria-hidden="true"><i class="ring r1"></i><i class="ring r2"></i><i class="core"></i></span>
+    <span class="hole-txt">Click here</span>
+  </button>
+
   <div class="moon" aria-hidden="true">
     <svg viewBox="0 0 64 64" focusable="false">
       <defs>
@@ -59,6 +64,17 @@
   <nav class="nav" id="nav" aria-label="Sections"></nav>
   <button class="pausebtn" id="pausebtn" type="button" aria-label="Take a pause" title="Take a pause (P)"><span class="pi" aria-hidden="true"><i></i><i></i></span><span class="pl">Pause</span></button>
   <div class="pause" id="pause" role="dialog" aria-modal="true" aria-label="The pause" hidden></div>
+  <div class="intro" id="intro" role="dialog" aria-modal="true" aria-labelledby="intro-h" hidden>
+    <div class="intro-card">
+      <button class="close" id="intro-x" type="button" aria-label="Close"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 4l10 10M14 4L4 14"/></svg></button>
+      <p class="p-eyebrow"><span>Welcome</span></p>
+      <h2 id="intro-h" tabindex="-1">So you may be wondering what this is</h2>
+      <p>Essentially, this is a mental training network where we train our brain and use neuroplasticity to our advantage.</p>
+      <p>All the information here comes from <a href="https://www.linkedin.com/in/maya-raichoora/" target="_blank" rel="noopener noreferrer">Maya Raichoora</a>'s LinkedIn page, so all credit goes to her.</p>
+      <p>I vibe coded this with Claude, just to make a daily way for me to practise mental training. I wanted to be consistent, so I made this.</p>
+      <button class="btn solid" id="intro-go" type="button">Begin</button>
+    </div>
+  </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </main>
 

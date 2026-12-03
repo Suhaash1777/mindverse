@@ -108,12 +108,22 @@ window.MV = window.MV || {};
     MV.views.init();
     MV.sky.init();
     MV.pause.init();
+
+    var intro = document.getElementById('intro'), holeBtn = document.getElementById('hole');
+    function introOpen() { intro.hidden = false; document.getElementById('intro-h').focus({ preventScroll: true }); }
+    function introClose() { intro.hidden = true; holeBtn.focus({ preventScroll: true }); }
+    MV.intro = { isOpen: function () { return !intro.hidden; }, close: introClose };
+    holeBtn.addEventListener('click', introOpen);
+    document.getElementById('intro-x').addEventListener('click', introClose);
+    document.getElementById('intro-go').addEventListener('click', introClose);
+    intro.addEventListener('click', function (e) { if (e.target === intro) introClose(); });
     MV.go.sync();
 
     window.addEventListener('keydown', function (e) {
       var tag = (e.target && e.target.tagName) || '';
       if (e.key === 'Escape') {
-        if (MV.pause.isOpen()) MV.pause.close();
+        if (MV.intro.isOpen()) MV.intro.close();
+        else if (MV.pause.isOpen()) MV.pause.close();
         else if (S.view !== 'map') MV.go.view('map');
         else MV.go.closePanel();
       } else if ((e.key === 'p' || e.key === 'P') && tag !== 'TEXTAREA' && tag !== 'INPUT' && !e.metaKey && !e.ctrlKey && !e.altKey) {
