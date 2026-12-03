@@ -174,8 +174,7 @@ canvas.grabbing { cursor: grabbing; }
 
 /* ---------- player ---------- */
 .player { margin: 4px 0 6px; padding: 20px 16px 16px; border: 1px solid var(--line); border-radius: 16px; background: radial-gradient(120% 90% at 50% 0%, rgba(147, 128, 228, 0.18), transparent 70%), rgba(255, 255, 255, 0.03); text-align: center; }
-.orb { width: 84px; height: 84px; margin: 4px auto 14px; border-radius: 50%; background: radial-gradient(circle at 36% 34%, #fff8e2, #f1deae 42%, rgba(241, 222, 174, 0) 72%); opacity: 0.75; transform: scale(0.92); }
-.player.playing .orb { animation: breathe 8s ease-in-out infinite; }
+
 @keyframes breathe { 0%, 100% { transform: scale(0.9); opacity: 0.7; } 50% { transform: scale(1.2); opacity: 1; } }
 .pline { margin: 0 auto 14px !important; min-height: 4.4em; max-width: 34ch; font: 500 1.3rem/1.35 var(--font-display) !important; color: #fff !important; display: flex; align-items: center; justify-content: center; }
 .pline.fade { animation: fadein 1.4s ease; }
@@ -349,7 +348,7 @@ canvas.grabbing { cursor: grabbing; }
   .pd { width: 40px; height: 40px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .neb, .moon, .tw, .sorb, .player.playing .orb, .pline.fade, .view.open { animation: none; }
+  .neb, .moon, .tw, .sorb, .pline.fade, .view.open { animation: none; }
   .panel, .panel.open, .label, .hint, .toast, .tip, .nav, .scard { transition: none; }
 }
 
@@ -395,16 +394,13 @@ canvas.grabbing { cursor: grabbing; }
   .pausebtn { transition: none; }
 }
 
-/* ---------- black hole intro ---------- */
+/* ---------- warrior intro ---------- */
 .hole { position: absolute; z-index: 4; top: 10px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px 10px; border: 0; background: none; cursor: pointer; color: var(--gold); -webkit-tap-highlight-color: transparent; border-radius: 16px; }
-.hole-art { position: relative; width: 58px; height: 58px; display: block; }
-.hole-art i { position: absolute; border-radius: 50%; display: block; }
-.hole-art .r1 { inset: 0; background: conic-gradient(from 0deg, rgba(241, 222, 174, 0), rgba(241, 222, 174, 0.9), rgba(214, 140, 190, 0.7), rgba(125, 105, 220, 0.6), rgba(241, 222, 174, 0)); -webkit-mask: radial-gradient(circle, transparent 38%, #000 40%, #000 62%, transparent 72%); mask: radial-gradient(circle, transparent 38%, #000 40%, #000 62%, transparent 72%); animation: spin 7s linear infinite; filter: blur(0.6px) drop-shadow(0 0 8px rgba(241, 222, 174, 0.55)); }
-.hole-art .r2 { inset: 8px; background: conic-gradient(from 180deg, rgba(125, 105, 220, 0), rgba(214, 140, 190, 0.8), rgba(241, 222, 174, 0.5), rgba(125, 105, 220, 0)); -webkit-mask: radial-gradient(circle, transparent 45%, #000 55%, transparent 80%); mask: radial-gradient(circle, transparent 45%, #000 55%, transparent 80%); animation: spin 4s linear infinite reverse; }
-.hole-art .core { inset: 19px; background: #000; box-shadow: 0 0 10px 3px #000, 0 0 22px 6px rgba(125, 105, 220, 0.35); }
+.hole-fig { display: block; width: 44px; height: 58px; }
+.hole-fig .wr { width: 100%; height: 100%; display: block; }
+.hole:hover .hole-fig { filter: brightness(1.2); }
 .hole-txt { font: 500 10px/1.2 var(--font-mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); opacity: 0.85; text-shadow: 0 0 10px rgba(8, 8, 30, 0.9); }
 .hole:hover .hole-txt, .hole:focus-visible .hole-txt { opacity: 1; }
-.hole:hover .hole-art { filter: brightness(1.25); }
 .hole:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .stage.open .hole, .stage.inview .hole { opacity: 0; visibility: hidden; }
 @keyframes spin { to { transform: rotate(360deg); } }
@@ -415,29 +411,21 @@ canvas.grabbing { cursor: grabbing; }
 .intro-card p { margin: 0 0 12px; font-size: 15px; line-height: 1.65; color: #d6d1f2; }
 .intro-card a { color: var(--gold); text-underline-offset: 3px; }
 .intro-card .btn { margin-top: 10px; }
-@media (max-width: 719px) { .wordmark { letter-spacing: 0.2em; } .tagline { max-width: calc(50vw - 44px); line-height: 1.5; } .hole { top: 6px; } .hole-art { width: 46px; height: 46px; } .hole-art .core { inset: 15px; } .hole-art .r2 { inset: 6px; } .hole-txt { font-size: 9px; } .intro-card { padding: 24px 20px; } }
-@media (prefers-reduced-motion: reduce) { .hole-art .r1, .hole-art .r2, .intro { animation: none; } }
-
+@media (max-width: 719px) { .wordmark { letter-spacing: 0.2em; } .tagline { max-width: calc(50vw - 44px); line-height: 1.5; } .hole { top: 6px; } .hole-fig { width: 38px; height: 50px; } .hole-txt { font-size: 9px; } .intro-card { padding: 24px 20px; } }
+@media (prefers-reduced-motion: reduce) { .intro { animation: none; } }
+#intro-replay { margin: 10px 0 0 10px; }
 /* ---------- first-visit gate ---------- */
 .gate { position: absolute; inset: 0; z-index: 40; display: grid; place-items: center; padding: 24px max(16px, env(safe-area-inset-left, 0px)); overflow: hidden; overflow: clip; background: radial-gradient(60% 50% at 50% 38%, #1b1650 0%, #0b0d2e 55%, #04051a 100%); }
+.gate { transition: opacity 0.9s ease; }
 .gate[hidden] { display: none; }
-.gate.shatter { background: none; pointer-events: none; }
-.gate-shards { position: absolute; inset: 0; pointer-events: none; }
-.shard { position: absolute; inset: 0; background: radial-gradient(60% 50% at 50% 38%, #1b1650 0%, #0b0d2e 55%, #04051a 100%); }
-.shard::after { content: ""; position: absolute; inset: 0; background: linear-gradient(var(--a, 135deg), rgba(241, 222, 174, var(--g, 0.07)), transparent 60%); }
-.shard.fly { animation: shardfly var(--d, 2.8s) cubic-bezier(0.45, 0, 0.7, 1) var(--w, 0s) forwards; }
-@keyframes shardfly { 0% { transform: none; opacity: 1; } 18% { transform: translate3d(calc(var(--x) * 0.04), calc(var(--y) * 0.04), 0) rotate(calc(var(--r) * 0.06)); opacity: 1; } 100% { transform: translate3d(var(--x), var(--y), 0) rotate(var(--r)) scale(0.82); opacity: 0; } }
-.gate-flash { position: absolute; left: 50%; top: 38%; width: 10px; height: 10px; border-radius: 50%; transform: translate(-50%, -50%) scale(0); opacity: 0; background: radial-gradient(circle, #fff, rgba(241, 222, 174, 0.8) 30%, transparent 70%); pointer-events: none; }
-.gate.shatter .gate-flash { animation: gflash 1.1s ease-out forwards; }
-@keyframes gflash { 0% { opacity: 0; transform: translate(-50%, -50%) scale(0); } 25% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -50%) scale(90); } }
-.gate-inner { position: relative; width: min(620px, 100%); display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0; transition: opacity 0.7s ease, transform 0.9s ease, filter 0.9s ease; }
-.gate.shatter .gate-inner { opacity: 0; transform: scale(1.12); filter: blur(6px); }
+.gate.leaving { opacity: 0; pointer-events: none; }
+.gate.leaving .gate-inner { transform: scale(1.04); }
+.gate-fig { height: clamp(190px, 36vh, 320px); aspect-ratio: 400 / 540; animation: figin 1.4s ease both; }
+.gate-fig .wr { width: 100%; height: 100%; display: block; animation: bob 6s ease-in-out infinite; }
+@keyframes figin { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+.gate-inner { position: relative; width: min(620px, 100%); display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0; transition: transform 0.9s ease; }
 .gate-brand { margin: 0 0 18px; font: 600 14px/1 var(--font-display); letter-spacing: 0.34em; text-transform: uppercase; color: var(--gold); text-shadow: 0 0 18px rgba(241, 222, 174, 0.35); animation: fadein 1.2s ease both; }
-.gate-hole { width: clamp(110px, 24vmin, 170px); aspect-ratio: 1; animation: holein 2.2s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
-.gate-hole .hole-art { width: 100%; height: 100%; }
-.gate-hole .hole-art .core { inset: 33%; }
-.gate-hole .hole-art .r2 { inset: 14%; }
-@keyframes holein { from { transform: scale(0.1); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 .gate-voice { margin: 22px 0 0; min-height: 3.9em; max-width: 30em; font: italic 500 clamp(19px, 3.2vw, 24px)/1.4 var(--font-display); color: #e4dcff; text-wrap: balance; text-shadow: 0 0 16px rgba(125, 105, 220, 0.5); }
 .gate-voice .caret { display: inline-block; width: 2px; height: 1em; margin-left: 3px; vertical-align: -0.12em; background: var(--gold); animation: blink 0.9s steps(1) infinite; }
 .gate.talked .gate-voice .caret { display: none; }
@@ -451,8 +439,7 @@ canvas.grabbing { cursor: grabbing; }
 .gate-go { min-height: 48px; padding-inline: 26px; box-shadow: 0 0 26px rgba(241, 222, 174, 0.35); }
 .gate-alt { min-height: 48px; padding-inline: 22px; }
 @media (max-width: 520px) { .gate-actions .btn { width: 100%; } }
-@media (prefers-reduced-motion: reduce) { .gate-hole, .gate-brand, .gate-voice .caret { animation: none; } .gate-inner, .gate-main { transition: opacity 0.4s; } .gate.shatter .gate-flash { animation: none; } .shard.fly { animation-duration: 0.5s; animation-delay: 0s; } }
-#intro-replay { margin: 10px 0 0 10px; }
+@media (prefers-reduced-motion: reduce) { .gate-brand, .gate-voice .caret { animation: none; } .gate-inner, .gate-main { transition: opacity 0.4s; } }
 
 /* ---------- Code tab ---------- */
 .lrn { max-width: 1060px; }
@@ -535,9 +522,6 @@ canvas.grabbing { cursor: grabbing; }
 .ld-wrap { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #c8c1ea; }
 .ld-wrap strong { font: 500 1.4rem/1.1 var(--font-display); color: #fff; }
 .ld-type { min-height: 3.2em; margin: 0 0 4px; font: italic 500 20px/1.4 var(--font-display); color: #e4dcff; }
-.ld-shatter { position: relative; height: 180px; max-width: 440px; overflow: hidden; border-radius: 10px; border: 1px solid rgba(200, 185, 245, 0.2); background: #080a24; display: grid; place-items: center; }
-.ld-shl { font: 600 15px var(--font-display); letter-spacing: 0.34em; text-transform: uppercase; color: var(--gold); transition: opacity 0.6s; }
-.ld-shards { position: absolute; inset: 0; pointer-events: none; }
 
 .lf { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 10px; }
 .lf li { display: flex; gap: 14px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: rgba(10, 12, 42, 0.45); }
@@ -631,3 +615,25 @@ canvas.grabbing { cursor: grabbing; }
 .pq-res .lt-file { margin: 0 0 0 auto; }
 @media (max-width: 560px) { .pq-mf { width: 96px; } .pq-ask { font-size: 1.3rem; } }
 @media (prefers-reduced-motion: reduce) { .pq-bar i { transition: none; } }
+
+/* ---------- the warrior and his stars ---------- */
+.wr { overflow: visible; }
+.wl { stroke: #ffe9a0; stroke-width: 1.3; stroke-opacity: 0.1; stroke-linecap: round; transition: stroke-opacity 0.9s ease; }
+.wl.on { stroke-opacity: 0.7; }
+.wl.free { stroke-dasharray: 3 5; stroke-opacity: 0.45; }
+.wn .wc { fill: #fff8dc; opacity: 0.3; transition: opacity 0.9s ease; }
+.wn .wh { fill: #ffd76a; opacity: 0; transition: opacity 0.9s ease; }
+.wn.on .wc { opacity: 1; }
+.wn.on .wh { opacity: 0.3; }
+.wn.on { animation: twinkle 3.2s ease-in-out infinite; animation-delay: var(--d, 0s); }
+@keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+.pfig { width: 128px; height: 173px; margin: 2px auto 12px; transform-origin: 50% 100%; }
+.pfig .wr { width: 100%; height: 100%; display: block; }
+.player.playing .pfig { animation: fbreathe 8s ease-in-out infinite; }
+@keyframes fbreathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.035); } }
+.ld-fade { position: relative; height: 150px; max-width: 440px; border-radius: 10px; border: 1px solid rgba(200, 185, 245, 0.2); background: #080a24; display: grid; place-items: center; overflow: hidden; }
+.ld-fade .ld-fl { font: 600 15px var(--font-display); letter-spacing: 0.34em; text-transform: uppercase; color: var(--gold); opacity: 1; transition: opacity var(--t, 1s) ease; }
+.ld-fade.leaving .ld-fl { opacity: 0; }
+.ld-fig { width: 150px; height: 203px; margin: 0 auto; }
+.ld-fig .wr { width: 100%; height: 100%; display: block; }
+@media (prefers-reduced-motion: reduce) { .gate-fig, .gate-fig .wr, .wn.on, .player.playing .pfig { animation: none; } .gate, .wl, .wn .wc, .wn .wh { transition-duration: 0.2s; } }

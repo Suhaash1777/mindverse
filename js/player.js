@@ -16,19 +16,21 @@ window.MV = window.MV || {};
     var secs = opts.secs || 9;
     var i = -1, timer = null, playing = false;
 
-    var orb = el('div', { class: 'orb', 'aria-hidden': 'true' });
+    var fig = el('div', { class: 'pfig', 'aria-hidden': 'true' }), svg = MV.warrior.make({ lit: 0 });
+    fig.appendChild(svg);
     var line = el('p', { class: 'pline', 'aria-live': 'polite', text: 'Find a comfortable position. Press play when you are ready.' });
     var dots = el('div', { class: 'pdots', 'aria-hidden': 'true' });
     lines.forEach(function () { dots.appendChild(el('i')); });
     var bBack = el('button', { type: 'button', class: 'pbtn', 'aria-label': 'Previous line', text: 'Back' });
     var bPlay = el('button', { type: 'button', class: 'pbtn main', text: 'Begin' });
     var bNext = el('button', { type: 'button', class: 'pbtn', 'aria-label': 'Next line', text: 'Next' });
-    var root = el('div', { class: 'player' }, [orb, line, dots, el('div', { class: 'pctl' }, [bBack, bPlay, bNext])]);
+    var root = el('div', { class: 'player' }, [fig, line, dots, el('div', { class: 'pctl' }, [bBack, bPlay, bNext])]);
 
     function paint() {
       var kids = dots.children;
       for (var k = 0; k < kids.length; k++) kids[k].className = k < i ? 'seen' : k === i ? 'now' : '';
       root.classList.toggle('playing', playing);
+      MV.warrior.setProgress(svg, i < 0 ? 0 : i >= lines.length ? 1 : (i + 1) / lines.length);
       bPlay.textContent = playing ? 'Pause' : (i < 0 ? 'Begin' : 'Play');
     }
     function show() {

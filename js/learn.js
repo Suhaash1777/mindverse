@@ -7,7 +7,7 @@ window.MV = window.MV || {};
   /* ---------- tech stack ---------- */
   var TECH = [
     { id: 'html', n: 'HTML5', c: '#ff9fb2', what: 'The skeleton of the page. Every button, panel and dialog starts life as an HTML element.', here: 'One <main> holds every layer. Real <button>s and <dialog>-style roles make it usable by keyboard and screen reader.' },
-    { id: 'css', n: 'CSS3', c: '#7aa8ff', what: 'Styling and animation. Custom properties (variables), gradients, clip-path, backdrop-filter and @keyframes do the visual work.', here: 'The glass panels, the colour of each constellation (one variable, --c) and the shatter animation are all CSS.' },
+    { id: 'css', n: 'CSS3', c: '#7aa8ff', what: 'Styling and animation. Custom properties (variables), gradients, backdrop-filter and @keyframes do the visual work.', here: 'The glass panels, the colour of each constellation (one variable, --c) the screen fade and the twinkling stars are all CSS.' },
     { id: 'js', n: 'Vanilla JavaScript', c: '#f6dc94', what: 'The programming language of the browser. "Vanilla" means no framework (no React, no jQuery), just the language itself.', here: 'Each file is a small module on a shared object called window.MV. Plain ES5 style so it runs everywhere.' },
     { id: 'dom', n: 'DOM API', c: '#86e4d6', what: 'The set of browser functions that let JavaScript create, change and listen to page elements.', here: 'createElement, addEventListener, classList and textContent build the panels, lessons and tabs on the fly.' },
     { id: 'canvas', n: 'Canvas 2D API', c: '#b79dff', what: 'A blank pixel surface you draw on with code: lines, circles, gradients, images.', here: 'The whole constellation map, the glowing stars and the twinkling background are drawn on one <canvas>.' },
@@ -97,13 +97,14 @@ window.MV = window.MV || {};
           '6|  </div>',
           '|</main>',
           '7|<script src="js/util.js"><\/script>',
+          '7|<script src="js/warrior.js"><\/script>',
           '7|<script src="js/gate.js"><\/script>',
           '7|<script src="js/app.js"><\/script>'
         ].join('\n')),
         steps: [
           ['One stage', 'Everything lives inside a single positioned container. Layers (sky, labels, panel, nav, intro) stack on top of each other using CSS position and z-index.'],
           ['The canvas', 'The constellation map is not HTML at all. It is a <canvas>, a blank surface JavaScript paints on. aria-hidden tells screen readers to skip it because the stars also exist as real buttons.'],
-          ['The black hole is a button', 'Using a real <button> instead of a clickable div gives you keyboard focus, Enter and Space for free, which is the accessible choice.'],
+          ['The warrior is a button', 'Using a real <button> instead of a clickable div gives you keyboard focus, Enter and Space for free, which is the accessible choice.'],
           ['Empty containers', 'The view and the side panel start empty. JavaScript fills them when you open a tab or a lesson. "inert" makes the closed panel unreachable by keyboard until it opens.'],
           ['Nav built by JS', 'The tab bar is an empty <nav>. app.js loops over a list of tabs and creates the buttons, so adding a tab (like this Code one) means adding one line of data.'],
           ['The landing gate', 'The first-visit screen is a dialog that starts with the hidden attribute. gate.js removes hidden on a first visit and the CSS handles the rest.'],
@@ -116,7 +117,7 @@ window.MV = window.MV || {};
       intro: 'CSS variables act as design tokens. Change one value and the whole site updates. JavaScript can also set variables on a single element, which is how each constellation gets its own colour.',
       demo: 'cssvar',
       snips: [{
-        lang: 'css', cap: 'Tokens, glass and the shatter animation',
+        lang: 'css', cap: 'Tokens, glass and the fade',
         code: parse([
           '1|:root {',
           '1|  --gold: #f1deae;',
@@ -128,21 +129,22 @@ window.MV = window.MV || {};
           '3|  background: var(--glass);',
           '3|  backdrop-filter: blur(14px);',
           '|}',
-          '4|.shard.fly { animation: shardfly 2.8s cubic-bezier(0.45, 0, 0.7, 1) forwards; }',
-          '5|@keyframes shardfly {',
-          '5|  0%   { transform: none; opacity: 1; }',
-          '5|  100% { transform: translate3d(var(--x), var(--y), 0) rotate(var(--r)); opacity: 0; }',
+          '4|.gate { transition: opacity 0.9s ease; }',
+          '4|.gate.leaving { opacity: 0; pointer-events: none; }',
+          '5|@keyframes twinkle {',
+          '5|  50% { opacity: 0.45; }',
           '5|}',
+          '5|.wn.on { animation: twinkle 3.2s infinite; animation-delay: var(--d); }',
           '6|@media (prefers-reduced-motion: reduce) {',
-          '6|  .gate-hole { animation: none; }',
+          '6|  .gate-fig { animation: none; }',
           '6|}'
         ].join('\n')),
         steps: [
           ['Design tokens', 'Custom properties start with two dashes. Define the gold once on :root and use var(--gold) everywhere. A palette change is then a one-line edit.'],
           ['A variable per element', '--c is not defined in the stylesheet. JavaScript sets it on each constellation label and the panel (element.style.setProperty). color-mix then lightens it so text stays readable.'],
           ['Frosted glass', 'backdrop-filter blurs whatever is behind an element, so the nav and panels feel like glass over the sky.'],
-          ['Hooking up the animation', 'Adding the class "fly" to a shard in JavaScript is the only trigger. The CSS decides how long and what easing.'],
-          ['Keyframes read variables', 'Every shard gets its own --x, --y and --r from JavaScript, so one @keyframes rule produces a hundred different flight paths.'],
+          ['Fading out', 'Adding the class "leaving" in JavaScript is the only trigger. The transition on .gate decides how long the fade takes.'],
+          ['Keyframes read variables', 'Every star gets its own --d (a delay) from JavaScript, so one @keyframes rule makes each star twinkle at a different moment.'],
           ['Respecting the user', 'Some people get motion sick. prefers-reduced-motion is a setting in their system, and this media query turns the movement off for them.']
         ]
       }]
@@ -379,8 +381,8 @@ window.MV = window.MV || {};
       }]
     },
     {
-      id: 'gate', file: 'js/gate.js', title: 'The black hole intro', tech: ['js', 'dom', 'css', 'aria'],
-      intro: 'The landing screen: a typed message from the black hole, then a slow shatter. JavaScript builds the pieces and sets numbers, CSS animates them.',
+      id: 'gate', file: 'js/gate.js', title: 'The warrior intro', tech: ['js', 'dom', 'css', 'aria'],
+      intro: 'The landing screen: a warrior made of stars speaks to you in typed text, then the screen fades into the map. JavaScript lights the stars, CSS does the fade.',
       demo: 'type',
       snips: [{
         lang: 'js', cap: 'The typewriter',
@@ -398,32 +400,42 @@ window.MV = window.MV || {};
           ['The message', 'The lines are joined into one string. i counts how many letters are visible so far.'],
           ['One letter at a time', 'Each tick shows one more letter by slicing the string from the start up to i.'],
           ['Human rhythm', 'After a full stop or comma, wait 200 ms instead of 20 ms. Those tiny pauses are what make it feel like speech.'],
-          ['Start after a beat', 'The first tick waits 900 ms so the black hole has time to appear. later() is a setTimeout that also remembers the timer so it can be cancelled when you skip.']
+          ['Start after a beat', 'The first tick waits 900 ms so the warrior has time to appear. later() is a setTimeout that also remembers the timer so it can be cancelled when you skip.']
         ]
       }, {
-        lang: 'js', cap: 'The shatter',
+        lang: 'js', cap: 'The fade',
         code: parse([
-          '1|pts[r][c] = [c / cols * 100 + jitter(), r / rows * 100 + jitter()];',
-          '|',
-          '2|function tri(a, b, d) {',
-          "2|  var s = document.createElement('div');",
-          "2|  s.className = 'shard';",
-          "3|  s.style.clipPath = 'polygon(' + pct(a) + ',' + pct(b) + ',' + pct(d) + ')';",
-          "4|  s.style.setProperty('--x', dx / dist * W * 0.55 + 'px');",
-          "4|  s.style.setProperty('--w', dist / 70 + 's');",
-          '5|  host.appendChild(s);',
-          '|}',
-          "6|shards.forEach(function (s) { s.classList.add('fly'); });"
+          '1|function leave() {',
+          '1|  if (busy) return;',
+          '1|  busy = true;',
+          '2|  timers.forEach(clearTimeout);',
+          "3|  gate.classList.add('leaving');",
+          '4|  later(finish, 950);',
+          '|}'
         ].join('\n')),
         steps: [
-          ['A wobbly grid', 'Lay a grid of points across the screen, then nudge each by a random amount. Irregular points make irregular, glass-like pieces.'],
-          ['Triangles from points', 'Every grid square is split into two triangles. Each triangle becomes a full-screen div.'],
-          ['clip-path cuts the shape', 'The div covers the whole screen but clip-path polygon() hides everything outside its triangle. All the pieces together look like one unbroken screen until they move.'],
-          ['Per-piece numbers', 'Each shard gets a direction away from the centre (--x, --y), a spin (--r) and a delay (--w) based on its distance from the centre, so the break ripples outwards.'],
-          ['Add to the page', 'Appending the pieces draws them on top, ready to go.'],
-          ['Pull the trigger', 'Adding the class "fly" starts the CSS keyframes you saw earlier. JavaScript prepared everything, CSS performs it.']
+          ['Only once', 'A busy flag stops a second click from starting the fade twice.'],
+          ['Cancel the old timers', 'If the typewriter is still running, stop it. Otherwise it would keep typing into a screen that is going away.'],
+          ['One class does the work', 'Adding "leaving" is all JavaScript does. The CSS transition turns that into a smooth fade.'],
+          ['Clean up after', 'When the fade has had time to finish, finish() hides the gate for good.']
         ],
-        demo2: 'shatter'
+        demo2: 'fade'
+      }, {
+        lang: 'js', cap: 'Lighting the stars',
+        code: parse([
+          'function setProgress(svg, p) {',
+          '1|  var n = Math.round(p * order.length);',
+          '2|  lines.forEach(function (l, k) {',
+          "3|    l.classList.toggle('on', rank[k] < n);",
+          '|  });',
+          '|}'
+        ].join('\n')),
+        steps: [
+          ['Progress becomes a count', 'A number from 0 to 1 is turned into "how many lines are lit". Half the progress means half the lines.'],
+          ['Visit every line', 'The lines are sorted from head to feet, so each one has a rank in that order.'],
+          ['Toggle the class', 'A line whose rank is below the count gets "on". CSS makes "on" bright, so the warrior fills in from the head down.']
+        ],
+        demo2: 'warrior'
       }]
     },
     {
@@ -452,7 +464,7 @@ window.MV = window.MV || {};
   ];
 
   var FLOW = [
-    ['You describe it', 'You write what you want in plain English, like "put the black hole at the top and make it say click here".'],
+    ['You describe it', 'You write what you want in plain English, like "put the warrior at the top and make it say click here".'],
     ['Claude Code writes the files', 'It edits the HTML, CSS and JavaScript files in a private workspace, one small module at a time.'],
     ['Playwright tests it', 'A script opens the site in a real headless browser, clicks through it, takes screenshots and checks for errors.'],
     ['Git saves a version', 'The change is committed and pushed to GitHub, so every version stays in history and nothing is ever lost.'],
@@ -645,36 +657,22 @@ window.MV = window.MV || {};
       run();
     },
 
-    shatter: function (h) {
-      var box = el('div', { class: 'ld-shatter' }), cols = 8, rows = 5, dur = 2.8;
-      var lbl = el('span', { class: 'ld-shl', text: 'The Mindverse' });
-      box.appendChild(lbl);
-      var host = el('div', { class: 'ld-shards' }); box.appendChild(host);
-      function build() {
-        host.textContent = ''; lbl.style.opacity = 1;
-        var pts = [], r, c, W = box.clientWidth || 440, H = box.clientHeight || 180;
-        for (r = 0; r <= rows; r++) { pts[r] = []; for (c = 0; c <= cols; c++) pts[r][c] = [c / cols * 100 + (c % cols ? (Math.random() - 0.5) * 7 : 0), r / rows * 100 + (r % rows ? (Math.random() - 0.5) * 9 : 0)]; }
-        function tri(a, b, d) {
-          var s = el('div', { class: 'shard' });
-          s.style.clipPath = s.style.webkitClipPath = 'polygon(' + [a, b, d].map(function (p) { return p[0] + '% ' + p[1] + '%'; }).join(',') + ')';
-          var cx = (a[0] + b[0] + d[0]) / 3 - 50, cy = (a[1] + b[1] + d[1]) / 3 - 40, dist = Math.hypot(cx, cy) || 1;
-          s.style.setProperty('--x', (cx / dist * W * 0.5 + (Math.random() - 0.5) * 60) + 'px');
-          s.style.setProperty('--y', (cy / dist * H * 0.5 + 80 + Math.random() * 100) + 'px');
-          s.style.setProperty('--r', (Math.random() - 0.5) * 70 + 'deg');
-          s.style.setProperty('--w', (dist / 70 * 0.6 + Math.random() * 0.3) + 's');
-          s.style.setProperty('--d', dur + 's');
-          host.appendChild(s);
-        }
-        for (r = 0; r < rows; r++) for (c = 0; c < cols; c++) {
-          var a = pts[r][c], b = pts[r][c + 1], d = pts[r + 1][c], e = pts[r + 1][c + 1];
-          if ((r + c) % 2) { tri(a, b, e); tri(a, e, d); } else { tri(a, b, d); tri(b, e, d); }
-        }
-      }
-      function go() { lbl.style.opacity = 0; Array.prototype.forEach.call(host.children, function (s) { s.classList.add('fly'); }); }
-      h.appendChild(el('p', { class: 'ld-note', text: 'Same technique as the real intro, smaller. Pick a grid size, reset, then shatter.' }));
+    fade: function (h) {
+      var box = el('div', { class: 'ld-fade' }, [el('span', { class: 'ld-fl', text: 'The Mindverse' })]);
+      function go() { box.classList.add('leaving'); }
+      function reset() { box.classList.remove('leaving'); }
+      h.appendChild(el('p', { class: 'ld-note', text: 'The real intro does the same thing to the whole screen. Change how long the fade takes, then fade out.' }));
       h.appendChild(box);
-      h.appendChild(row([btn('Shatter', go, 'solid'), btn('Reset', build), lab('Grid columns', range(3, 12, 8, 1, function (v) { cols = v; rows = Math.max(2, Math.round(v * 0.62)); build(); })), lab('Slowness (s)', range(1, 6, 2.8, 0.2, function (v) { dur = v; build(); }))]));
-      setTimeout(build, 0);
+      h.appendChild(row([btn('Fade out', go, 'solid'), btn('Reset', reset), lab('Fade time (seconds)', range(0.2, 3, 1, 0.1, function (v) { box.style.setProperty('--t', v + 's'); }))]));
+    },
+
+    warrior: function (h) {
+      var fig = el('div', { class: 'ld-fig' }), svg = MV.warrior.make({ lit: 0 }), out = el('p', { class: 'ld-note', text: '0% lit' });
+      fig.appendChild(svg);
+      function set(v) { MV.warrior.setProgress(svg, v / 100); out.textContent = v + '% lit'; }
+      h.appendChild(el('p', { class: 'ld-note', text: 'This is the same function that lights the warrior in the intro and in every visualisation. Drag the slider.' }));
+      h.appendChild(fig);
+      h.appendChild(row([lab('Progress', range(0, 100, 0, 1, set)), out]));
     }
   };
 
@@ -804,7 +802,7 @@ window.MV = window.MV || {};
     w.appendChild(el('h3', { class: 'psub', text: 'How the files fit together' }));
     w.appendChild(el('p', { class: 'fine', text: 'No framework, so the order matters. Each file adds to the shared MV object and can use whatever loaded before it. Tap a file to open its explanation.' }));
     var order = el('ol', { class: 'lt-order' });
-    [['util.js', 'util', 'Helpers and saving'], ['content.js', 'content', 'The lessons as data'], ['extras.js', null, 'Extra data (30-day plan, Studio scenes)'], ['state.js', 'state', 'Your progress'], ['player.js', null, 'Guided audio-style players'], ['sky.js', 'sky', 'The canvas map'], ['panel.js', 'panel', 'Side panel'], ['views.js', 'views', 'Tabs'], ['pause.js', null, 'The pause tool'], ['gate.js', 'gate', 'Intro and shatter'], ['app.js', 'app', 'Starts everything']].forEach(function (f) {
+    [['util.js', 'util', 'Helpers and saving'], ['content.js', 'content', 'The lessons as data'], ['extras.js', null, 'Extra data (30-day plan, Studio scenes)'], ['state.js', 'state', 'Your progress'], ['player.js', null, 'Guided audio-style players'], ['sky.js', 'sky', 'The canvas map'], ['panel.js', 'panel', 'Side panel'], ['views.js', 'views', 'Tabs'], ['pause.js', null, 'The pause tool'], ['gate.js', 'gate', 'The warrior intro'], ['app.js', 'app', 'Starts everything']].forEach(function (f) {
       var li = el('li');
       if (f[1]) li.appendChild(el('button', { type: 'button', class: 'lt-file', text: f[0], onclick: function () { openCard(f[1], true); } }));
       else li.appendChild(el('span', { class: 'lt-file plain', text: f[0] }));

@@ -186,8 +186,7 @@ canvas.grabbing { cursor: grabbing; }
 
 /* ---------- player ---------- */
 .player { margin: 4px 0 6px; padding: 20px 16px 16px; border: 1px solid var(--line); border-radius: 16px; background: radial-gradient(120% 90% at 50% 0%, rgba(147, 128, 228, 0.18), transparent 70%), rgba(255, 255, 255, 0.03); text-align: center; }
-.orb { width: 84px; height: 84px; margin: 4px auto 14px; border-radius: 50%; background: radial-gradient(circle at 36% 34%, #fff8e2, #f1deae 42%, rgba(241, 222, 174, 0) 72%); opacity: 0.75; transform: scale(0.92); }
-.player.playing .orb { animation: breathe 8s ease-in-out infinite; }
+
 @keyframes breathe { 0%, 100% { transform: scale(0.9); opacity: 0.7; } 50% { transform: scale(1.2); opacity: 1; } }
 .pline { margin: 0 auto 14px !important; min-height: 4.4em; max-width: 34ch; font: 500 1.3rem/1.35 var(--font-display) !important; color: #fff !important; display: flex; align-items: center; justify-content: center; }
 .pline.fade { animation: fadein 1.4s ease; }
@@ -361,7 +360,7 @@ canvas.grabbing { cursor: grabbing; }
   .pd { width: 40px; height: 40px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .neb, .moon, .tw, .sorb, .player.playing .orb, .pline.fade, .view.open { animation: none; }
+  .neb, .moon, .tw, .sorb, .pline.fade, .view.open { animation: none; }
   .panel, .panel.open, .label, .hint, .toast, .tip, .nav, .scard { transition: none; }
 }
 
@@ -407,16 +406,13 @@ canvas.grabbing { cursor: grabbing; }
   .pausebtn { transition: none; }
 }
 
-/* ---------- black hole intro ---------- */
+/* ---------- warrior intro ---------- */
 .hole { position: absolute; z-index: 4; top: 10px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px 10px; border: 0; background: none; cursor: pointer; color: var(--gold); -webkit-tap-highlight-color: transparent; border-radius: 16px; }
-.hole-art { position: relative; width: 58px; height: 58px; display: block; }
-.hole-art i { position: absolute; border-radius: 50%; display: block; }
-.hole-art .r1 { inset: 0; background: conic-gradient(from 0deg, rgba(241, 222, 174, 0), rgba(241, 222, 174, 0.9), rgba(214, 140, 190, 0.7), rgba(125, 105, 220, 0.6), rgba(241, 222, 174, 0)); -webkit-mask: radial-gradient(circle, transparent 38%, #000 40%, #000 62%, transparent 72%); mask: radial-gradient(circle, transparent 38%, #000 40%, #000 62%, transparent 72%); animation: spin 7s linear infinite; filter: blur(0.6px) drop-shadow(0 0 8px rgba(241, 222, 174, 0.55)); }
-.hole-art .r2 { inset: 8px; background: conic-gradient(from 180deg, rgba(125, 105, 220, 0), rgba(214, 140, 190, 0.8), rgba(241, 222, 174, 0.5), rgba(125, 105, 220, 0)); -webkit-mask: radial-gradient(circle, transparent 45%, #000 55%, transparent 80%); mask: radial-gradient(circle, transparent 45%, #000 55%, transparent 80%); animation: spin 4s linear infinite reverse; }
-.hole-art .core { inset: 19px; background: #000; box-shadow: 0 0 10px 3px #000, 0 0 22px 6px rgba(125, 105, 220, 0.35); }
+.hole-fig { display: block; width: 44px; height: 58px; }
+.hole-fig .wr { width: 100%; height: 100%; display: block; }
+.hole:hover .hole-fig { filter: brightness(1.2); }
 .hole-txt { font: 500 10px/1.2 var(--font-mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); opacity: 0.85; text-shadow: 0 0 10px rgba(8, 8, 30, 0.9); }
 .hole:hover .hole-txt, .hole:focus-visible .hole-txt { opacity: 1; }
-.hole:hover .hole-art { filter: brightness(1.25); }
 .hole:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .stage.open .hole, .stage.inview .hole { opacity: 0; visibility: hidden; }
 @keyframes spin { to { transform: rotate(360deg); } }
@@ -427,29 +423,21 @@ canvas.grabbing { cursor: grabbing; }
 .intro-card p { margin: 0 0 12px; font-size: 15px; line-height: 1.65; color: #d6d1f2; }
 .intro-card a { color: var(--gold); text-underline-offset: 3px; }
 .intro-card .btn { margin-top: 10px; }
-@media (max-width: 719px) { .wordmark { letter-spacing: 0.2em; } .tagline { max-width: calc(50vw - 44px); line-height: 1.5; } .hole { top: 6px; } .hole-art { width: 46px; height: 46px; } .hole-art .core { inset: 15px; } .hole-art .r2 { inset: 6px; } .hole-txt { font-size: 9px; } .intro-card { padding: 24px 20px; } }
-@media (prefers-reduced-motion: reduce) { .hole-art .r1, .hole-art .r2, .intro { animation: none; } }
-
+@media (max-width: 719px) { .wordmark { letter-spacing: 0.2em; } .tagline { max-width: calc(50vw - 44px); line-height: 1.5; } .hole { top: 6px; } .hole-fig { width: 38px; height: 50px; } .hole-txt { font-size: 9px; } .intro-card { padding: 24px 20px; } }
+@media (prefers-reduced-motion: reduce) { .intro { animation: none; } }
+#intro-replay { margin: 10px 0 0 10px; }
 /* ---------- first-visit gate ---------- */
 .gate { position: absolute; inset: 0; z-index: 40; display: grid; place-items: center; padding: 24px max(16px, env(safe-area-inset-left, 0px)); overflow: hidden; overflow: clip; background: radial-gradient(60% 50% at 50% 38%, #1b1650 0%, #0b0d2e 55%, #04051a 100%); }
+.gate { transition: opacity 0.9s ease; }
 .gate[hidden] { display: none; }
-.gate.shatter { background: none; pointer-events: none; }
-.gate-shards { position: absolute; inset: 0; pointer-events: none; }
-.shard { position: absolute; inset: 0; background: radial-gradient(60% 50% at 50% 38%, #1b1650 0%, #0b0d2e 55%, #04051a 100%); }
-.shard::after { content: ""; position: absolute; inset: 0; background: linear-gradient(var(--a, 135deg), rgba(241, 222, 174, var(--g, 0.07)), transparent 60%); }
-.shard.fly { animation: shardfly var(--d, 2.8s) cubic-bezier(0.45, 0, 0.7, 1) var(--w, 0s) forwards; }
-@keyframes shardfly { 0% { transform: none; opacity: 1; } 18% { transform: translate3d(calc(var(--x) * 0.04), calc(var(--y) * 0.04), 0) rotate(calc(var(--r) * 0.06)); opacity: 1; } 100% { transform: translate3d(var(--x), var(--y), 0) rotate(var(--r)) scale(0.82); opacity: 0; } }
-.gate-flash { position: absolute; left: 50%; top: 38%; width: 10px; height: 10px; border-radius: 50%; transform: translate(-50%, -50%) scale(0); opacity: 0; background: radial-gradient(circle, #fff, rgba(241, 222, 174, 0.8) 30%, transparent 70%); pointer-events: none; }
-.gate.shatter .gate-flash { animation: gflash 1.1s ease-out forwards; }
-@keyframes gflash { 0% { opacity: 0; transform: translate(-50%, -50%) scale(0); } 25% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -50%) scale(90); } }
-.gate-inner { position: relative; width: min(620px, 100%); display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0; transition: opacity 0.7s ease, transform 0.9s ease, filter 0.9s ease; }
-.gate.shatter .gate-inner { opacity: 0; transform: scale(1.12); filter: blur(6px); }
+.gate.leaving { opacity: 0; pointer-events: none; }
+.gate.leaving .gate-inner { transform: scale(1.04); }
+.gate-fig { height: clamp(190px, 36vh, 320px); aspect-ratio: 400 / 540; animation: figin 1.4s ease both; }
+.gate-fig .wr { width: 100%; height: 100%; display: block; animation: bob 6s ease-in-out infinite; }
+@keyframes figin { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+.gate-inner { position: relative; width: min(620px, 100%); display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0; transition: transform 0.9s ease; }
 .gate-brand { margin: 0 0 18px; font: 600 14px/1 var(--font-display); letter-spacing: 0.34em; text-transform: uppercase; color: var(--gold); text-shadow: 0 0 18px rgba(241, 222, 174, 0.35); animation: fadein 1.2s ease both; }
-.gate-hole { width: clamp(110px, 24vmin, 170px); aspect-ratio: 1; animation: holein 2.2s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
-.gate-hole .hole-art { width: 100%; height: 100%; }
-.gate-hole .hole-art .core { inset: 33%; }
-.gate-hole .hole-art .r2 { inset: 14%; }
-@keyframes holein { from { transform: scale(0.1); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 .gate-voice { margin: 22px 0 0; min-height: 3.9em; max-width: 30em; font: italic 500 clamp(19px, 3.2vw, 24px)/1.4 var(--font-display); color: #e4dcff; text-wrap: balance; text-shadow: 0 0 16px rgba(125, 105, 220, 0.5); }
 .gate-voice .caret { display: inline-block; width: 2px; height: 1em; margin-left: 3px; vertical-align: -0.12em; background: var(--gold); animation: blink 0.9s steps(1) infinite; }
 .gate.talked .gate-voice .caret { display: none; }
@@ -463,8 +451,7 @@ canvas.grabbing { cursor: grabbing; }
 .gate-go { min-height: 48px; padding-inline: 26px; box-shadow: 0 0 26px rgba(241, 222, 174, 0.35); }
 .gate-alt { min-height: 48px; padding-inline: 22px; }
 @media (max-width: 520px) { .gate-actions .btn { width: 100%; } }
-@media (prefers-reduced-motion: reduce) { .gate-hole, .gate-brand, .gate-voice .caret { animation: none; } .gate-inner, .gate-main { transition: opacity 0.4s; } .gate.shatter .gate-flash { animation: none; } .shard.fly { animation-duration: 0.5s; animation-delay: 0s; } }
-#intro-replay { margin: 10px 0 0 10px; }
+@media (prefers-reduced-motion: reduce) { .gate-brand, .gate-voice .caret { animation: none; } .gate-inner, .gate-main { transition: opacity 0.4s; } }
 
 /* ---------- Code tab ---------- */
 .lrn { max-width: 1060px; }
@@ -547,9 +534,6 @@ canvas.grabbing { cursor: grabbing; }
 .ld-wrap { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #c8c1ea; }
 .ld-wrap strong { font: 500 1.4rem/1.1 var(--font-display); color: #fff; }
 .ld-type { min-height: 3.2em; margin: 0 0 4px; font: italic 500 20px/1.4 var(--font-display); color: #e4dcff; }
-.ld-shatter { position: relative; height: 180px; max-width: 440px; overflow: hidden; border-radius: 10px; border: 1px solid rgba(200, 185, 245, 0.2); background: #080a24; display: grid; place-items: center; }
-.ld-shl { font: 600 15px var(--font-display); letter-spacing: 0.34em; text-transform: uppercase; color: var(--gold); transition: opacity 0.6s; }
-.ld-shards { position: absolute; inset: 0; pointer-events: none; }
 
 .lf { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 10px; }
 .lf li { display: flex; gap: 14px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: rgba(10, 12, 42, 0.45); }
@@ -643,6 +627,28 @@ canvas.grabbing { cursor: grabbing; }
 .pq-res .lt-file { margin: 0 0 0 auto; }
 @media (max-width: 560px) { .pq-mf { width: 96px; } .pq-ask { font-size: 1.3rem; } }
 @media (prefers-reduced-motion: reduce) { .pq-bar i { transition: none; } }
+
+/* ---------- the warrior and his stars ---------- */
+.wr { overflow: visible; }
+.wl { stroke: #ffe9a0; stroke-width: 1.3; stroke-opacity: 0.1; stroke-linecap: round; transition: stroke-opacity 0.9s ease; }
+.wl.on { stroke-opacity: 0.7; }
+.wl.free { stroke-dasharray: 3 5; stroke-opacity: 0.45; }
+.wn .wc { fill: #fff8dc; opacity: 0.3; transition: opacity 0.9s ease; }
+.wn .wh { fill: #ffd76a; opacity: 0; transition: opacity 0.9s ease; }
+.wn.on .wc { opacity: 1; }
+.wn.on .wh { opacity: 0.3; }
+.wn.on { animation: twinkle 3.2s ease-in-out infinite; animation-delay: var(--d, 0s); }
+@keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+.pfig { width: 128px; height: 173px; margin: 2px auto 12px; transform-origin: 50% 100%; }
+.pfig .wr { width: 100%; height: 100%; display: block; }
+.player.playing .pfig { animation: fbreathe 8s ease-in-out infinite; }
+@keyframes fbreathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.035); } }
+.ld-fade { position: relative; height: 150px; max-width: 440px; border-radius: 10px; border: 1px solid rgba(200, 185, 245, 0.2); background: #080a24; display: grid; place-items: center; overflow: hidden; }
+.ld-fade .ld-fl { font: 600 15px var(--font-display); letter-spacing: 0.34em; text-transform: uppercase; color: var(--gold); opacity: 1; transition: opacity var(--t, 1s) ease; }
+.ld-fade.leaving .ld-fl { opacity: 0; }
+.ld-fig { width: 150px; height: 203px; margin: 0 auto; }
+.ld-fig .wr { width: 100%; height: 100%; display: block; }
+@media (prefers-reduced-motion: reduce) { .gate-fig, .gate-fig .wr, .wn.on, .player.playing .pfig { animation: none; } .gate, .wl, .wn .wc, .wn .wh { transition-duration: 0.2s; } }
 </style>
 
 <main class="stage" id="stage">
@@ -658,7 +664,7 @@ canvas.grabbing { cursor: grabbing; }
   </header>
 
   <button class="hole" id="hole" type="button" aria-label="What is this? Click to find out" aria-haspopup="dialog">
-    <span class="hole-art" aria-hidden="true"><i class="ring r1"></i><i class="ring r2"></i><i class="core"></i></span>
+    <span class="hole-fig" id="hole-fig" aria-hidden="true"></span>
     <span class="hole-txt">Click here</span>
   </button>
 
@@ -717,11 +723,9 @@ canvas.grabbing { cursor: grabbing; }
     </div>
   </div>
   <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-h" hidden>
-    <div class="gate-shards" id="gate-shards" aria-hidden="true"></div>
-    <div class="gate-flash" id="gate-flash" aria-hidden="true"></div>
     <div class="gate-inner" id="gate-inner">
       <p class="gate-brand">The Mindverse</p>
-      <div class="gate-hole" aria-hidden="true"><span class="hole-art"><i class="ring r1"></i><i class="ring r2"></i><i class="core"></i></span></div>
+      <div class="gate-fig" id="gate-fig" aria-hidden="true"></div>
       <p class="gate-voice" id="gate-voice" aria-live="polite"><span id="gate-type"></span><i class="caret" aria-hidden="true"></i></p>
       <div class="gate-main" id="gate-main">
         <h2 id="gate-h" tabindex="-1">Become the person you're capable of being.</h2>
@@ -1586,19 +1590,21 @@ window.MV = window.MV || {};
     var secs = opts.secs || 9;
     var i = -1, timer = null, playing = false;
 
-    var orb = el('div', { class: 'orb', 'aria-hidden': 'true' });
+    var fig = el('div', { class: 'pfig', 'aria-hidden': 'true' }), svg = MV.warrior.make({ lit: 0 });
+    fig.appendChild(svg);
     var line = el('p', { class: 'pline', 'aria-live': 'polite', text: 'Find a comfortable position. Press play when you are ready.' });
     var dots = el('div', { class: 'pdots', 'aria-hidden': 'true' });
     lines.forEach(function () { dots.appendChild(el('i')); });
     var bBack = el('button', { type: 'button', class: 'pbtn', 'aria-label': 'Previous line', text: 'Back' });
     var bPlay = el('button', { type: 'button', class: 'pbtn main', text: 'Begin' });
     var bNext = el('button', { type: 'button', class: 'pbtn', 'aria-label': 'Next line', text: 'Next' });
-    var root = el('div', { class: 'player' }, [orb, line, dots, el('div', { class: 'pctl' }, [bBack, bPlay, bNext])]);
+    var root = el('div', { class: 'player' }, [fig, line, dots, el('div', { class: 'pctl' }, [bBack, bPlay, bNext])]);
 
     function paint() {
       var kids = dots.children;
       for (var k = 0; k < kids.length; k++) kids[k].className = k < i ? 'seen' : k === i ? 'now' : '';
       root.classList.toggle('playing', playing);
+      MV.warrior.setProgress(svg, i < 0 ? 0 : i >= lines.length ? 1 : (i + 1) / lines.length);
       bPlay.textContent = playing ? 'Pause' : (i < 0 ? 'Begin' : 'Play');
     }
     function show() {
@@ -3168,7 +3174,7 @@ window.MV = window.MV || {};
   /* ---------- tech stack ---------- */
   var TECH = [
     { id: 'html', n: 'HTML5', c: '#ff9fb2', what: 'The skeleton of the page. Every button, panel and dialog starts life as an HTML element.', here: 'One <main> holds every layer. Real <button>s and <dialog>-style roles make it usable by keyboard and screen reader.' },
-    { id: 'css', n: 'CSS3', c: '#7aa8ff', what: 'Styling and animation. Custom properties (variables), gradients, clip-path, backdrop-filter and @keyframes do the visual work.', here: 'The glass panels, the colour of each constellation (one variable, --c) and the shatter animation are all CSS.' },
+    { id: 'css', n: 'CSS3', c: '#7aa8ff', what: 'Styling and animation. Custom properties (variables), gradients, backdrop-filter and @keyframes do the visual work.', here: 'The glass panels, the colour of each constellation (one variable, --c) the screen fade and the twinkling stars are all CSS.' },
     { id: 'js', n: 'Vanilla JavaScript', c: '#f6dc94', what: 'The programming language of the browser. "Vanilla" means no framework (no React, no jQuery), just the language itself.', here: 'Each file is a small module on a shared object called window.MV. Plain ES5 style so it runs everywhere.' },
     { id: 'dom', n: 'DOM API', c: '#86e4d6', what: 'The set of browser functions that let JavaScript create, change and listen to page elements.', here: 'createElement, addEventListener, classList and textContent build the panels, lessons and tabs on the fly.' },
     { id: 'canvas', n: 'Canvas 2D API', c: '#b79dff', what: 'A blank pixel surface you draw on with code: lines, circles, gradients, images.', here: 'The whole constellation map, the glowing stars and the twinkling background are drawn on one <canvas>.' },
@@ -3258,13 +3264,14 @@ window.MV = window.MV || {};
           '6|  </div>',
           '|</main>',
           '7|<script src="js/util.js"><\/script>',
+          '7|<script src="js/warrior.js"><\/script>',
           '7|<script src="js/gate.js"><\/script>',
           '7|<script src="js/app.js"><\/script>'
         ].join('\n')),
         steps: [
           ['One stage', 'Everything lives inside a single positioned container. Layers (sky, labels, panel, nav, intro) stack on top of each other using CSS position and z-index.'],
           ['The canvas', 'The constellation map is not HTML at all. It is a <canvas>, a blank surface JavaScript paints on. aria-hidden tells screen readers to skip it because the stars also exist as real buttons.'],
-          ['The black hole is a button', 'Using a real <button> instead of a clickable div gives you keyboard focus, Enter and Space for free, which is the accessible choice.'],
+          ['The warrior is a button', 'Using a real <button> instead of a clickable div gives you keyboard focus, Enter and Space for free, which is the accessible choice.'],
           ['Empty containers', 'The view and the side panel start empty. JavaScript fills them when you open a tab or a lesson. "inert" makes the closed panel unreachable by keyboard until it opens.'],
           ['Nav built by JS', 'The tab bar is an empty <nav>. app.js loops over a list of tabs and creates the buttons, so adding a tab (like this Code one) means adding one line of data.'],
           ['The landing gate', 'The first-visit screen is a dialog that starts with the hidden attribute. gate.js removes hidden on a first visit and the CSS handles the rest.'],
@@ -3277,7 +3284,7 @@ window.MV = window.MV || {};
       intro: 'CSS variables act as design tokens. Change one value and the whole site updates. JavaScript can also set variables on a single element, which is how each constellation gets its own colour.',
       demo: 'cssvar',
       snips: [{
-        lang: 'css', cap: 'Tokens, glass and the shatter animation',
+        lang: 'css', cap: 'Tokens, glass and the fade',
         code: parse([
           '1|:root {',
           '1|  --gold: #f1deae;',
@@ -3289,21 +3296,22 @@ window.MV = window.MV || {};
           '3|  background: var(--glass);',
           '3|  backdrop-filter: blur(14px);',
           '|}',
-          '4|.shard.fly { animation: shardfly 2.8s cubic-bezier(0.45, 0, 0.7, 1) forwards; }',
-          '5|@keyframes shardfly {',
-          '5|  0%   { transform: none; opacity: 1; }',
-          '5|  100% { transform: translate3d(var(--x), var(--y), 0) rotate(var(--r)); opacity: 0; }',
+          '4|.gate { transition: opacity 0.9s ease; }',
+          '4|.gate.leaving { opacity: 0; pointer-events: none; }',
+          '5|@keyframes twinkle {',
+          '5|  50% { opacity: 0.45; }',
           '5|}',
+          '5|.wn.on { animation: twinkle 3.2s infinite; animation-delay: var(--d); }',
           '6|@media (prefers-reduced-motion: reduce) {',
-          '6|  .gate-hole { animation: none; }',
+          '6|  .gate-fig { animation: none; }',
           '6|}'
         ].join('\n')),
         steps: [
           ['Design tokens', 'Custom properties start with two dashes. Define the gold once on :root and use var(--gold) everywhere. A palette change is then a one-line edit.'],
           ['A variable per element', '--c is not defined in the stylesheet. JavaScript sets it on each constellation label and the panel (element.style.setProperty). color-mix then lightens it so text stays readable.'],
           ['Frosted glass', 'backdrop-filter blurs whatever is behind an element, so the nav and panels feel like glass over the sky.'],
-          ['Hooking up the animation', 'Adding the class "fly" to a shard in JavaScript is the only trigger. The CSS decides how long and what easing.'],
-          ['Keyframes read variables', 'Every shard gets its own --x, --y and --r from JavaScript, so one @keyframes rule produces a hundred different flight paths.'],
+          ['Fading out', 'Adding the class "leaving" in JavaScript is the only trigger. The transition on .gate decides how long the fade takes.'],
+          ['Keyframes read variables', 'Every star gets its own --d (a delay) from JavaScript, so one @keyframes rule makes each star twinkle at a different moment.'],
           ['Respecting the user', 'Some people get motion sick. prefers-reduced-motion is a setting in their system, and this media query turns the movement off for them.']
         ]
       }]
@@ -3540,8 +3548,8 @@ window.MV = window.MV || {};
       }]
     },
     {
-      id: 'gate', file: 'js/gate.js', title: 'The black hole intro', tech: ['js', 'dom', 'css', 'aria'],
-      intro: 'The landing screen: a typed message from the black hole, then a slow shatter. JavaScript builds the pieces and sets numbers, CSS animates them.',
+      id: 'gate', file: 'js/gate.js', title: 'The warrior intro', tech: ['js', 'dom', 'css', 'aria'],
+      intro: 'The landing screen: a warrior made of stars speaks to you in typed text, then the screen fades into the map. JavaScript lights the stars, CSS does the fade.',
       demo: 'type',
       snips: [{
         lang: 'js', cap: 'The typewriter',
@@ -3559,32 +3567,42 @@ window.MV = window.MV || {};
           ['The message', 'The lines are joined into one string. i counts how many letters are visible so far.'],
           ['One letter at a time', 'Each tick shows one more letter by slicing the string from the start up to i.'],
           ['Human rhythm', 'After a full stop or comma, wait 200 ms instead of 20 ms. Those tiny pauses are what make it feel like speech.'],
-          ['Start after a beat', 'The first tick waits 900 ms so the black hole has time to appear. later() is a setTimeout that also remembers the timer so it can be cancelled when you skip.']
+          ['Start after a beat', 'The first tick waits 900 ms so the warrior has time to appear. later() is a setTimeout that also remembers the timer so it can be cancelled when you skip.']
         ]
       }, {
-        lang: 'js', cap: 'The shatter',
+        lang: 'js', cap: 'The fade',
         code: parse([
-          '1|pts[r][c] = [c / cols * 100 + jitter(), r / rows * 100 + jitter()];',
-          '|',
-          '2|function tri(a, b, d) {',
-          "2|  var s = document.createElement('div');",
-          "2|  s.className = 'shard';",
-          "3|  s.style.clipPath = 'polygon(' + pct(a) + ',' + pct(b) + ',' + pct(d) + ')';",
-          "4|  s.style.setProperty('--x', dx / dist * W * 0.55 + 'px');",
-          "4|  s.style.setProperty('--w', dist / 70 + 's');",
-          '5|  host.appendChild(s);',
-          '|}',
-          "6|shards.forEach(function (s) { s.classList.add('fly'); });"
+          '1|function leave() {',
+          '1|  if (busy) return;',
+          '1|  busy = true;',
+          '2|  timers.forEach(clearTimeout);',
+          "3|  gate.classList.add('leaving');",
+          '4|  later(finish, 950);',
+          '|}'
         ].join('\n')),
         steps: [
-          ['A wobbly grid', 'Lay a grid of points across the screen, then nudge each by a random amount. Irregular points make irregular, glass-like pieces.'],
-          ['Triangles from points', 'Every grid square is split into two triangles. Each triangle becomes a full-screen div.'],
-          ['clip-path cuts the shape', 'The div covers the whole screen but clip-path polygon() hides everything outside its triangle. All the pieces together look like one unbroken screen until they move.'],
-          ['Per-piece numbers', 'Each shard gets a direction away from the centre (--x, --y), a spin (--r) and a delay (--w) based on its distance from the centre, so the break ripples outwards.'],
-          ['Add to the page', 'Appending the pieces draws them on top, ready to go.'],
-          ['Pull the trigger', 'Adding the class "fly" starts the CSS keyframes you saw earlier. JavaScript prepared everything, CSS performs it.']
+          ['Only once', 'A busy flag stops a second click from starting the fade twice.'],
+          ['Cancel the old timers', 'If the typewriter is still running, stop it. Otherwise it would keep typing into a screen that is going away.'],
+          ['One class does the work', 'Adding "leaving" is all JavaScript does. The CSS transition turns that into a smooth fade.'],
+          ['Clean up after', 'When the fade has had time to finish, finish() hides the gate for good.']
         ],
-        demo2: 'shatter'
+        demo2: 'fade'
+      }, {
+        lang: 'js', cap: 'Lighting the stars',
+        code: parse([
+          'function setProgress(svg, p) {',
+          '1|  var n = Math.round(p * order.length);',
+          '2|  lines.forEach(function (l, k) {',
+          "3|    l.classList.toggle('on', rank[k] < n);",
+          '|  });',
+          '|}'
+        ].join('\n')),
+        steps: [
+          ['Progress becomes a count', 'A number from 0 to 1 is turned into "how many lines are lit". Half the progress means half the lines.'],
+          ['Visit every line', 'The lines are sorted from head to feet, so each one has a rank in that order.'],
+          ['Toggle the class', 'A line whose rank is below the count gets "on". CSS makes "on" bright, so the warrior fills in from the head down.']
+        ],
+        demo2: 'warrior'
       }]
     },
     {
@@ -3613,7 +3631,7 @@ window.MV = window.MV || {};
   ];
 
   var FLOW = [
-    ['You describe it', 'You write what you want in plain English, like "put the black hole at the top and make it say click here".'],
+    ['You describe it', 'You write what you want in plain English, like "put the warrior at the top and make it say click here".'],
     ['Claude Code writes the files', 'It edits the HTML, CSS and JavaScript files in a private workspace, one small module at a time.'],
     ['Playwright tests it', 'A script opens the site in a real headless browser, clicks through it, takes screenshots and checks for errors.'],
     ['Git saves a version', 'The change is committed and pushed to GitHub, so every version stays in history and nothing is ever lost.'],
@@ -3806,36 +3824,22 @@ window.MV = window.MV || {};
       run();
     },
 
-    shatter: function (h) {
-      var box = el('div', { class: 'ld-shatter' }), cols = 8, rows = 5, dur = 2.8;
-      var lbl = el('span', { class: 'ld-shl', text: 'The Mindverse' });
-      box.appendChild(lbl);
-      var host = el('div', { class: 'ld-shards' }); box.appendChild(host);
-      function build() {
-        host.textContent = ''; lbl.style.opacity = 1;
-        var pts = [], r, c, W = box.clientWidth || 440, H = box.clientHeight || 180;
-        for (r = 0; r <= rows; r++) { pts[r] = []; for (c = 0; c <= cols; c++) pts[r][c] = [c / cols * 100 + (c % cols ? (Math.random() - 0.5) * 7 : 0), r / rows * 100 + (r % rows ? (Math.random() - 0.5) * 9 : 0)]; }
-        function tri(a, b, d) {
-          var s = el('div', { class: 'shard' });
-          s.style.clipPath = s.style.webkitClipPath = 'polygon(' + [a, b, d].map(function (p) { return p[0] + '% ' + p[1] + '%'; }).join(',') + ')';
-          var cx = (a[0] + b[0] + d[0]) / 3 - 50, cy = (a[1] + b[1] + d[1]) / 3 - 40, dist = Math.hypot(cx, cy) || 1;
-          s.style.setProperty('--x', (cx / dist * W * 0.5 + (Math.random() - 0.5) * 60) + 'px');
-          s.style.setProperty('--y', (cy / dist * H * 0.5 + 80 + Math.random() * 100) + 'px');
-          s.style.setProperty('--r', (Math.random() - 0.5) * 70 + 'deg');
-          s.style.setProperty('--w', (dist / 70 * 0.6 + Math.random() * 0.3) + 's');
-          s.style.setProperty('--d', dur + 's');
-          host.appendChild(s);
-        }
-        for (r = 0; r < rows; r++) for (c = 0; c < cols; c++) {
-          var a = pts[r][c], b = pts[r][c + 1], d = pts[r + 1][c], e = pts[r + 1][c + 1];
-          if ((r + c) % 2) { tri(a, b, e); tri(a, e, d); } else { tri(a, b, d); tri(b, e, d); }
-        }
-      }
-      function go() { lbl.style.opacity = 0; Array.prototype.forEach.call(host.children, function (s) { s.classList.add('fly'); }); }
-      h.appendChild(el('p', { class: 'ld-note', text: 'Same technique as the real intro, smaller. Pick a grid size, reset, then shatter.' }));
+    fade: function (h) {
+      var box = el('div', { class: 'ld-fade' }, [el('span', { class: 'ld-fl', text: 'The Mindverse' })]);
+      function go() { box.classList.add('leaving'); }
+      function reset() { box.classList.remove('leaving'); }
+      h.appendChild(el('p', { class: 'ld-note', text: 'The real intro does the same thing to the whole screen. Change how long the fade takes, then fade out.' }));
       h.appendChild(box);
-      h.appendChild(row([btn('Shatter', go, 'solid'), btn('Reset', build), lab('Grid columns', range(3, 12, 8, 1, function (v) { cols = v; rows = Math.max(2, Math.round(v * 0.62)); build(); })), lab('Slowness (s)', range(1, 6, 2.8, 0.2, function (v) { dur = v; build(); }))]));
-      setTimeout(build, 0);
+      h.appendChild(row([btn('Fade out', go, 'solid'), btn('Reset', reset), lab('Fade time (seconds)', range(0.2, 3, 1, 0.1, function (v) { box.style.setProperty('--t', v + 's'); }))]));
+    },
+
+    warrior: function (h) {
+      var fig = el('div', { class: 'ld-fig' }), svg = MV.warrior.make({ lit: 0 }), out = el('p', { class: 'ld-note', text: '0% lit' });
+      fig.appendChild(svg);
+      function set(v) { MV.warrior.setProgress(svg, v / 100); out.textContent = v + '% lit'; }
+      h.appendChild(el('p', { class: 'ld-note', text: 'This is the same function that lights the warrior in the intro and in every visualisation. Drag the slider.' }));
+      h.appendChild(fig);
+      h.appendChild(row([lab('Progress', range(0, 100, 0, 1, set)), out]));
     }
   };
 
@@ -3965,7 +3969,7 @@ window.MV = window.MV || {};
     w.appendChild(el('h3', { class: 'psub', text: 'How the files fit together' }));
     w.appendChild(el('p', { class: 'fine', text: 'No framework, so the order matters. Each file adds to the shared MV object and can use whatever loaded before it. Tap a file to open its explanation.' }));
     var order = el('ol', { class: 'lt-order' });
-    [['util.js', 'util', 'Helpers and saving'], ['content.js', 'content', 'The lessons as data'], ['extras.js', null, 'Extra data (30-day plan, Studio scenes)'], ['state.js', 'state', 'Your progress'], ['player.js', null, 'Guided audio-style players'], ['sky.js', 'sky', 'The canvas map'], ['panel.js', 'panel', 'Side panel'], ['views.js', 'views', 'Tabs'], ['pause.js', null, 'The pause tool'], ['gate.js', 'gate', 'Intro and shatter'], ['app.js', 'app', 'Starts everything']].forEach(function (f) {
+    [['util.js', 'util', 'Helpers and saving'], ['content.js', 'content', 'The lessons as data'], ['extras.js', null, 'Extra data (30-day plan, Studio scenes)'], ['state.js', 'state', 'Your progress'], ['player.js', null, 'Guided audio-style players'], ['sky.js', 'sky', 'The canvas map'], ['panel.js', 'panel', 'Side panel'], ['views.js', 'views', 'Tabs'], ['pause.js', null, 'The pause tool'], ['gate.js', 'gate', 'The warrior intro'], ['app.js', 'app', 'Starts everything']].forEach(function (f) {
       var li = el('li');
       if (f[1]) li.appendChild(el('button', { type: 'button', class: 'lt-file', text: f[0], onclick: function () { openCard(f[1], true); } }));
       else li.appendChild(el('span', { class: 'lt-file plain', text: f[0] }));
@@ -4040,13 +4044,13 @@ window.MV = window.MV || {};
     { id: 'f-util-iife', mod: 'util', lines: ['window.MV = window.MV || {};', '(function (MV) {', '  MV.hello = function () { return 1; };', '})(window.___);'], ans: ['MV'], hint: 'The shared namespace object.', why: 'The shared MV object is passed into the function so every file adds to the same namespace.' },
     { id: 'f-css-bd', mod: 'css', lines: ['.nav {', '  background: var(--glass);', '  ___-filter: blur(14px);', '}'], ans: ['backdrop'], hint: 'It blurs what is behind the element.', why: 'backdrop-filter blurs whatever is behind an element, which gives the frosted glass look.' },
     { id: 'f-css-var', mod: 'css', lines: ["label.style.setProperty('--___', constellation.color);"], ans: ['c'], hint: 'One letter. The CSS reads var(--?).', why: 'JavaScript sets --c on each element and the CSS reads var(--c), so one stylesheet gives every constellation its own colour.' },
-    { id: 'f-css-kf', mod: 'css', lines: ['@___ shardfly {', '  100% { transform: translate3d(var(--x), var(--y), 0); opacity: 0; }', '}'], ans: ['keyframes'], hint: 'It defines the steps of an animation.', why: '@keyframes describes what an animation looks like at each point. The animation property then plays it.' },
+    { id: 'f-css-kf', mod: 'css', lines: ['@___ twinkle {', '  50% { opacity: 0.45; }', '}'], ans: ['keyframes'], hint: 'It defines the steps of an animation.', why: '@keyframes describes what an animation looks like at each point. The animation property then plays it.' },
     { id: 'f-sky-add', mod: 'sky', lines: ["ctx.globalCompositeOperation = '___';", 'ctx.drawImage(glow, x, y);'], ans: ['lighter'], hint: 'It adds colours together, like light.', why: '"lighter" is additive blending. Where two glows overlap they get brighter instead of one covering the other.' },
     { id: 'f-sky-raf', mod: 'sky', lines: ['function frame(ts) {', '  draw();', '  requestAnimationFrame(___);', '}'], ans: ['frame'], hint: 'The function calls itself by name.', why: 'Passing the function back to requestAnimationFrame schedules the next frame. That self-scheduling is the loop.' },
     { id: 'f-sky-exp', mod: 'sky', lines: ['var a = 1 - Math.___(-dt * 5.5);'], ans: ['exp'], hint: 'e to the power of something.', why: 'This formula gives a smoothing amount that stays the same on slow and fast screens, because it uses the time since the last frame.' },
     { id: 'f-sky-lerp', mod: 'sky', lines: ['cam.k += (camT.k - cam.k) * ___;'], ans: ['a'], hint: 'The smoothing amount from the line above.', why: 'Each frame the camera moves a fraction (a) of the remaining distance. It slows as it gets close, which feels smooth.' },
-    { id: 'f-gate-clip', mod: 'gate', lines: ["shard.style.___ = 'polygon(10% 0%, 50% 40%, 0% 30%)';"], ans: ['clipPath', 'clip-path'], hint: 'It cuts an element into a shape.', why: 'clip-path hides everything outside the polygon, so a full-screen div becomes a triangle shard.' },
-    { id: 'f-gate-add', mod: 'gate', lines: ["shards.forEach(function (s) { s.classList.___('fly'); });"], ans: ['add'], hint: 'The opposite of remove.', why: 'Adding the class "fly" is the trigger. The CSS animation rule that targets .fly then plays.' },
+    { id: 'f-gate-clip', mod: 'gate', lines: ["host.___ = '';", 'host.appendChild(svg);'], ans: ['textContent'], hint: 'It sets or clears the text inside an element.', why: 'Setting textContent to an empty string removes everything inside, so the old warrior is cleared before the new one is added.' },
+    { id: 'f-gate-add', mod: 'gate', lines: ["gate.classList.___('leaving');"], ans: ['add'], hint: 'The opposite of remove.', why: 'Adding the class "leaving" is the trigger. The CSS transition on .gate then fades the screen out.' },
     { id: 'f-views-r', mod: 'views', lines: ['var R = { today: renderToday, code: renderCode };', 'open: function (name) {', '  R[___](wrap);', '}'], ans: ['name'], hint: 'The parameter of open().', why: 'R[name] looks up the right builder function and the (wrap) calls it. That is the whole router.' },
     { id: 'f-app-esc', mod: 'app', lines: ["window.addEventListener('keydown', function (e) {", "  if (e.key === '___') MV.go.closePanel();", '});'], ans: ['Escape'], hint: 'The key on the top-left of the keyboard.', why: 'e.key gives the key name as text. "Escape" is how the browser names the Esc key.' },
     { id: 'f-state-emit', mod: 'state', lines: ['MV.store.set(KD, Object.keys(done));', "MV.___('progress');"], ans: ['emit'], hint: 'Announce an event to anyone listening.', why: 'emit tells every listener (the sky, the Progress tab) that progress changed, without state.js knowing who they are.' },
@@ -4057,7 +4061,7 @@ window.MV = window.MV || {};
     { id: 'o-util-get', mod: 'util', title: 'Reading a saved value safely', lines: ['try {', '  var v = localStorage.getItem(k);', '  if (v !== null) return JSON.parse(v);', '} catch (e) {}', 'return mem.hasOwnProperty(k) ? mem[k] : d;'], why: 'Try the real storage first. If it fails or is empty, fall back to the memory copy, then the default.' },
     { id: 'o-sky-loop', mod: 'sky', title: 'One frame of the animation loop', lines: ['var dt = (ts - last) / 1000;', 'var a = 1 - Math.exp(-dt * 5.5);', 'cam.k += (camT.k - cam.k) * a;', 'draw();', 'requestAnimationFrame(frame);'], why: 'Measure time, work out the smoothing, move the camera, paint, then ask for the next frame.' },
     { id: 'o-sky-glow', mod: 'sky', title: 'Making a glow sprite', lines: ["var c = document.createElement('canvas');", "var g = c.getContext('2d');", 'var gr = g.createRadialGradient(64, 64, 0, 64, 64, 64);', "gr.addColorStop(0, 'rgba(255,255,255,1)');", 'g.fillStyle = gr;', 'g.fillRect(0, 0, 128, 128);', 'return c;'], why: 'Create a canvas, get its drawing tool, build a gradient, add colour stops, paint it, then return it for reuse.' },
-    { id: 'o-gate-shard', mod: 'gate', title: 'Creating one shard', lines: ["var s = document.createElement('div');", "s.className = 'shard';", "s.style.clipPath = 'polygon(' + pts + ')';", "s.style.setProperty('--x', dx + 'px');", 'host.appendChild(s);', "s.classList.add('fly');"], why: 'Create it, shape it, give it its own numbers, put it on the page, and only then start the animation.' },
+    { id: 'o-gate-leave', mod: 'gate', title: 'Leaving the intro', lines: ['if (busy) return;', 'busy = true;', 'timers.forEach(clearTimeout);', "gate.classList.add('leaving');", 'later(finish, 950);'], why: 'Guard against a double click, stop the old timers, start the fade with one class, and hide the screen once the fade has finished.' },
     { id: 'o-util-mod', mod: 'util', title: 'The module pattern', lines: ['window.MV = window.MV || {};', '(function (MV) {', "  'use strict';", '  MV.hello = function () { return 1; };', '})(window.MV);'], why: 'Make sure the namespace exists, open a private scope, add to the namespace, then close and call the scope with it.' },
     { id: 'o-panel-open', mod: 'panel', title: 'Opening the side panel', lines: ['panel.inert = false;', "panel.classList.add('open');", 'panel.scrollTop = 0;', 'MV.go.sync();', 'requestAnimationFrame(function () { h.focus(); });'], why: 'Make it reachable, start the slide, reset scroll, sync the map, then move focus after the next paint.' }
   ];
@@ -4065,12 +4069,12 @@ window.MV = window.MV || {};
   var EXPLAIN = [
     { id: 'e-store', mod: 'util', q: 'MV.store wraps localStorage in try/catch and also keeps a copy in memory. Why?', model: 'Storage can be blocked or throw an error (private windows, full disk, blocked site data). The try/catch stops the site crashing, and the memory copy means it still works for that visit, just without saving.', keys: [['it can fail / be blocked / throws an error', /block|throw|fail|error|crash|private|disabled|unavailable/i], ['a fallback copy in memory', /memory|mem\b|fallback|backup|copy/i]] },
     { id: 'e-text', mod: 'util', q: 'Why does el() use textContent instead of innerHTML for text?', model: 'textContent inserts plain text, so anything a person types (even HTML or a script tag) is shown as text and never runs. innerHTML would parse it as real HTML, which allows code injection.', keys: [['it is plain text / not parsed as HTML', /plain|text only|not (parsed|html)|literal|as text/i], ['prevents injection / scripts running', /inject|script|xss|run|execut|attack|safe|secur/i]] },
-    { id: 'e-css', mod: 'css', q: 'One @keyframes rule makes about a hundred shards fly in different directions. How?', model: 'The keyframes read CSS custom properties (--x, --y, --r). JavaScript sets different values of those on each shard, so the same animation produces a different path for each one.', keys: [['keyframes use custom properties / variables', /variable|custom propert|--x|var\(/i], ['JavaScript sets different values per shard', /javascript|js|each (shard|one|piece)|per (shard|piece)|different (value|number)|random/i]] },
+    { id: 'e-css', mod: 'css', q: 'One @keyframes rule makes every star twinkle at a different moment. How?', model: 'The animation-delay reads a CSS custom property (--d). JavaScript sets a different value of it on each star, so the same animation starts at a different time for each one.', keys: [['animation uses a custom property / variable', /variable|custom propert|--d|var\(/i], ['a different value per star', /javascript|js|each (star|one|node)|per (star|node)|different (value|number|delay|time)|delay|random/i]] },
     { id: 'e-glow', mod: 'sky', q: 'Why does the sky make a glow sprite once and stamp it, instead of building a gradient for every star every frame?', model: 'Creating gradients is comparatively expensive. Preparing one sprite and copying it with drawImage is much faster, which keeps the animation smooth at about 60 frames a second.', keys: [['building it each frame is slow / expensive', /slow|expensive|performance|cost|heavy|lag|fast|efficien/i], ['reuse / stamp / drawImage once made', /reuse|once|stamp|copy|drawimage|sprite|cache|prepare/i]] },
     { id: 'e-lerp', mod: 'sky', q: 'What does a = 1 - Math.exp(-dt * k) do, and why not just use a fixed 0.1 every frame?', model: 'It gives a smoothing amount based on the time since the last frame, so the camera eases at the same speed on slow and fast screens. A fixed 0.1 per frame would move faster on a 144 Hz display than a 60 Hz one.', keys: [['depends on time between frames (dt)', /\bdt\b|time|delta|elapsed|since/i], ['same on any screen / frame rate', /frame ?rate|refresh|hz|any screen|every screen|consistent|same speed|device|fps/i]] },
     { id: 'e-iife', mod: 'util', q: 'What is the point of wrapping each file in a function and attaching things to window.MV?', model: 'The function keeps variables private so files do not clash or leak onto the global page. Only what is attached to MV is shared, so MV acts as one namespace all files use.', keys: [['private scope / avoids clashes or globals', /private|scope|leak|clash|global|conflict|pollut|hidden/i], ['one shared namespace object', /namespace|shared|share|\bMV\b|one object|public/i]] },
     { id: 'e-regex', mod: 'state', q: 'state.js checks saved keys with the regex /^[0-7]-[0-5]$/ when loading. Why not trust what is in storage?', model: 'Stored data can be corrupted, out of date or edited by hand. Validating its shape means bad entries are ignored instead of breaking the app.', keys: [['data may be corrupted / edited / old', /corrupt|edit|old|bad|wrong|invalid|tamper|unexpected|changed/i], ['ignore bad entries so it does not break', /ignore|break|crash|skip|safe|valid|filter|reject/i]] },
-    { id: 'e-gate', mod: 'gate', q: 'In the shatter, why does each shard get a delay based on its distance from the centre?', model: 'So the break ripples outwards from the middle instead of everything moving at once. It makes the effect look like a crack spreading through glass.', keys: [['ripple / spreads outward from the centre', /ripple|spread|outward|centre|center|wave|radiat|middle/i], ['not all at once / looks natural', /once|same time|natural|realistic|glass|crack|effect|stagger/i]] }
+    { id: 'e-gate', mod: 'gate', q: 'Why is the warrior lit from the head down instead of all at once?', model: 'The lines are sorted top to bottom and given a rank. Progress decides how many are lit, so the figure fills in gradually, which feels like it is waking up and shows how far through a lesson you are.', keys: [['lines are sorted / ranked top to bottom', /sort|order|rank|top|head|down/i], ['progress sets how many are lit', /progress|count|how many|percent|number|gradual|step/i]] }
   ];
 
   var TECHQ = [
@@ -4407,14 +4411,144 @@ window.MV = window.MV || {};
 })(window.MV);
 </script>
 <script>
-/* First-visit gate: a message from the black hole, then a slow shatter into the map. */
+/* The warrior: one simple SVG figure, with stars joined by lines (a constellation) over his body. */
+window.MV = window.MV || {};
+(function (MV) {
+  'use strict';
+
+  /* joint positions (viewBox 400 x 540) and the star-to-star lines */
+  var J = {
+    helmetTop: [200, 66], head: [200, 150], eyeL: [167, 194], eyeR: [233, 194], neck: [200, 278],
+    shoulderL: [150, 303], shoulderR: [250, 303], elbowL: [150, 340], elbowR: [250, 340],
+    handL: [192, 352], handR: [208, 352], chest: [200, 325], waist: [200, 385],
+    hipL: [180, 400], hipR: [220, 400], kneeL: [174, 440], kneeR: [226, 440],
+    footL: [170, 490], footR: [230, 490], swordGuard: [200, 373], swordTip: [200, 512]
+  };
+  var E = [
+    ['helmetTop', 'head'], ['head', 'eyeL'], ['head', 'eyeR'], ['eyeL', 'eyeR'], ['eyeL', 'neck'], ['eyeR', 'neck'],
+    ['neck', 'shoulderL'], ['neck', 'shoulderR'], ['shoulderL', 'elbowL'], ['elbowL', 'handL'], ['shoulderR', 'elbowR'],
+    ['elbowR', 'handR'], ['handL', 'handR'], ['neck', 'chest'], ['chest', 'waist'], ['waist', 'hipL'], ['waist', 'hipR'],
+    ['hipL', 'kneeL'], ['kneeL', 'footL'], ['hipR', 'kneeR'], ['kneeR', 'footR'], ['shoulderL', 'chest'], ['shoulderR', 'chest'],
+    ['shoulderL', 'shoulderR'], ['hipL', 'hipR'], ['handL', 'waist'], ['handR', 'waist'], ['swordGuard', 'swordTip'],
+    ['handL', 'swordGuard'], ['handR', 'swordGuard'], ['head', 'shoulderL'], ['head', 'shoulderR'], ['elbowL', 'hipL'],
+    ['elbowR', 'hipR'], ['footL', 'swordTip'], ['footR', 'swordTip']
+  ];
+  /* extra stars floating around him, each joined to one joint */
+  var FREE = [[118, 28, 'helmetTop'], [286, 26, 'helmetTop'], [52, 96, 'shoulderL'], [350, 92, 'shoulderR'], [30, 270, 'elbowL'], [372, 268, 'elbowR'], [66, 430, 'footL'], [338, 436, 'footR']];
+
+  /* top to bottom, so the figure lights up from the head down */
+  var ORDER = E.map(function (e, i) { return i; }).sort(function (a, b) {
+    var ya = (J[E[a][0]][1] + J[E[a][1]][1]) / 2, yb = (J[E[b][0]][1] + J[E[b][1]][1]) / 2;
+    return ya - yb;
+  });
+
+  var K = '#14121c';   /* outline */
+  var BODY =
+    '<ellipse cx="200" cy="514" rx="86" ry="9" fill="#000" opacity=".3"/>' +
+    /* torn cloak */
+    '<path d="M126 288 Q200 264 274 288 L322 492 L304 482 L296 500 L276 484 L266 504 L246 486 L232 506 L214 488 L200 508 L184 488 L168 506 L152 486 L134 504 L124 484 L104 500 L96 482 L78 492 Z" fill="#2a2336" stroke="' + K + '" stroke-width="3" stroke-linejoin="round"/>' +
+    '<path d="M158 300 L122 474 M242 300 L278 474 M200 300 L200 346" stroke="#3d3450" stroke-width="2.5" fill="none" stroke-linecap="round"/>' +
+    /* legs */
+    '<g stroke-linecap="round" stroke-linejoin="round" fill="none">' +
+    '<path d="M178 394 L172 440 L168 488 M222 394 L228 440 L232 488" stroke="' + K + '" stroke-width="38"/>' +
+    '<path d="M178 394 L172 440 L168 488 M222 394 L228 440 L232 488" stroke="#4a4458" stroke-width="31"/></g>' +
+    '<g fill="#8a93a6" stroke="' + K + '" stroke-width="3" stroke-linejoin="round">' +
+    '<path d="M160 448 L158 484 L182 484 L184 448 Z M240 448 L242 484 L218 484 L216 448 Z"/>' +
+    '<path d="M172 424 L158 440 L172 456 L186 440 Z M228 424 L214 440 L228 456 L242 440 Z"/></g>' +
+    '<g fill="#2e2430" stroke="' + K + '" stroke-width="3" stroke-linejoin="round">' +
+    '<path d="M138 492 L148 474 Q168 470 196 478 L198 498 Q196 510 168 510 Q140 510 138 492 Z M262 492 L252 474 Q232 470 204 478 L202 498 Q204 510 232 510 Q260 510 262 492 Z"/></g>' +
+    /* torso */
+    '<g stroke-linejoin="round">' +
+    '<rect x="140" y="284" width="120" height="112" rx="20" fill="#7a8397" stroke="' + K + '" stroke-width="3.5"/>' +
+    '<path d="M156 296 L244 296 L232 358 L200 372 L168 358 Z" fill="#9aa3b5" stroke="' + K + '" stroke-width="3"/>' +
+    '<path d="M200 304 L207 322 L226 324 L212 336 L216 354 L200 344 L184 354 L188 336 L174 324 L193 322 Z" fill="#c9a24a" stroke="' + K + '" stroke-width="2"/>' +
+    '<rect x="140" y="376" width="120" height="16" fill="#4a3426" stroke="' + K + '" stroke-width="3"/>' +
+    '<rect x="190" y="373" width="20" height="22" rx="3" fill="#c9a24a" stroke="' + K + '" stroke-width="2.5"/>' +
+    '<path d="M146 396 L174 396 L170 424 L150 420 Z M254 396 L226 396 L230 424 L250 420 Z" fill="#7a8397" stroke="' + K + '" stroke-width="3"/>' +
+    '<path d="M162 306 L184 330 M168 302 L178 314 M230 344 L216 358" stroke="#3a3f4e" stroke-width="2" stroke-linecap="round" fill="none"/>' +
+    '<ellipse cx="228" cy="316" rx="11" ry="7" fill="#9a5a2e" opacity=".45"/>' +
+    '<path d="M168 342 Q178 349 188 344" stroke="#c4cbd8" stroke-width="2" fill="none" stroke-linecap="round"/></g>' +
+    /* neck and gorget */
+    '<rect x="184" y="236" width="32" height="56" fill="#c9a784" stroke="' + K + '" stroke-width="3"/>' +
+    '<path d="M162 284 Q200 304 238 284 L232 302 Q200 316 168 302 Z" fill="#7a8397" stroke="' + K + '" stroke-width="3" stroke-linejoin="round"/>' +
+    /* arms and pauldrons */
+    '<g stroke-linecap="round" stroke-linejoin="round" fill="none">' +
+    '<path d="M150 303 L150 340 L192 352 M250 303 L250 340 L208 352" stroke="' + K + '" stroke-width="34"/>' +
+    '<path d="M150 303 L150 340 L192 352 M250 303 L250 340 L208 352" stroke="#7a8397" stroke-width="27"/></g>' +
+    '<circle cx="150" cy="340" r="13" fill="#9aa3b5" stroke="' + K + '" stroke-width="3"/><circle cx="250" cy="340" r="13" fill="#9aa3b5" stroke="' + K + '" stroke-width="3"/>' +
+    /* sword, point down */
+    '<g stroke-linejoin="round">' +
+    '<path d="M192 378 L208 378 L208 496 L200 512 L192 496 Z" fill="#c8d0dc" stroke="#444c57" stroke-width="2.5"/>' +
+    '<path d="M200 380 L200 504" stroke="#7d8896" stroke-width="1.5"/>' +
+    '<path d="M208 420 L203 424 L208 428 M192 452 L197 456 L192 460" fill="' + K + '" stroke="' + K + '" stroke-width="1"/>' +
+    '<rect x="195" y="340" width="10" height="32" rx="3" fill="#3a271a" stroke="' + K + '" stroke-width="2"/>' +
+    '<path d="M166 372 L176 366 L224 366 L234 372 L224 380 L176 380 Z" fill="#c9a24a" stroke="' + K + '" stroke-width="2.5"/>' +
+    '<circle cx="200" cy="338" r="7.5" fill="#c9a24a" stroke="' + K + '" stroke-width="2.5"/></g>' +
+    '<circle cx="192" cy="352" r="12" fill="#4a3426" stroke="' + K + '" stroke-width="2.5"/><circle cx="208" cy="352" r="12" fill="#4a3426" stroke="' + K + '" stroke-width="2.5"/>' +
+    '<g stroke-linejoin="round"><circle cx="150" cy="303" r="27" fill="#9aa3b5" stroke="' + K + '" stroke-width="3.5"/><circle cx="250" cy="303" r="27" fill="#9aa3b5" stroke="' + K + '" stroke-width="3.5"/>' +
+    '<path d="M137 289 L146 302 L139 313 M262 284 L254 294 L265 298" stroke="#3a3f4e" stroke-width="2.5" fill="none" stroke-linecap="round"/>' +
+    '<circle cx="138" cy="304" r="3" fill="#c9a24a"/><circle cx="162" cy="304" r="3" fill="#c9a24a"/><circle cx="238" cy="304" r="3" fill="#c9a24a"/><circle cx="262" cy="304" r="3" fill="#c9a24a"/></g>' +
+    /* head */
+    '<ellipse cx="200" cy="172" rx="80" ry="72" fill="#d8b497" stroke="' + K + '" stroke-width="3.5"/>' +
+    '<ellipse cx="168" cy="188" rx="8" ry="9" fill="#2a1d12"/><ellipse cx="232" cy="188" rx="8" ry="9" fill="#2a1d12"/>' +
+    '<ellipse cx="168" cy="188" rx="8" ry="9" fill="none" stroke="#e8c96a" stroke-width="2"/><ellipse cx="232" cy="188" rx="8" ry="9" fill="none" stroke="#e8c96a" stroke-width="2"/>' +
+    '<circle cx="165" cy="185" r="2.5" fill="#fff"/><circle cx="229" cy="185" r="2.5" fill="#fff"/>' +
+    '<path d="M148 176 L184 184 M252 176 L216 184" stroke="' + K + '" stroke-width="5" stroke-linecap="round"/>' +
+    '<path d="M200 192 Q195 204 203 206" stroke="#a37e5c" stroke-width="2.5" fill="none" stroke-linecap="round"/>' +
+    '<path d="M184 222 Q200 217 216 223" stroke="#6b3f33" stroke-width="3.5" fill="none" stroke-linecap="round"/>' +
+    '<path d="M234 166 L252 214 M238 178 L246 175 M241 189 L249 186 M245 201 L253 198" stroke="#a5534a" stroke-width="3" fill="none" stroke-linecap="round"/>' +
+    /* cap */
+    '<g stroke-linejoin="round">' +
+    '<path d="M114 166 L112 214 Q126 224 142 208 L138 170 Z M286 166 L288 214 Q274 224 258 208 L262 170 Z" fill="#7a8397" stroke="' + K + '" stroke-width="3"/>' +
+    '<path d="M116 152 Q108 66 200 62 Q292 66 284 152 Q248 140 200 142 Q152 140 116 152 Z" fill="#7a8397" stroke="' + K + '" stroke-width="3.5"/>' +
+    '<path d="M200 66 L200 140" stroke="#9aa3b5" stroke-width="4" stroke-linecap="round"/>' +
+    '<path d="M112 150 Q200 130 288 150 L286 168 Q200 150 114 168 Z" fill="#4a4458" stroke="' + K + '" stroke-width="3"/>' +
+    '<path d="M236 88 Q250 98 252 114 M164 80 L172 100 L166 118" stroke="#3a3f4e" stroke-width="3" fill="none" stroke-linecap="round"/>' +
+    '<circle cx="140" cy="160" r="3" fill="#c9a24a"/><circle cx="170" cy="154" r="3" fill="#c9a24a"/><circle cx="200" cy="152" r="3" fill="#c9a24a"/><circle cx="230" cy="154" r="3" fill="#c9a24a"/><circle cx="260" cy="160" r="3" fill="#c9a24a"/></g>';
+
+  function make(o) {
+    o = o || {};
+    var stars = o.stars !== false, lit = o.lit === undefined ? 1 : o.lit;
+    var s = '<svg class="wr' + (o.bust ? ' bust' : '') + '" viewBox="' + (o.bust ? '100 40 200 300' : '0 0 400 540') + '" role="img" aria-label="An armoured, battle-worn warrior with stars joined by lines across his body" focusable="false">' +
+      '<g class="wr-body">' + BODY + '</g>';
+    if (stars) {
+      s += '<g class="wr-net">';
+      FREE.forEach(function (f) { var j = J[f[2]]; s += '<line class="wl free on" x1="' + f[0] + '" y1="' + f[1] + '" x2="' + j[0] + '" y2="' + j[1] + '"/>'; });
+      E.forEach(function (e, i) { var a = J[e[0]], b = J[e[1]]; s += '<line class="wl" data-a="' + e[0] + '" data-b="' + e[1] + '" x1="' + a[0] + '" y1="' + a[1] + '" x2="' + b[0] + '" y2="' + b[1] + '"/>'; });
+      Object.keys(J).forEach(function (k, i) { s += '<g class="wn" data-j="' + k + '" style="--d:' + ((i * 0.37) % 3).toFixed(2) + 's"><circle class="wh" cx="' + J[k][0] + '" cy="' + J[k][1] + '" r="9"/><circle class="wc" cx="' + J[k][0] + '" cy="' + J[k][1] + '" r="4"/></g>'; });
+      FREE.forEach(function (f, i) { s += '<g class="wn on free" style="--d:' + ((i * 0.51) % 3).toFixed(2) + 's"><circle class="wh" cx="' + f[0] + '" cy="' + f[1] + '" r="8"/><circle class="wc" cx="' + f[0] + '" cy="' + f[1] + '" r="3.2"/></g>'; });
+      s += '</g>';
+    }
+    s += '</svg>';
+    var d = document.createElement('div'); d.innerHTML = s;
+    var svg = d.firstChild;
+    if (stars) setProgress(svg, lit);
+    return svg;
+  }
+
+  /* p from 0 to 1: how many of the star-lines are lit, head first */
+  function setProgress(svg, p) {
+    var lines = svg.querySelectorAll('.wl:not(.free)');
+    if (!lines.length) return;
+    var n = Math.round(Math.max(0, Math.min(1, p)) * lines.length), on = {}, i;
+    for (i = 0; i < lines.length; i++) lines[ORDER[i]].classList.toggle('on', i < n);
+    for (i = 0; i < n; i++) { var l = lines[ORDER[i]]; on[l.getAttribute('data-a')] = 1; on[l.getAttribute('data-b')] = 1; }
+    if (p > 0) on.head = 1;
+    Array.prototype.forEach.call(svg.querySelectorAll('.wn:not(.free)'), function (g) { g.classList.toggle('on', !!on[g.getAttribute('data-j')]); });
+  }
+
+  MV.warrior = { make: make, setProgress: setProgress, joints: J, edges: E };
+})(window.MV);
+</script>
+<script>
+/* First-visit gate: the warrior speaks, then the screen fades into the map. */
 window.MV = window.MV || {};
 (function (MV) {
   'use strict';
   var KEY = 'mv.gate.seen';
   var LINES = [
-    'Hello, traveller. I am the quiet at the centre of this place.',
-    'Everything here bends toward one thing: a steadier, stronger mind. Come and see.'
+    'Hello, traveller. I have walked a long road to reach this place.',
+    'Everything here bends toward one thing: a steadier, stronger mind. Walk it with me.'
   ];
   var gate, typed = false, busy = false, timers = [];
 
@@ -4435,46 +4569,6 @@ window.MV = window.MV || {};
     later(tick, 900);
   }
 
-  /* jittered triangle mesh, each triangle a full-size layer clipped by polygon */
-  function build(host) {
-    var cols = 8, rows = 6, pts = [], r, c;
-    for (r = 0; r <= rows; r++) { pts[r] = []; for (c = 0; c <= cols; c++) {
-      var x = c / cols * 100, y = r / rows * 100;
-      if (c > 0 && c < cols) x += (Math.random() - 0.5) * 9;
-      if (r > 0 && r < rows) y += (Math.random() - 0.5) * 11;
-      pts[r][c] = [x, y];
-    } }
-    var W = host.clientWidth, H = host.clientHeight;
-    function tri(a, b, d) {
-      /* each shard is only as big as its own triangle (a full-screen layer per shard crashes phones) */
-      var minX = Math.min(a[0], b[0], d[0]), maxX = Math.max(a[0], b[0], d[0]);
-      var minY = Math.min(a[1], b[1], d[1]), maxY = Math.max(a[1], b[1], d[1]);
-      var bw = Math.max(0.01, maxX - minX), bh = Math.max(0.01, maxY - minY);
-      var s = document.createElement('div'); s.className = 'shard';
-      s.style.inset = 'auto';
-      s.style.left = minX.toFixed(2) + '%'; s.style.top = minY.toFixed(2) + '%';
-      s.style.width = bw.toFixed(2) + '%'; s.style.height = bh.toFixed(2) + '%';
-      s.style.backgroundSize = W + 'px ' + H + 'px';
-      s.style.backgroundPosition = (-minX / 100 * W).toFixed(1) + 'px ' + (-minY / 100 * H).toFixed(1) + 'px';
-      s.style.clipPath = s.style.webkitClipPath = 'polygon(' + [a, b, d].map(function (p) { return ((p[0] - minX) / bw * 100).toFixed(2) + '% ' + ((p[1] - minY) / bh * 100).toFixed(2) + '%'; }).join(',') + ')';
-      var cx = (a[0] + b[0] + d[0]) / 3, cy = (a[1] + b[1] + d[1]) / 3;
-      var dx = cx - 50, dy = cy - 38, dist = Math.sqrt(dx * dx + dy * dy) || 1;
-      var k = 1.1 + Math.random() * 0.7;
-      s.style.setProperty('--x', (dx / dist * W * 0.55 * k + (Math.random() - 0.5) * 120).toFixed(0) + 'px');
-      s.style.setProperty('--y', (dy / dist * H * 0.55 * k + 160 + Math.random() * 220).toFixed(0) + 'px');
-      s.style.setProperty('--r', ((Math.random() - 0.5) * 70).toFixed(0) + 'deg');
-      s.style.setProperty('--w', (dist / 70 * 0.9 + Math.random() * 0.5).toFixed(2) + 's');
-      s.style.setProperty('--d', (2.4 + Math.random() * 1.2).toFixed(2) + 's');
-      s.style.setProperty('--a', Math.floor(Math.random() * 360) + 'deg');
-      s.style.setProperty('--g', (0.03 + Math.random() * 0.09).toFixed(3));
-      host.appendChild(s);
-    }
-    for (r = 0; r < rows; r++) for (c = 0; c < cols; c++) {
-      var p00 = pts[r][c], p10 = pts[r][c + 1], p01 = pts[r + 1][c], p11 = pts[r + 1][c + 1];
-      if ((r + c) % 2) { tri(p00, p10, p11); tri(p00, p11, p01); } else { tri(p00, p10, p01); tri(p10, p11, p01); }
-    }
-  }
-
   function finish(then) {
     gate.hidden = true;
     gate.scrollLeft = gate.scrollTop = 0;
@@ -4488,15 +4582,20 @@ window.MV = window.MV || {};
     timers.forEach(clearTimeout);
     document.getElementById('gate-type').textContent = LINES.join(' ');
     var after = function () { if (!startJourney) return; var P = MV.PROGRAM[0]; if (P && P.r) MV.go.openTopic(P.r[0], P.r[1]); else MV.go.view('progress'); };
-    if (reduced()) { gate.style.transition = 'opacity .4s'; gate.style.opacity = 0; later(function () { gate.style.opacity = ''; gate.style.transition = ''; finish(after); }, 450); return; }
-    var host = document.getElementById('gate-shards');
-    build(host);
-    gate.classList.add('shatter');
-    void host.offsetWidth;
-    Array.prototype.forEach.call(host.children, function (s) { s.classList.add('fly'); });
-    /* shards are slow; the map is already visible beneath as they clear */
-    later(function () { finish(after); }, 4300);
-    if (startJourney) later(after, 2300);
+    gate.classList.add('leaving');
+    if (startJourney) later(after, 500);
+    later(function () { finish(); }, reduced() ? 300 : 950);
+  }
+
+  /* the warrior's stars light up one by one, head first */
+  function light() {
+    var host = document.getElementById('gate-fig');
+    if (!host || !MV.warrior) return;
+    host.textContent = '';
+    var svg = MV.warrior.make({ lit: 0 }); host.appendChild(svg);
+    if (reduced()) { MV.warrior.setProgress(svg, 1); return; }
+    var p = 0, t = setInterval(function () { p += 0.05; MV.warrior.setProgress(svg, p); if (p >= 1 || !svg.isConnected) clearInterval(t); }, 110);
+    timers.push(t);
   }
 
   MV.gate = {
@@ -4505,12 +4604,10 @@ window.MV = window.MV || {};
     replay: function () {
       timers.forEach(clearTimeout); timers = [];
       busy = false; typed = false;
-      gate.classList.remove('shatter', 'talked');
-      gate.style.opacity = ''; gate.style.transition = '';
-      document.getElementById('gate-shards').textContent = '';
+      gate.classList.remove('leaving', 'talked');
       document.getElementById('gate-type').textContent = '';
       gate.hidden = false;
-      type();
+      light(); type();
     },
     init: function () {
       gate = document.getElementById('gate');
@@ -4521,7 +4618,7 @@ window.MV = window.MV || {};
       gate.addEventListener('click', function (e) { if (!typed && !busy && !e.target.closest('button')) { typed = true; timers.forEach(clearTimeout); document.getElementById('gate-type').textContent = LINES.join(' '); gate.classList.add('talked'); } });
       if (!force && MV.store.get(KEY, 0)) { gate.hidden = true; return; }
       gate.hidden = false;
-      type();
+      light(); type();
     }
   };
 })(window.MV);
@@ -4639,6 +4736,7 @@ window.MV = window.MV || {};
     MV.sky.init();
     MV.pause.init();
 
+    var hf = document.getElementById('hole-fig'); if (hf && MV.warrior) hf.appendChild(MV.warrior.make({ bust: true, stars: false }));
     var intro = document.getElementById('intro'), holeBtn = document.getElementById('hole');
     function introOpen() { intro.hidden = false; document.getElementById('intro-h').focus({ preventScroll: true }); }
     function introClose() { intro.hidden = true; holeBtn.focus({ preventScroll: true }); }
