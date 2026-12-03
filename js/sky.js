@@ -153,7 +153,7 @@ window.MV = window.MV || {};
     });
 
     var rb = mulberry(77);
-    var tints = ['rgb(245,235,215)', 'rgb(214,222,240)', 'rgb(245,235,215)', 'rgb(187,168,232)', 'rgb(217,197,154)'];
+    var tints = ['rgb(245,235,215)', 'rgb(190,215,245)', 'rgb(245,235,215)', 'rgb(187,168,232)', 'rgb(217,197,154)'];
     var n = Math.max(120, Math.min(360, Math.round(W * H / 4800)));
     bg = [];
     for (var q = 0; q < n; q++) {
@@ -637,7 +637,7 @@ window.MV = window.MV || {};
         conGlow[i] = makeGlow(c.rgb);
       });
       meGlow = makeGlow('217,197,154');
-      SPR = [makeGlow('187,168,232'), makeGlow('187,168,232'), makeGlow('214,222,240'), makeGlow('217,197,154'), makeGlow('117,100,181')];
+      SPR = [makeGlow('187,168,232'), makeGlow('187,168,232'), makeGlow('120,190,230'), makeGlow('217,197,154'), makeGlow('138,98,214')];
 
       CONS.forEach(function (c, i) {
         var b = document.createElement('button');
