@@ -116,6 +116,7 @@ window.MV = window.MV || {};
     holeBtn.addEventListener('click', introOpen);
     document.getElementById('intro-x').addEventListener('click', introClose);
     document.getElementById('intro-go').addEventListener('click', introClose);
+    document.getElementById('intro-replay').addEventListener('click', function () { intro.hidden = true; MV.gate.replay(); });
     intro.addEventListener('click', function (e) { if (e.target === intro) introClose(); });
     MV.go.sync();
     MV.gate.init();

@@ -81,15 +81,25 @@ window.MV = window.MV || {};
   MV.gate = {
     isOpen: function () { return !!gate && !gate.hidden; },
     skip: function () { if (MV.gate.isOpen()) leave(false); },
+    replay: function () {
+      timers.forEach(clearTimeout); timers = [];
+      busy = false; typed = false;
+      gate.classList.remove('shatter', 'talked');
+      gate.style.opacity = ''; gate.style.transition = '';
+      document.getElementById('gate-shards').textContent = '';
+      document.getElementById('gate-type').textContent = '';
+      gate.hidden = false;
+      type();
+    },
     init: function () {
       gate = document.getElementById('gate');
       if (!gate) return;
       var force = /[?&]intro\b/.test(location.search);
-      if (!force && MV.store.get(KEY, 0)) { gate.hidden = true; return; }
-      gate.hidden = false;
       document.getElementById('gate-start').addEventListener('click', function () { leave(true); });
       document.getElementById('gate-explore').addEventListener('click', function () { leave(false); });
       gate.addEventListener('click', function (e) { if (!typed && !busy && !e.target.closest('button')) { typed = true; timers.forEach(clearTimeout); document.getElementById('gate-type').textContent = LINES.join(' '); gate.classList.add('talked'); } });
+      if (!force && MV.store.get(KEY, 0)) { gate.hidden = true; return; }
+      gate.hidden = false;
       type();
     }
   };

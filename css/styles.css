@@ -451,3 +451,4 @@ canvas.grabbing { cursor: grabbing; }
 .gate-alt { min-height: 48px; padding-inline: 22px; }
 @media (max-width: 520px) { .gate-actions .btn { width: 100%; } }
 @media (prefers-reduced-motion: reduce) { .gate-hole, .gate-brand, .gate-voice .caret { animation: none; } .gate-inner, .gate-main { transition: opacity 0.4s; } .gate.shatter .gate-flash { animation: none; } .shard.fly { animation-duration: 0.5s; animation-delay: 0s; } }
+#intro-replay { margin: 10px 0 0 10px; }

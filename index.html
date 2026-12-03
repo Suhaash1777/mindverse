@@ -463,6 +463,7 @@ canvas.grabbing { cursor: grabbing; }
 .gate-alt { min-height: 48px; padding-inline: 22px; }
 @media (max-width: 520px) { .gate-actions .btn { width: 100%; } }
 @media (prefers-reduced-motion: reduce) { .gate-hole, .gate-brand, .gate-voice .caret { animation: none; } .gate-inner, .gate-main { transition: opacity 0.4s; } .gate.shatter .gate-flash { animation: none; } .shard.fly { animation-duration: 0.5s; animation-delay: 0s; } }
+#intro-replay { margin: 10px 0 0 10px; }
 </style>
 
 <main class="stage" id="stage">
@@ -533,6 +534,7 @@ canvas.grabbing { cursor: grabbing; }
       <p>All the information here comes from <a href="https://www.linkedin.com/in/maya-raichoora/" target="_blank" rel="noopener noreferrer">Maya Raichoora</a>'s LinkedIn page, so all credit goes to her.</p>
       <p>I vibe coded this with Claude, just to make a daily way for me to practise mental training. I wanted to be consistent, so I made this.</p>
       <button class="btn solid" id="intro-go" type="button">Begin</button>
+      <button class="btn small" id="intro-replay" type="button">Watch the opening again</button>
     </div>
   </div>
   <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-h" hidden>
@@ -3061,15 +3063,25 @@ window.MV = window.MV || {};
   MV.gate = {
     isOpen: function () { return !!gate && !gate.hidden; },
     skip: function () { if (MV.gate.isOpen()) leave(false); },
+    replay: function () {
+      timers.forEach(clearTimeout); timers = [];
+      busy = false; typed = false;
+      gate.classList.remove('shatter', 'talked');
+      gate.style.opacity = ''; gate.style.transition = '';
+      document.getElementById('gate-shards').textContent = '';
+      document.getElementById('gate-type').textContent = '';
+      gate.hidden = false;
+      type();
+    },
     init: function () {
       gate = document.getElementById('gate');
       if (!gate) return;
       var force = /[?&]intro\b/.test(location.search);
-      if (!force && MV.store.get(KEY, 0)) { gate.hidden = true; return; }
-      gate.hidden = false;
       document.getElementById('gate-start').addEventListener('click', function () { leave(true); });
       document.getElementById('gate-explore').addEventListener('click', function () { leave(false); });
       gate.addEventListener('click', function (e) { if (!typed && !busy && !e.target.closest('button')) { typed = true; timers.forEach(clearTimeout); document.getElementById('gate-type').textContent = LINES.join(' '); gate.classList.add('talked'); } });
+      if (!force && MV.store.get(KEY, 0)) { gate.hidden = true; return; }
+      gate.hidden = false;
       type();
     }
   };
@@ -3194,6 +3206,7 @@ window.MV = window.MV || {};
     holeBtn.addEventListener('click', introOpen);
     document.getElementById('intro-x').addEventListener('click', introClose);
     document.getElementById('intro-go').addEventListener('click', introClose);
+    document.getElementById('intro-replay').addEventListener('click', function () { intro.hidden = true; MV.gate.replay(); });
     intro.addEventListener('click', function (e) { if (e.target === intro) introClose(); });
     MV.go.sync();
     MV.gate.init();
