@@ -43,6 +43,7 @@ window.MV = window.MV || {};
     } else {
       stepBox.appendChild(el('strong', { text: 'You have completed the 30-day programme.' }));
     }
+    w.appendChild(el('blockquote', { class: 'mq' }, [el('p', { text: 'Show me how good it gets.' }), el('cite', { text: 'Maya Raichoora' })]));
     w.appendChild(el('div', { class: 'todaytop' }, [ringWrap, el('div', { class: 'todaymsg' }, [msg, stepBox])]));
 
     var rows = [], nums = {};

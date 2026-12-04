@@ -728,6 +728,10 @@ canvas.grabbing { cursor: grabbing; }
 @media (max-width: 719px) { .pausebtn .pbust { width: 22px; height: 30px; } }
 @keyframes wbreath { 0%, 100% { transform: scale(0.94); } 40% { transform: scale(1.06); } }
 @media (prefers-reduced-motion: reduce) { .pwar { animation: none; } }
+
+.mq { margin: 14px 0; padding: 4px 0 4px 16px; border-left: 2px solid #f1deae; }
+.mq p { margin: 0; font: italic 500 clamp(20px, 3.4vw, 26px)/1.3 var(--font-serif, 'Cormorant Garamond', Georgia, serif); color: #f6e6bb; text-shadow: 0 0 18px rgba(241,222,174,.3); }
+.mq cite { display: block; margin-top: 6px; font: 500 11px/1.3 var(--font-mono, monospace); letter-spacing: .14em; text-transform: uppercase; font-style: normal; color: #b9b0e8; }
 </style>
 
 <main class="stage" id="stage">
@@ -820,6 +824,7 @@ canvas.grabbing { cursor: grabbing; }
           <p class="p-eyebrow"><span>Where it comes from</span></p>
           <h2 tabindex="-1">The inspiration, and why I made this</h2>
           <p><a href="https://www.linkedin.com/in/maya-raichoora/" target="_blank" rel="noopener noreferrer">Maya Raichoora</a> has been a big inspiration for this. She is building a mental fitness community and doing something amazing, so go and check her out.</p>
+          <blockquote class="mq"><p>Show me how good it gets.</p><cite>Maya Raichoora</cite></blockquote>
           <p>I watched her videos on LinkedIn and took notes, which helped me make this. Claude then helped me turn those notes into these lessons and fill in some extra detail.</p>
           <p>I vibe coded this with Claude, just to make a daily way for me to practise mental training. I wanted to be consistent, so I made this.</p>
           <button class="btn small" id="intro-replay" type="button">Watch the opening again</button>
@@ -2762,6 +2767,7 @@ window.MV = window.MV || {};
     } else {
       stepBox.appendChild(el('strong', { text: 'You have completed the 30-day programme.' }));
     }
+    w.appendChild(el('blockquote', { class: 'mq' }, [el('p', { text: 'Show me how good it gets.' }), el('cite', { text: 'Maya Raichoora' })]));
     w.appendChild(el('div', { class: 'todaytop' }, [ringWrap, el('div', { class: 'todaymsg' }, [msg, stepBox])]));
 
     var rows = [], nums = {};
