@@ -358,8 +358,8 @@ canvas.grabbing { cursor: grabbing; }
 .pausebtn { position: absolute; z-index: 7; right: calc(var(--pw) + 24px); bottom: 24px; display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 20px 0 16px; border-radius: 999px; border: 1px solid rgba(241, 222, 174, 0.6); background: radial-gradient(120% 140% at 30% 20%, rgba(241, 222, 174, 0.22), transparent 70%), var(--glass); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: var(--gold); cursor: pointer; font: 500 12px/1 var(--font-mono); letter-spacing: 0.16em; text-transform: uppercase; box-shadow: 0 0 22px rgba(241, 222, 174, 0.28); animation: pglow 6s ease-in-out infinite alternate; transition: right 0.55s cubic-bezier(0.22, 0.8, 0.2, 1); -webkit-tap-highlight-color: transparent; }
 .pausebtn:hover { color: #fff; box-shadow: 0 0 30px rgba(241, 222, 174, 0.5); }
 .pausebtn:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
-.pi { display: flex; gap: 4px; }
-.pi i { width: 3.5px; height: 15px; border-radius: 2px; background: currentColor; }
+.pbust { display: block; width: 24px; height: 32px; flex: none; }
+.pbust .wr { width: 100%; height: 100%; display: block; }
 @keyframes pglow { from { box-shadow: 0 0 14px rgba(241, 222, 174, 0.2); } to { box-shadow: 0 0 30px rgba(241, 222, 174, 0.45); } }
 .pausenow { margin-top: 14px; }
 .pause[hidden] { display: none; }
@@ -707,3 +707,12 @@ canvas.grabbing { cursor: grabbing; }
 @keyframes nova { from { transform: scale(0.65); opacity: 0.5; } to { transform: scale(1.2); opacity: 1; } }
 @keyframes shock { 0% { transform: scale(0.1); opacity: 0; } 10% { opacity: 0.9; } 100% { transform: scale(1.05); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .intro-card::before, .intro-card::after, .inav::before, .inav::after, .intro-card .icards::before, .intro-card .icards::after { animation: none; } }
+
+.wname { margin: 2px 0 8px; font: 500 10px/1.2 var(--font-mono); letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); opacity: 0.85; text-align: center; }
+.pwar { width: 128px; height: 173px; margin: 8px 0 0; transform-origin: 50% 100%; animation: wbreath 10s ease-in-out infinite; }
+.pwar.small { width: 84px; height: 113px; animation: none; }
+.pwar .wr { width: 100%; height: 100%; display: block; }
+@media (max-height: 640px) { .pwar { width: 96px; height: 130px; } }
+@media (max-width: 719px) { .pausebtn .pbust { width: 22px; height: 30px; } }
+@keyframes wbreath { 0%, 100% { transform: scale(0.94); } 40% { transform: scale(1.06); } }
+@media (prefers-reduced-motion: reduce) { .pwar { animation: none; } }

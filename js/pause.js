@@ -74,7 +74,8 @@ window.MV = window.MV || {};
     if (state.step === 0) {
       h.textContent = 'Stop.';
       body.appendChild(el('p', { class: 'pp', text: 'Whatever just happened, you do not have to react yet.' }));
-      body.appendChild(el('div', { class: 'porb', 'aria-hidden': 'true' }));
+      body.appendChild(el('div', { class: 'pwar', 'aria-hidden': 'true' }, [MV.warrior.make({})]));
+      body.appendChild(el('p', { class: 'wname', text: 'The Ancient Warrior' }));
       var cue = el('p', { class: 'pcue', 'aria-live': 'polite', text: 'Breathe in' });
       var count = el('p', { class: 'pcount', text: 'Breath 1 of 3' });
       body.appendChild(cue);
@@ -99,6 +100,8 @@ window.MV = window.MV || {};
     } else {
       h.textContent = 'You paused.';
       if (!state.logged) { D.addPause(state.feel, state.resp, state.ctl); state.logged = true; MV.toast('Pause logged. That is the skill.'); }
+      body.appendChild(el('div', { class: 'pwar small', 'aria-hidden': 'true' }, [MV.warrior.make({})]));
+      body.appendChild(el('p', { class: 'pbub show', text: 'Well done. You used the space between feeling and acting.' }));
       body.appendChild(el('p', { class: 'pp', text: 'Between what happens and what you do, there is a space. You just used it.' }));
       var bits = [];
       if (state.feel) bits.push('Feeling: ' + state.feel);

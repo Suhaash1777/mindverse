@@ -109,6 +109,7 @@ window.MV = window.MV || {};
     MV.views.init();
     MV.sky.init();
     MV.pause.init();
+    var pb = document.getElementById('pbust'); if (pb && MV.warrior) pb.appendChild(MV.warrior.make({ bust: true }));
 
     var intro = document.getElementById('intro'), holeBtn = document.getElementById('hole');
     var cards = Array.prototype.slice.call(document.querySelectorAll('#icards .icard')), idots = document.getElementById('idots'), ci = 0;

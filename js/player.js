@@ -18,6 +18,7 @@ window.MV = window.MV || {};
 
     var fig = el('div', { class: 'pfig', 'aria-hidden': 'true' }), svg = MV.warrior.make({ color: opts.color });
     fig.appendChild(svg);
+    var nm = el('p', { class: 'wname', text: 'The Ancient Warrior' });
     var bub = el('p', { class: 'pbub', 'aria-hidden': 'true' });
     var line = el('p', { class: 'pline', 'aria-live': 'polite', text: 'Find a comfortable position. Press play when you are ready.' });
     var dots = el('div', { class: 'pdots', 'aria-hidden': 'true' });
@@ -25,7 +26,7 @@ window.MV = window.MV || {};
     var bBack = el('button', { type: 'button', class: 'pbtn', 'aria-label': 'Previous line', text: 'Back' });
     var bPlay = el('button', { type: 'button', class: 'pbtn main', text: 'Begin' });
     var bNext = el('button', { type: 'button', class: 'pbtn', 'aria-label': 'Next line', text: 'Next' });
-    var root = el('div', { class: 'player' }, [fig, bub, line, dots, el('div', { class: 'pctl' }, [bBack, bPlay, bNext])]);
+    var root = el('div', { class: 'player' }, [fig, nm, bub, line, dots, el('div', { class: 'pctl' }, [bBack, bPlay, bNext])]);
 
     function paint() {
       var kids = dots.children;

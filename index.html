@@ -370,8 +370,8 @@ canvas.grabbing { cursor: grabbing; }
 .pausebtn { position: absolute; z-index: 7; right: calc(var(--pw) + 24px); bottom: 24px; display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 20px 0 16px; border-radius: 999px; border: 1px solid rgba(241, 222, 174, 0.6); background: radial-gradient(120% 140% at 30% 20%, rgba(241, 222, 174, 0.22), transparent 70%), var(--glass); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: var(--gold); cursor: pointer; font: 500 12px/1 var(--font-mono); letter-spacing: 0.16em; text-transform: uppercase; box-shadow: 0 0 22px rgba(241, 222, 174, 0.28); animation: pglow 6s ease-in-out infinite alternate; transition: right 0.55s cubic-bezier(0.22, 0.8, 0.2, 1); -webkit-tap-highlight-color: transparent; }
 .pausebtn:hover { color: #fff; box-shadow: 0 0 30px rgba(241, 222, 174, 0.5); }
 .pausebtn:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
-.pi { display: flex; gap: 4px; }
-.pi i { width: 3.5px; height: 15px; border-radius: 2px; background: currentColor; }
+.pbust { display: block; width: 24px; height: 32px; flex: none; }
+.pbust .wr { width: 100%; height: 100%; display: block; }
 @keyframes pglow { from { box-shadow: 0 0 14px rgba(241, 222, 174, 0.2); } to { box-shadow: 0 0 30px rgba(241, 222, 174, 0.45); } }
 .pausenow { margin-top: 14px; }
 .pause[hidden] { display: none; }
@@ -719,6 +719,15 @@ canvas.grabbing { cursor: grabbing; }
 @keyframes nova { from { transform: scale(0.65); opacity: 0.5; } to { transform: scale(1.2); opacity: 1; } }
 @keyframes shock { 0% { transform: scale(0.1); opacity: 0; } 10% { opacity: 0.9; } 100% { transform: scale(1.05); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .intro-card::before, .intro-card::after, .inav::before, .inav::after, .intro-card .icards::before, .intro-card .icards::after { animation: none; } }
+
+.wname { margin: 2px 0 8px; font: 500 10px/1.2 var(--font-mono); letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); opacity: 0.85; text-align: center; }
+.pwar { width: 128px; height: 173px; margin: 8px 0 0; transform-origin: 50% 100%; animation: wbreath 10s ease-in-out infinite; }
+.pwar.small { width: 84px; height: 113px; animation: none; }
+.pwar .wr { width: 100%; height: 100%; display: block; }
+@media (max-height: 640px) { .pwar { width: 96px; height: 130px; } }
+@media (max-width: 719px) { .pausebtn .pbust { width: 22px; height: 30px; } }
+@keyframes wbreath { 0%, 100% { transform: scale(0.94); } 40% { transform: scale(1.06); } }
+@media (prefers-reduced-motion: reduce) { .pwar { animation: none; } }
 </style>
 
 <main class="stage" id="stage">
@@ -778,7 +787,7 @@ canvas.grabbing { cursor: grabbing; }
   </aside>
 
   <nav class="nav" id="nav" aria-label="Sections"></nav>
-  <button class="pausebtn" id="pausebtn" type="button" aria-label="Take a pause" title="Take a pause (P)"><span class="pi" aria-hidden="true"><i></i><i></i></span><span class="pl">Pause</span></button>
+  <button class="pausebtn" id="pausebtn" type="button" aria-label="Take a pause" title="Take a pause (P)"><span class="pbust" id="pbust" aria-hidden="true"></span><span class="pl">Pause</span></button>
   <div class="pause" id="pause" role="dialog" aria-modal="true" aria-label="The pause" hidden></div>
   <div class="intro" id="intro" role="dialog" aria-modal="true" aria-labelledby="intro-h" hidden>
     <div class="intro-card">
@@ -805,7 +814,7 @@ canvas.grabbing { cursor: grabbing; }
         <section class="icard" aria-label="Card 4 of 5">
           <p class="p-eyebrow"><span>Daily practice</span></p>
           <h2 tabindex="-1">What to do each day</h2>
-          <p><strong>Today</strong> gives you a short routine. <strong>Studio</strong> has guided visualisations with the warrior. <strong>Pause</strong> is for when you need to slow down. <strong>Journal</strong> and <strong>Progress</strong> keep track of how you are doing across the 30 days.</p>
+          <p><strong>Today</strong> gives you a short routine. <strong>Studio</strong> has guided visualisations with the Ancient Warrior. <strong>Pause</strong> is for when you need to slow down. <strong>Journal</strong> and <strong>Progress</strong> keep track of how you are doing across the 30 days.</p>
         </section>
         <section class="icard" aria-label="Card 5 of 5">
           <p class="p-eyebrow"><span>Where it comes from</span></p>
@@ -1693,6 +1702,7 @@ window.MV = window.MV || {};
 
     var fig = el('div', { class: 'pfig', 'aria-hidden': 'true' }), svg = MV.warrior.make({ color: opts.color });
     fig.appendChild(svg);
+    var nm = el('p', { class: 'wname', text: 'The Ancient Warrior' });
     var bub = el('p', { class: 'pbub', 'aria-hidden': 'true' });
     var line = el('p', { class: 'pline', 'aria-live': 'polite', text: 'Find a comfortable position. Press play when you are ready.' });
     var dots = el('div', { class: 'pdots', 'aria-hidden': 'true' });
@@ -1700,7 +1710,7 @@ window.MV = window.MV || {};
     var bBack = el('button', { type: 'button', class: 'pbtn', 'aria-label': 'Previous line', text: 'Back' });
     var bPlay = el('button', { type: 'button', class: 'pbtn main', text: 'Begin' });
     var bNext = el('button', { type: 'button', class: 'pbtn', 'aria-label': 'Next line', text: 'Next' });
-    var root = el('div', { class: 'player' }, [fig, bub, line, dots, el('div', { class: 'pctl' }, [bBack, bPlay, bNext])]);
+    var root = el('div', { class: 'player' }, [fig, nm, bub, line, dots, el('div', { class: 'pctl' }, [bBack, bPlay, bNext])]);
 
     function paint() {
       var kids = dots.children;
@@ -3193,7 +3203,8 @@ window.MV = window.MV || {};
     if (state.step === 0) {
       h.textContent = 'Stop.';
       body.appendChild(el('p', { class: 'pp', text: 'Whatever just happened, you do not have to react yet.' }));
-      body.appendChild(el('div', { class: 'porb', 'aria-hidden': 'true' }));
+      body.appendChild(el('div', { class: 'pwar', 'aria-hidden': 'true' }, [MV.warrior.make({})]));
+      body.appendChild(el('p', { class: 'wname', text: 'The Ancient Warrior' }));
       var cue = el('p', { class: 'pcue', 'aria-live': 'polite', text: 'Breathe in' });
       var count = el('p', { class: 'pcount', text: 'Breath 1 of 3' });
       body.appendChild(cue);
@@ -3218,6 +3229,8 @@ window.MV = window.MV || {};
     } else {
       h.textContent = 'You paused.';
       if (!state.logged) { D.addPause(state.feel, state.resp, state.ctl); state.logged = true; MV.toast('Pause logged. That is the skill.'); }
+      body.appendChild(el('div', { class: 'pwar small', 'aria-hidden': 'true' }, [MV.warrior.make({})]));
+      body.appendChild(el('p', { class: 'pbub show', text: 'Well done. You used the space between feeling and acting.' }));
       body.appendChild(el('p', { class: 'pp', text: 'Between what happens and what you do, there is a space. You just used it.' }));
       var bits = [];
       if (state.feel) bits.push('Feeling: ' + state.feel);
@@ -4127,7 +4140,7 @@ window.MV = window.MV || {};
     { id: 'f-sky-raf', mod: 'sky', lines: ['function frame(ts) {', '  draw();', '  requestAnimationFrame(___);', '}'], ans: ['frame'], hint: 'The function calls itself by name.', why: 'Passing the function back to requestAnimationFrame schedules the next frame. That self-scheduling is the loop.' },
     { id: 'f-sky-exp', mod: 'sky', lines: ['var a = 1 - Math.___(-dt * 5.5);'], ans: ['exp'], hint: 'e to the power of something.', why: 'This formula gives a smoothing amount that stays the same on slow and fast screens, because it uses the time since the last frame.' },
     { id: 'f-sky-lerp', mod: 'sky', lines: ['cam.k += (camT.k - cam.k) * ___;'], ans: ['a'], hint: 'The smoothing amount from the line above.', why: 'Each frame the camera moves a fraction (a) of the remaining distance. It slows as it gets close, which feels smooth.' },
-    { id: 'f-gate-clip', mod: 'gate', lines: ["host.___ = '';", 'host.appendChild(svg);'], ans: ['textContent'], hint: 'It sets or clears the text inside an element.', why: 'Setting textContent to an empty string removes everything inside, so the old warrior is cleared before the new one is added.' },
+    { id: 'f-gate-clip', mod: 'gate', lines: ["host.___ = '';", 'host.appendChild(svg);'], ans: ['textContent'], hint: 'It sets or clears the text inside an element.', why: 'Setting textContent to an empty string removes everything inside, so the old Ancient Warrior is cleared before the new one is added.' },
     { id: 'f-gate-add', mod: 'gate', lines: ["gate.classList.___('leaving');"], ans: ['add'], hint: 'The opposite of remove.', why: 'Adding the class "leaving" is the trigger. The CSS transition on .gate then fades the screen out.' },
     { id: 'f-views-r', mod: 'views', lines: ['var R = { today: renderToday, code: renderCode };', 'open: function (name) {', '  R[___](wrap);', '}'], ans: ['name'], hint: 'The parameter of open().', why: 'R[name] looks up the right builder function and the (wrap) calls it. That is the whole router.' },
     { id: 'f-app-esc', mod: 'app', lines: ["window.addEventListener('keydown', function (e) {", "  if (e.key === '___') MV.go.closePanel();", '});'], ans: ['Escape'], hint: 'The key on the top-left of the keyboard.', why: 'e.key gives the key name as text. "Escape" is how the browser names the Esc key.' },
@@ -4489,7 +4502,7 @@ window.MV = window.MV || {};
 })(window.MV);
 </script>
 <script>
-/* The warrior: one simple SVG figure, with stars joined by lines (a constellation) over his body. */
+/* The Ancient Warrior: one simple SVG figure in full space armour. */
 window.MV = window.MV || {};
 (function (MV) {
   'use strict';
@@ -4596,7 +4609,7 @@ window.MV = window.MV || {};
   function make(o) {
     o = o || {};
     var stars = false, lit = o.lit === undefined ? 1 : o.lit;
-    var s = '<svg class="wr' + (o.bust ? ' bust' : '') + '" viewBox="' + (o.bust ? '100 40 200 300' : '0 0 400 540') + '" role="img" aria-label="A warrior in full space armour" focusable="false">' +
+    var s = '<svg class="wr' + (o.bust ? ' bust' : '') + '" viewBox="' + (o.bust ? '100 40 200 300' : '0 0 400 540') + '" role="img" aria-label="The Ancient Warrior" focusable="false">' +
       '<g class="wr-body">' + body(o.color) + '</g>';
     if (stars) {
       s += '<g class="wr-net">';
@@ -4811,6 +4824,7 @@ window.MV = window.MV || {};
     MV.views.init();
     MV.sky.init();
     MV.pause.init();
+    var pb = document.getElementById('pbust'); if (pb && MV.warrior) pb.appendChild(MV.warrior.make({ bust: true }));
 
     var intro = document.getElementById('intro'), holeBtn = document.getElementById('hole');
     var cards = Array.prototype.slice.call(document.querySelectorAll('#icards .icard')), idots = document.getElementById('idots'), ci = 0;

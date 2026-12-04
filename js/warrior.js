@@ -1,4 +1,4 @@
-/* The warrior: one simple SVG figure, with stars joined by lines (a constellation) over his body. */
+/* The Ancient Warrior: one simple SVG figure in full space armour. */
 window.MV = window.MV || {};
 (function (MV) {
   'use strict';
@@ -105,7 +105,7 @@ window.MV = window.MV || {};
   function make(o) {
     o = o || {};
     var stars = false, lit = o.lit === undefined ? 1 : o.lit;
-    var s = '<svg class="wr' + (o.bust ? ' bust' : '') + '" viewBox="' + (o.bust ? '100 40 200 300' : '0 0 400 540') + '" role="img" aria-label="A warrior in full space armour" focusable="false">' +
+    var s = '<svg class="wr' + (o.bust ? ' bust' : '') + '" viewBox="' + (o.bust ? '100 40 200 300' : '0 0 400 540') + '" role="img" aria-label="The Ancient Warrior" focusable="false">' +
       '<g class="wr-body">' + body(o.color) + '</g>';
     if (stars) {
       s += '<g class="wr-net">';
