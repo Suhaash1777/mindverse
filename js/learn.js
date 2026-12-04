@@ -762,8 +762,7 @@ window.MV = window.MV || {};
     w.appendChild(el('h3', { class: 'psub', text: 'How much code is it?' }));
     var lcTotal = el('p', { class: 'lc-total' }), lcList = el('ul', { class: 'lc-list' });
     w.appendChild(lcTotal); w.appendChild(lcList);
-    w.appendChild(el('p', { class: 'fine', text: 'Counted line by line, including blank lines and comments. Plain HTML, CSS and JavaScript, with no frameworks or libraries. Built with Claude.' }));
-    var LC = [['mindverse.html', 142], ['css/styles.css', 728], ['js/util.js', 96], ['js/content.js', 436], ['js/extras.js', 115], ['js/state.js', 176], ['js/player.js', 90], ['js/sky.js', 692], ['js/panel.js', 247], ['js/views.js', 409], ['js/pause.js', 153], ['js/learn.js', 841], ['js/practice.js', 395], ['js/warrior.js', 137], ['js/gate.js', 70], ['js/app.js', 161]];
+    var LC = [['mindverse.html', 142], ['css/styles.css', 728], ['js/util.js', 96], ['js/content.js', 436], ['js/extras.js', 115], ['js/state.js', 176], ['js/player.js', 90], ['js/sky.js', 692], ['js/panel.js', 247], ['js/views.js', 409], ['js/pause.js', 153], ['js/learn.js', 840], ['js/practice.js', 395], ['js/warrior.js', 137], ['js/gate.js', 70], ['js/app.js', 161]];
     function paintLC(rows) {
       var t = 0; lcList.textContent = '';
       rows.forEach(function (r) { t += r[1]; lcList.appendChild(el('li', {}, [el('span', { text: r[0] }), el('b', { text: String(r[1]) })])); });
