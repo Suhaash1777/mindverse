@@ -680,3 +680,26 @@ canvas.grabbing { cursor: grabbing; }
 .ipl.p4 { --a: #ffd2e6; --b: #d8628f; --c: #4a1650; }
 .ipl.p5 { --a: #e6dcff; --b: #8a6fe0; --c: #2c1a63; }
 @media (prefers-reduced-motion: reduce) { .ipl, .ipl-body::after { animation: none; } }
+
+/* ---------- galaxy behind the intro cards ---------- */
+.intro-card { overflow-x: hidden; isolation: isolate; }
+.intro-card::before { content: ""; position: absolute; z-index: -2; left: 50%; top: 38%; width: 150%; aspect-ratio: 1; margin: -75% 0 0 -75%; border-radius: 50%; pointer-events: none;
+  background:
+    radial-gradient(circle, rgba(255, 240, 200, 0.32) 0, rgba(255, 220, 160, 0) 8%),
+    conic-gradient(from 0deg, rgba(125, 105, 220, 0) 0deg, rgba(125, 105, 220, 0.34) 40deg, rgba(214, 140, 190, 0.28) 90deg, rgba(125, 105, 220, 0) 140deg, rgba(80, 160, 230, 0) 180deg, rgba(80, 160, 230, 0.3) 230deg, rgba(241, 222, 174, 0.22) 280deg, rgba(80, 160, 230, 0) 330deg);
+  -webkit-mask: radial-gradient(circle, #000 4%, transparent 62%); mask: radial-gradient(circle, #000 4%, transparent 62%);
+  animation: galspin 140s linear infinite; }
+.intro-card::after { content: ""; position: absolute; z-index: -1; inset: 0; border-radius: inherit; pointer-events: none;
+  background:
+    radial-gradient(1.5px 1.5px at 12% 18%, #fff, transparent), radial-gradient(1px 1px at 28% 62%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 44% 12%, #ffe9b8, transparent), radial-gradient(1px 1px at 63% 78%, #fff, transparent),
+    radial-gradient(2px 2px at 82% 22%, #fff, transparent), radial-gradient(1px 1px at 91% 58%, #cfe0ff, transparent),
+    radial-gradient(1.5px 1.5px at 7% 84%, #ffe9b8, transparent), radial-gradient(1px 1px at 52% 44%, #fff, transparent),
+    radial-gradient(1px 1px at 72% 8%, #fff, transparent), radial-gradient(1.5px 1.5px at 36% 90%, #cfe0ff, transparent),
+    radial-gradient(1px 1px at 95% 92%, #fff, transparent), radial-gradient(1px 1px at 20% 40%, #fff, transparent);
+  animation: galtw 4.5s ease-in-out infinite alternate; }
+.intro-card .icards, .intro-card .inav { position: relative; z-index: 1; }
+.intro-card .close { z-index: 2; }
+@keyframes galspin { to { transform: rotate(360deg); } }
+@keyframes galtw { from { opacity: 0.45; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .intro-card::before, .intro-card::after { animation: none; } }
