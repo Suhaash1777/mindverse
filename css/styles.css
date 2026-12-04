@@ -681,22 +681,29 @@ canvas.grabbing { cursor: grabbing; }
 .ipl.p5 { --a: #e6dcff; --b: #8a6fe0; --c: #2c1a63; }
 @media (prefers-reduced-motion: reduce) { .ipl, .ipl-body::after { animation: none; } }
 
-/* ---------- exploding stars in the corners of the intro cards ---------- */
-.intro-card { overflow-x: hidden; isolation: isolate; box-shadow: 0 0 0 1px rgba(255, 200, 140, 0.3), 0 0 36px rgba(255, 150, 90, 0.35), 0 0 80px rgba(214, 100, 160, 0.2); }
-.intro-card::before { content: ""; position: absolute; z-index: -3; left: 22px; top: 22px; width: 170px; height: 170px; margin: -85px 0 0 -85px; border-radius: 50%; pointer-events: none;
+/* ---------- four exploding stars, one per corner, coloured to match each card's planet ---------- */
+.intro-card { --sa: #f6dc94; --sb: #e8a23c; overflow-x: hidden; isolation: isolate; box-shadow: 0 0 0 1px color-mix(in srgb, var(--sb) 45%, transparent), 0 0 36px color-mix(in srgb, var(--sb) 40%, transparent), 0 0 80px color-mix(in srgb, var(--sb) 20%, transparent); transition: box-shadow 0.6s; }
+.intro-card[data-p="2"] { --sa: #bfd2ff; --sb: #6a82f0; }
+.intro-card[data-p="3"] { --sa: #b6f5e6; --sb: #2fc4aa; }
+.intro-card[data-p="4"] { --sa: #ffd2e6; --sb: #e8709f; }
+.intro-card[data-p="5"] { --sa: #e6dcff; --sb: #9a7cf0; }
+.intro-card::before, .intro-card::after, .inav::before, .inav::after { content: ""; position: absolute; width: 150px; height: 150px; margin: -75px 0 0 -75px; border-radius: 50%; pointer-events: none;
   background:
-    radial-gradient(circle, #fff 0, rgba(255, 246, 215, 1) 4%, rgba(255, 190, 110, 0.75) 11%, rgba(255, 110, 90, 0.28) 26%, transparent 46%),
-    repeating-conic-gradient(from 0deg, rgba(255, 225, 170, 0.45) 0deg 1.5deg, transparent 1.5deg 30deg);
+    radial-gradient(circle, #fff 0, var(--sa) 5%, color-mix(in srgb, var(--sb) 75%, transparent) 12%, color-mix(in srgb, var(--sb) 25%, transparent) 28%, transparent 48%),
+    repeating-conic-gradient(from 0deg, color-mix(in srgb, var(--sa) 45%, transparent) 0deg 1.5deg, transparent 1.5deg 30deg);
   -webkit-mask: radial-gradient(circle, #000 0, #000 6%, transparent 50%); mask: radial-gradient(circle, #000 0, #000 6%, transparent 50%);
   animation: nova 2.2s ease-in-out infinite alternate; }
-.intro-card::after { content: ""; position: absolute; z-index: -2; left: 22px; top: 22px; width: 260px; height: 260px; margin: -130px 0 0 -130px; border-radius: 50%; pointer-events: none;
-  background: radial-gradient(circle, transparent 40%, rgba(255, 200, 130, 0.85) 43%, rgba(255, 110, 140, 0.4) 47%, transparent 53%);
-  animation: shock 3s ease-out infinite; }
-.intro-card .icards::before { content: ""; position: absolute; z-index: -1; right: -22px; bottom: -112px; width: 200px; height: 200px; border-radius: 50%; pointer-events: none;
-  background: radial-gradient(circle, #fff 0, rgba(210, 225, 255, 0.95) 5%, rgba(140, 170, 255, 0.55) 14%, rgba(160, 110, 255, 0.2) 30%, transparent 50%);
-  animation: nova 2.2s ease-in-out 1.1s infinite alternate; }
+.intro-card::before { z-index: -3; left: 20px; top: 20px; }
+.intro-card::after { z-index: -3; left: calc(100% - 20px); top: 20px; animation-delay: 0.55s; }
+.inav::before { z-index: -1; left: -10px; top: calc(100% + 8px); animation-delay: 1.1s; }
+.inav::after { z-index: -1; left: calc(100% + 10px); top: calc(100% + 8px); animation-delay: 1.65s; }
+.intro-card .icards::before, .intro-card .icards::after { content: ""; position: absolute; z-index: -1; width: 240px; height: 240px; margin: -120px 0 0 -120px; border-radius: 50%; pointer-events: none; top: 0; left: 0;
+  background: radial-gradient(circle, transparent 40%, color-mix(in srgb, var(--sa) 80%, transparent) 43%, color-mix(in srgb, var(--sb) 40%, transparent) 47%, transparent 53%);
+  animation: shock 3.2s ease-out infinite; }
+.intro-card .icards::after { left: 100%; animation-delay: 1.6s; }
 .intro-card .icards, .intro-card .inav { position: relative; z-index: 1; }
+.inav { overflow: visible; }
 .intro-card .close { z-index: 2; }
-@keyframes nova { from { transform: scale(0.65); opacity: 0.5; } to { transform: scale(1.25); opacity: 1; } }
-@keyframes shock { 0% { transform: scale(0.1); opacity: 0; } 10% { opacity: 1; } 100% { transform: scale(1.1); opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .intro-card::before, .intro-card::after, .intro-card .icards::before { animation: none; } }
+@keyframes nova { from { transform: scale(0.65); opacity: 0.5; } to { transform: scale(1.2); opacity: 1; } }
+@keyframes shock { 0% { transform: scale(0.1); opacity: 0; } 10% { opacity: 0.9; } 100% { transform: scale(1.05); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .intro-card::before, .intro-card::after, .inav::before, .inav::after, .intro-card .icards::before, .intro-card .icards::after { animation: none; } }

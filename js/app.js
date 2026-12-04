@@ -120,6 +120,7 @@ window.MV = window.MV || {};
     });
     function showCard(n) {
       ci = Math.max(0, Math.min(cards.length - 1, n));
+      var shell = intro.querySelector('.intro-card'); if (shell) shell.setAttribute('data-p', ci + 1);
       cards.forEach(function (c, k) { c.classList.toggle('on', k === ci); c.classList.toggle('out', k < ci); });
       Array.prototype.forEach.call(idots.children, function (d, k) { d.classList.toggle('on', k === ci); });
       bBack.disabled = ci === 0;
