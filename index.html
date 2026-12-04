@@ -674,6 +674,24 @@ canvas.grabbing { cursor: grabbing; }
 .idots i { width: 7px; height: 7px; border-radius: 50%; background: rgba(200, 185, 245, 0.28); transition: background 0.3s, transform 0.3s; }
 .idots i.on { background: var(--gold); transform: scale(1.3); }
 @media (prefers-reduced-motion: reduce) { .icard, .icard.on { transition: none; } }
+
+/* ---------- shiny planets on the intro cards ---------- */
+.ipl { --a: #f6dc94; --b: #c98a3c; --c: #5a2f55; position: relative; width: 120px; height: 84px; margin: 0 auto 10px; display: block; animation: float 7s ease-in-out infinite alternate; }
+.ipl i { position: absolute; display: block; }
+.ipl-body { left: 50%; top: 50%; width: 70px; height: 70px; margin: -35px 0 0 -35px; border-radius: 50%; overflow: hidden; background: radial-gradient(circle at 32% 28%, var(--a), var(--b) 52%, var(--c) 100%); box-shadow: inset -9px -11px 20px rgba(0, 0, 10, 0.5), 0 0 26px color-mix(in srgb, var(--b) 45%, transparent); }
+.ipl-body::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: repeating-linear-gradient(172deg, transparent 0 9px, rgba(255, 255, 255, 0.1) 9px 13px, transparent 13px 22px); }
+.ipl-body::after { content: ""; position: absolute; top: -20%; left: -70%; width: 40%; height: 140%; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent); transform: rotate(18deg); animation: glint 5.5s ease-in-out infinite; }
+.icard:not(.on) .ipl-body::after { animation: none; }
+@keyframes glint { 0%, 55% { left: -70%; } 85%, 100% { left: 170%; } }
+.ipl-ring { left: 50%; top: 50%; width: 116px; height: 28px; margin: -14px 0 0 -58px; border-radius: 50%; border: 3px solid color-mix(in srgb, var(--a) 70%, transparent); transform: rotate(-16deg); opacity: 0; }
+.ipl-moon { right: 12px; top: 8px; width: 12px; height: 12px; border-radius: 50%; background: radial-gradient(circle at 32% 28%, #fff, #bdb6e8 60%, #6a63a8); box-shadow: 0 0 10px rgba(220, 215, 255, 0.5); opacity: 0; }
+.ipl.p1 .ipl-ring, .ipl.p3 .ipl-ring { opacity: 1; }
+.ipl.p2 .ipl-moon, .ipl.p5 .ipl-moon, .ipl.p4 .ipl-moon { opacity: 1; }
+.ipl.p2 { --a: #bfd2ff; --b: #5a6fe0; --c: #1d1b63; }
+.ipl.p3 { --a: #b6f5e6; --b: #2fae9c; --c: #0e3a47; }
+.ipl.p4 { --a: #ffd2e6; --b: #d8628f; --c: #4a1650; }
+.ipl.p5 { --a: #e6dcff; --b: #8a6fe0; --c: #2c1a63; }
+@media (prefers-reduced-motion: reduce) { .ipl, .ipl-body::after { animation: none; } }
 </style>
 
 <main class="stage" id="stage">
@@ -4769,7 +4787,11 @@ window.MV = window.MV || {};
     var intro = document.getElementById('intro'), holeBtn = document.getElementById('hole');
     var cards = Array.prototype.slice.call(document.querySelectorAll('#icards .icard')), idots = document.getElementById('idots'), ci = 0;
     var bBack = document.getElementById('intro-back'), bNext = document.getElementById('intro-next');
-    cards.forEach(function () { idots.appendChild(document.createElement('i')); });
+    cards.forEach(function (c, k) {
+      idots.appendChild(document.createElement('i'));
+      var pl = el('div', { class: 'ipl p' + (k + 1), 'aria-hidden': 'true' }, [el('i', { class: 'ipl-ring' }), el('i', { class: 'ipl-body' }), el('i', { class: 'ipl-moon' })]);
+      c.insertBefore(pl, c.firstChild);
+    });
     function showCard(n) {
       ci = Math.max(0, Math.min(cards.length - 1, n));
       cards.forEach(function (c, k) { c.classList.toggle('on', k === ci); c.classList.toggle('out', k < ci); });

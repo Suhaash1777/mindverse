@@ -113,7 +113,11 @@ window.MV = window.MV || {};
     var intro = document.getElementById('intro'), holeBtn = document.getElementById('hole');
     var cards = Array.prototype.slice.call(document.querySelectorAll('#icards .icard')), idots = document.getElementById('idots'), ci = 0;
     var bBack = document.getElementById('intro-back'), bNext = document.getElementById('intro-next');
-    cards.forEach(function () { idots.appendChild(document.createElement('i')); });
+    cards.forEach(function (c, k) {
+      idots.appendChild(document.createElement('i'));
+      var pl = el('div', { class: 'ipl p' + (k + 1), 'aria-hidden': 'true' }, [el('i', { class: 'ipl-ring' }), el('i', { class: 'ipl-body' }), el('i', { class: 'ipl-moon' })]);
+      c.insertBefore(pl, c.firstChild);
+    });
     function showCard(n) {
       ci = Math.max(0, Math.min(cards.length - 1, n));
       cards.forEach(function (c, k) { c.classList.toggle('on', k === ci); c.classList.toggle('out', k < ci); });
