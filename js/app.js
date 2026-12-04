@@ -111,20 +111,33 @@ window.MV = window.MV || {};
     MV.pause.init();
 
     var intro = document.getElementById('intro'), holeBtn = document.getElementById('hole');
-    function introOpen() { intro.hidden = false; document.getElementById('intro-h').focus({ preventScroll: true }); }
+    var cards = Array.prototype.slice.call(document.querySelectorAll('#icards .icard')), idots = document.getElementById('idots'), ci = 0;
+    var bBack = document.getElementById('intro-back'), bNext = document.getElementById('intro-next');
+    cards.forEach(function () { idots.appendChild(document.createElement('i')); });
+    function showCard(n) {
+      ci = Math.max(0, Math.min(cards.length - 1, n));
+      cards.forEach(function (c, k) { c.classList.toggle('on', k === ci); c.classList.toggle('out', k < ci); });
+      Array.prototype.forEach.call(idots.children, function (d, k) { d.classList.toggle('on', k === ci); });
+      bBack.disabled = ci === 0;
+      bNext.textContent = ci === cards.length - 1 ? 'Begin' : 'Next';
+    }
+    function introOpen() { showCard(0); intro.hidden = false; document.getElementById('intro-h').focus({ preventScroll: true }); }
     function introClose() { intro.hidden = true; holeBtn.focus({ preventScroll: true }); }
-    MV.intro = { isOpen: function () { return !intro.hidden; }, close: introClose };
+    MV.intro = { isOpen: function () { return !intro.hidden; }, close: introClose, step: function (d) { showCard(ci + d); } };
     holeBtn.addEventListener('click', introOpen);
     document.getElementById('intro-x').addEventListener('click', introClose);
-    document.getElementById('intro-go').addEventListener('click', introClose);
+    bBack.addEventListener('click', function () { showCard(ci - 1); });
+    bNext.addEventListener('click', function () { if (ci === cards.length - 1) introClose(); else showCard(ci + 1); });
     document.getElementById('intro-replay').addEventListener('click', function () { intro.hidden = true; MV.gate.replay(); });
     intro.addEventListener('click', function (e) { if (e.target === intro) introClose(); });
+    showCard(0);
     MV.go.sync();
     MV.gate.init();
 
     window.addEventListener('keydown', function (e) {
       var tag = (e.target && e.target.tagName) || '';
       if (MV.gate.isOpen()) { if (e.key === 'Escape') MV.gate.skip(); return; }
+      if (MV.intro.isOpen() && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { MV.intro.step(e.key === 'ArrowRight' ? 1 : -1); return; }
       if (e.key === 'Escape') {
         if (MV.intro.isOpen()) MV.intro.close();
         else if (MV.pause.isOpen()) MV.pause.close();

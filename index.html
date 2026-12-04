@@ -410,11 +410,12 @@ canvas.grabbing { cursor: grabbing; }
 
 /* ---------- black hole intro ---------- */
 .hole { position: absolute; z-index: 4; top: 10px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px 10px; border: 0; background: none; cursor: pointer; color: var(--gold); -webkit-tap-highlight-color: transparent; border-radius: 16px; }
-.hole:hover .hole-art { position: relative; width: 58px; height: 58px; display: block; }
+.hole-art { position: relative; width: 36px; height: 36px; display: block; transition: filter 0.2s; }
+.hole:hover .hole-art { filter: brightness(1.25); }
 .hole-art i { position: absolute; border-radius: 50%; display: block; }
 .hole-art .r1 { inset: 0; background: conic-gradient(from 0deg, rgba(241, 222, 174, 0), rgba(241, 222, 174, 0.9), rgba(214, 140, 190, 0.7), rgba(125, 105, 220, 0.6), rgba(241, 222, 174, 0)); -webkit-mask: radial-gradient(circle, transparent 38%, #000 40%, #000 62%, transparent 72%); mask: radial-gradient(circle, transparent 38%, #000 40%, #000 62%, transparent 72%); animation: spin 7s linear infinite; filter: blur(0.6px) drop-shadow(0 0 8px rgba(241, 222, 174, 0.55)); }
-.hole-art .r2 { inset: 8px; background: conic-gradient(from 180deg, rgba(125, 105, 220, 0), rgba(214, 140, 190, 0.8), rgba(241, 222, 174, 0.5), rgba(125, 105, 220, 0)); -webkit-mask: radial-gradient(circle, transparent 45%, #000 55%, transparent 80%); mask: radial-gradient(circle, transparent 45%, #000 55%, transparent 80%); animation: spin 4s linear infinite reverse; }
-.hole-art .core { inset: 19px; background: #000; box-shadow: 0 0 10px 3px #000, 0 0 22px 6px rgba(125, 105, 220, 0.35); }
+.hole-art .r2 { inset: 5px; background: conic-gradient(from 180deg, rgba(125, 105, 220, 0), rgba(214, 140, 190, 0.8), rgba(241, 222, 174, 0.5), rgba(125, 105, 220, 0)); -webkit-mask: radial-gradient(circle, transparent 45%, #000 55%, transparent 80%); mask: radial-gradient(circle, transparent 45%, #000 55%, transparent 80%); animation: spin 4s linear infinite reverse; }
+.hole-art .core { inset: 12px; background: #000; box-shadow: 0 0 10px 3px #000, 0 0 22px 6px rgba(125, 105, 220, 0.35); }
 .hole-txt { font: 500 10px/1.2 var(--font-mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); opacity: 0.85; text-shadow: 0 0 10px rgba(8, 8, 30, 0.9); }
 .hole:hover .hole-txt, .hole:focus-visible .hole-txt { opacity: 1; }
 .hole:hover .hole-art { filter: brightness(1.25); }
@@ -428,7 +429,7 @@ canvas.grabbing { cursor: grabbing; }
 .intro-card p { margin: 0 0 12px; font-size: 15px; line-height: 1.65; color: #d6d1f2; }
 .intro-card a { color: var(--gold); text-underline-offset: 3px; }
 .intro-card .btn { margin-top: 10px; }
-@media (max-width: 719px) { .wordmark { letter-spacing: 0.2em; } .tagline { max-width: calc(50vw - 44px); line-height: 1.5; } .hole { top: 6px; } .hole-art { width: 46px; height: 46px; } .hole-art .core { inset: 15px; } .hole-art .r2 { inset: 6px; } .hole-txt { font-size: 9px; } .intro-card { padding: 24px 20px; } }
+@media (max-width: 719px) { .wordmark { letter-spacing: 0.2em; } .tagline { max-width: calc(50vw - 44px); line-height: 1.5; } .hole { top: 6px; } .hole-art { width: 32px; height: 32px; } .hole-art .core { inset: 10px; } .hole-art .r2 { inset: 4px; } .hole-txt { font-size: 9px; } .intro-card { padding: 24px 20px; } }
 @media (prefers-reduced-motion: reduce) { .hole-art .r1, .hole-art .r2, .intro { animation: none; } }
 #intro-replay { margin: 10px 0 0 10px; }
 /* ---------- first-visit gate ---------- */
@@ -437,7 +438,7 @@ canvas.grabbing { cursor: grabbing; }
 .gate[hidden] { display: none; }
 .gate.leaving { opacity: 0; pointer-events: none; }
 .gate.leaving .gate-inner { transform: scale(1.04); }
-.gate-hole { width: clamp(64px, 13vmin, 96px); aspect-ratio: 1; animation: holein 2.2s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.gate-hole { width: clamp(44px, 9vmin, 64px); aspect-ratio: 1; animation: holein 2.2s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 .gate-hole .hole-art { width: 100%; height: 100%; }
 .gate-hole .hole-art .core { inset: 33%; }
 .gate-hole .hole-art .r2 { inset: 14%; }
@@ -659,6 +660,20 @@ canvas.grabbing { cursor: grabbing; }
 .pbub { position: relative; margin: 0 auto 14px; max-width: 280px; padding: 10px 14px; border-radius: 14px; border: 1px solid rgba(226, 197, 134, 0.45); background: rgba(20, 16, 56, 0.85); color: #f1deae; font: italic 500 16px/1.4 var(--font-display); text-align: center; opacity: 0; min-height: 0; display: none; }
 .pbub.show { display: block; opacity: 1; animation: fadein 0.9s ease both; }
 .pbub::before { content: ""; position: absolute; left: 50%; top: -7px; width: 12px; height: 12px; background: rgba(20, 16, 56, 1); border-left: 1px solid rgba(226, 197, 134, 0.45); border-top: 1px solid rgba(226, 197, 134, 0.45); transform: translateX(-50%) rotate(45deg); }
+
+/* ---------- intro cards ---------- */
+.icards { display: grid; }
+.icard { grid-area: 1 / 1; visibility: hidden; opacity: 0; transform: translateX(14px); transition: opacity 0.35s ease, transform 0.35s ease, visibility 0s 0.35s; }
+.icard.on { visibility: visible; opacity: 1; transform: none; transition: opacity 0.35s ease, transform 0.35s ease; }
+.icard.out { transform: translateX(-14px); }
+.icard strong { color: var(--gold); font-weight: 600; }
+.inav { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 22px; }
+.inav .btn { margin: 0; min-width: 72px; }
+.inav .btn[disabled] { opacity: 0.35; pointer-events: none; }
+.idots { display: flex; gap: 7px; }
+.idots i { width: 7px; height: 7px; border-radius: 50%; background: rgba(200, 185, 245, 0.28); transition: background 0.3s, transform 0.3s; }
+.idots i.on { background: var(--gold); transform: scale(1.3); }
+@media (prefers-reduced-motion: reduce) { .icard, .icard.on { transition: none; } }
 </style>
 
 <main class="stage" id="stage">
@@ -723,13 +738,43 @@ canvas.grabbing { cursor: grabbing; }
   <div class="intro" id="intro" role="dialog" aria-modal="true" aria-labelledby="intro-h" hidden>
     <div class="intro-card">
       <button class="close" id="intro-x" type="button" aria-label="Close"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 4l10 10M14 4L4 14"/></svg></button>
-      <p class="p-eyebrow"><span>Welcome</span></p>
-      <h2 id="intro-h" tabindex="-1">So you may be wondering what this is</h2>
-      <p>Essentially, this is a mental training network where we train our brain and use neuroplasticity to our advantage.</p>
-      <p>All the information here comes from <a href="https://www.linkedin.com/in/maya-raichoora/" target="_blank" rel="noopener noreferrer">Maya Raichoora</a>'s LinkedIn page, so all credit goes to her.</p>
-      <p>I vibe coded this with Claude, just to make a daily way for me to practise mental training. I wanted to be consistent, so I made this.</p>
-      <button class="btn solid" id="intro-go" type="button">Begin</button>
-      <button class="btn small" id="intro-replay" type="button">Watch the opening again</button>
+      <div class="icards" id="icards">
+        <section class="icard" aria-label="Card 1 of 5">
+          <p class="p-eyebrow"><span>Welcome</span></p>
+          <h2 id="intro-h" tabindex="-1">So you may be wondering what this is</h2>
+          <p>Essentially, this is a mental training network where we train our brain and use neuroplasticity to our advantage.</p>
+          <p>It works like a gym, but for your mind. A little each day, done slowly and on purpose.</p>
+        </section>
+        <section class="icard" aria-label="Card 2 of 5">
+          <p class="p-eyebrow"><span>The idea</span></p>
+          <h2 tabindex="-1">Your brain changes with practice</h2>
+          <p>Neuroplasticity means your brain rewires itself around whatever you repeat. Think the same calm thought often enough and it becomes easier to reach.</p>
+          <p>So instead of waiting to feel confident or motivated, you practise the habits that build those things.</p>
+        </section>
+        <section class="icard" aria-label="Card 3 of 5">
+          <p class="p-eyebrow"><span>The map</span></p>
+          <h2 tabindex="-1">Eight constellations, one mind</h2>
+          <p>Each glowing constellation is a skill, like Confidence. Each star inside it is a lesson. Tap a star to open it.</p>
+          <p>Every lesson has the same parts: understand it, why it matters, a technique, questions to ask yourself, a visualisation and a real-world challenge.</p>
+        </section>
+        <section class="icard" aria-label="Card 4 of 5">
+          <p class="p-eyebrow"><span>Daily practice</span></p>
+          <h2 tabindex="-1">What to do each day</h2>
+          <p><strong>Today</strong> gives you a short routine. <strong>Studio</strong> has guided visualisations with the warrior. <strong>Pause</strong> is for when you need to slow down. <strong>Journal</strong> and <strong>Progress</strong> keep track of how you are doing across the 30 days.</p>
+        </section>
+        <section class="icard" aria-label="Card 5 of 5">
+          <p class="p-eyebrow"><span>Where it comes from</span></p>
+          <h2 tabindex="-1">Credit, and why I made this</h2>
+          <p>All the information here comes from <a href="https://www.linkedin.com/in/maya-raichoora/" target="_blank" rel="noopener noreferrer">Maya Raichoora</a>'s LinkedIn page, so all credit goes to her.</p>
+          <p>I vibe coded this with Claude, just to make a daily way for me to practise mental training. I wanted to be consistent, so I made this.</p>
+          <button class="btn small" id="intro-replay" type="button">Watch the opening again</button>
+        </section>
+      </div>
+      <div class="inav">
+        <button class="btn small" id="intro-back" type="button">Back</button>
+        <div class="idots" id="idots" aria-hidden="true"></div>
+        <button class="btn solid small" id="intro-next" type="button">Next</button>
+      </div>
     </div>
   </div>
   <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-h" hidden>
@@ -4722,20 +4767,33 @@ window.MV = window.MV || {};
     MV.pause.init();
 
     var intro = document.getElementById('intro'), holeBtn = document.getElementById('hole');
-    function introOpen() { intro.hidden = false; document.getElementById('intro-h').focus({ preventScroll: true }); }
+    var cards = Array.prototype.slice.call(document.querySelectorAll('#icards .icard')), idots = document.getElementById('idots'), ci = 0;
+    var bBack = document.getElementById('intro-back'), bNext = document.getElementById('intro-next');
+    cards.forEach(function () { idots.appendChild(document.createElement('i')); });
+    function showCard(n) {
+      ci = Math.max(0, Math.min(cards.length - 1, n));
+      cards.forEach(function (c, k) { c.classList.toggle('on', k === ci); c.classList.toggle('out', k < ci); });
+      Array.prototype.forEach.call(idots.children, function (d, k) { d.classList.toggle('on', k === ci); });
+      bBack.disabled = ci === 0;
+      bNext.textContent = ci === cards.length - 1 ? 'Begin' : 'Next';
+    }
+    function introOpen() { showCard(0); intro.hidden = false; document.getElementById('intro-h').focus({ preventScroll: true }); }
     function introClose() { intro.hidden = true; holeBtn.focus({ preventScroll: true }); }
-    MV.intro = { isOpen: function () { return !intro.hidden; }, close: introClose };
+    MV.intro = { isOpen: function () { return !intro.hidden; }, close: introClose, step: function (d) { showCard(ci + d); } };
     holeBtn.addEventListener('click', introOpen);
     document.getElementById('intro-x').addEventListener('click', introClose);
-    document.getElementById('intro-go').addEventListener('click', introClose);
+    bBack.addEventListener('click', function () { showCard(ci - 1); });
+    bNext.addEventListener('click', function () { if (ci === cards.length - 1) introClose(); else showCard(ci + 1); });
     document.getElementById('intro-replay').addEventListener('click', function () { intro.hidden = true; MV.gate.replay(); });
     intro.addEventListener('click', function (e) { if (e.target === intro) introClose(); });
+    showCard(0);
     MV.go.sync();
     MV.gate.init();
 
     window.addEventListener('keydown', function (e) {
       var tag = (e.target && e.target.tagName) || '';
       if (MV.gate.isOpen()) { if (e.key === 'Escape') MV.gate.skip(); return; }
+      if (MV.intro.isOpen() && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { MV.intro.step(e.key === 'ArrowRight' ? 1 : -1); return; }
       if (e.key === 'Escape') {
         if (MV.intro.isOpen()) MV.intro.close();
         else if (MV.pause.isOpen()) MV.pause.close();

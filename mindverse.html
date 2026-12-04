@@ -67,13 +67,43 @@
   <div class="intro" id="intro" role="dialog" aria-modal="true" aria-labelledby="intro-h" hidden>
     <div class="intro-card">
       <button class="close" id="intro-x" type="button" aria-label="Close"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 4l10 10M14 4L4 14"/></svg></button>
-      <p class="p-eyebrow"><span>Welcome</span></p>
-      <h2 id="intro-h" tabindex="-1">So you may be wondering what this is</h2>
-      <p>Essentially, this is a mental training network where we train our brain and use neuroplasticity to our advantage.</p>
-      <p>All the information here comes from <a href="https://www.linkedin.com/in/maya-raichoora/" target="_blank" rel="noopener noreferrer">Maya Raichoora</a>'s LinkedIn page, so all credit goes to her.</p>
-      <p>I vibe coded this with Claude, just to make a daily way for me to practise mental training. I wanted to be consistent, so I made this.</p>
-      <button class="btn solid" id="intro-go" type="button">Begin</button>
-      <button class="btn small" id="intro-replay" type="button">Watch the opening again</button>
+      <div class="icards" id="icards">
+        <section class="icard" aria-label="Card 1 of 5">
+          <p class="p-eyebrow"><span>Welcome</span></p>
+          <h2 id="intro-h" tabindex="-1">So you may be wondering what this is</h2>
+          <p>Essentially, this is a mental training network where we train our brain and use neuroplasticity to our advantage.</p>
+          <p>It works like a gym, but for your mind. A little each day, done slowly and on purpose.</p>
+        </section>
+        <section class="icard" aria-label="Card 2 of 5">
+          <p class="p-eyebrow"><span>The idea</span></p>
+          <h2 tabindex="-1">Your brain changes with practice</h2>
+          <p>Neuroplasticity means your brain rewires itself around whatever you repeat. Think the same calm thought often enough and it becomes easier to reach.</p>
+          <p>So instead of waiting to feel confident or motivated, you practise the habits that build those things.</p>
+        </section>
+        <section class="icard" aria-label="Card 3 of 5">
+          <p class="p-eyebrow"><span>The map</span></p>
+          <h2 tabindex="-1">Eight constellations, one mind</h2>
+          <p>Each glowing constellation is a skill, like Confidence. Each star inside it is a lesson. Tap a star to open it.</p>
+          <p>Every lesson has the same parts: understand it, why it matters, a technique, questions to ask yourself, a visualisation and a real-world challenge.</p>
+        </section>
+        <section class="icard" aria-label="Card 4 of 5">
+          <p class="p-eyebrow"><span>Daily practice</span></p>
+          <h2 tabindex="-1">What to do each day</h2>
+          <p><strong>Today</strong> gives you a short routine. <strong>Studio</strong> has guided visualisations with the warrior. <strong>Pause</strong> is for when you need to slow down. <strong>Journal</strong> and <strong>Progress</strong> keep track of how you are doing across the 30 days.</p>
+        </section>
+        <section class="icard" aria-label="Card 5 of 5">
+          <p class="p-eyebrow"><span>Where it comes from</span></p>
+          <h2 tabindex="-1">Credit, and why I made this</h2>
+          <p>All the information here comes from <a href="https://www.linkedin.com/in/maya-raichoora/" target="_blank" rel="noopener noreferrer">Maya Raichoora</a>'s LinkedIn page, so all credit goes to her.</p>
+          <p>I vibe coded this with Claude, just to make a daily way for me to practise mental training. I wanted to be consistent, so I made this.</p>
+          <button class="btn small" id="intro-replay" type="button">Watch the opening again</button>
+        </section>
+      </div>
+      <div class="inav">
+        <button class="btn small" id="intro-back" type="button">Back</button>
+        <div class="idots" id="idots" aria-hidden="true"></div>
+        <button class="btn solid small" id="intro-next" type="button">Next</button>
+      </div>
     </div>
   </div>
   <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-h" hidden>
