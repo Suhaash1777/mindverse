@@ -38,7 +38,7 @@ window.MV = window.MV || {};
     if (busy) return; busy = true; typed = true;
     timers.forEach(clearTimeout);
     document.getElementById('gate-type').textContent = LINES.join(' ');
-    var after = function () { if (!startJourney) return; var P = MV.PROGRAM[0]; if (P && P.r) MV.go.openTopic(P.r[0], P.r[1]); else MV.go.view('progress'); };
+    var after = function () { if (startJourney && MV.intro) MV.intro.open(); };
     gate.classList.add('leaving');
     if (startJourney) later(after, 500);
     later(function () { finish(); }, reduced() ? 300 : 950);
@@ -58,11 +58,9 @@ window.MV = window.MV || {};
     init: function () {
       gate = document.getElementById('gate');
       if (!gate) return;
-      var force = /[?&]intro\b/.test(location.search);
       document.getElementById('gate-start').addEventListener('click', function () { leave(true); });
       document.getElementById('gate-explore').addEventListener('click', function () { leave(false); });
       gate.addEventListener('click', function (e) { if (!typed && !busy && !e.target.closest('button')) { typed = true; timers.forEach(clearTimeout); document.getElementById('gate-type').textContent = LINES.join(' '); gate.classList.add('talked'); } });
-      if (!force) { gate.hidden = true; return; }
       gate.hidden = false;
       type();
     }

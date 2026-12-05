@@ -129,7 +129,7 @@ window.MV = window.MV || {};
     }
     function introOpen() { showCard(0); intro.hidden = false; document.getElementById('intro-h').focus({ preventScroll: true }); }
     function introClose() { intro.hidden = true; holeBtn.focus({ preventScroll: true }); }
-    MV.intro = { isOpen: function () { return !intro.hidden; }, close: introClose, step: function (d) { showCard(ci + d); } };
+    MV.intro = { open: introOpen, isOpen: function () { return !intro.hidden; }, close: introClose, step: function (d) { showCard(ci + d); } };
     holeBtn.addEventListener('click', introOpen);
     document.getElementById('intro-x').addEventListener('click', introClose);
     bBack.addEventListener('click', function () { showCard(ci - 1); });
@@ -139,7 +139,6 @@ window.MV = window.MV || {};
     showCard(0);
     MV.go.sync();
     MV.gate.init();
-    if (!MV.gate.isOpen()) introOpen();
 
     window.addEventListener('keydown', function (e) {
       var tag = (e.target && e.target.tagName) || '';
