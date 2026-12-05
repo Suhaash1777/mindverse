@@ -139,6 +139,7 @@ window.MV = window.MV || {};
     showCard(0);
     MV.go.sync();
     MV.gate.init();
+    if (!MV.gate.isOpen()) introOpen();
 
     window.addEventListener('keydown', function (e) {
       var tag = (e.target && e.target.tagName) || '';

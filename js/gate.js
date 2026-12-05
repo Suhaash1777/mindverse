@@ -62,7 +62,7 @@ window.MV = window.MV || {};
       document.getElementById('gate-start').addEventListener('click', function () { leave(true); });
       document.getElementById('gate-explore').addEventListener('click', function () { leave(false); });
       gate.addEventListener('click', function (e) { if (!typed && !busy && !e.target.closest('button')) { typed = true; timers.forEach(clearTimeout); document.getElementById('gate-type').textContent = LINES.join(' '); gate.classList.add('talked'); } });
-      if (!force && MV.store.get(KEY, 0)) { gate.hidden = true; return; }
+      if (!force) { gate.hidden = true; return; }
       gate.hidden = false;
       type();
     }
