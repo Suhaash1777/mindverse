@@ -750,8 +750,8 @@ canvas.grabbing { cursor: grabbing; }
 }
 
 /* Mental crash out */
-.crash { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 28px; align-items: center; max-width: 980px; }
-.crash-art { position: relative; justify-self: center; width: min(100%, 440px); }
+.crash { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 24px; align-items: center; max-width: 1180px; }
+.crash-art { position: relative; justify-self: center; width: min(100%, 620px); }
 .pnd { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 18px 40px rgba(122, 92, 223, .45)); animation: pndbreath 5.5s ease-in-out infinite; transform-origin: 50% 90%; }
 @keyframes pndbreath { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.025); } }
 .crash-tiny { position: absolute; right: -2%; bottom: 0; width: 17%; opacity: .95; }
@@ -759,7 +759,7 @@ canvas.grabbing { cursor: grabbing; }
 .crash-txt { min-width: 0; }
 .crash-txt .wname { text-align: left; font-size: 11px; margin: 0 0 10px; }
 .crash-say { margin: 0 0 14px; font: italic 500 clamp(24px, 3.6vw, 32px)/1.25 var(--font-display); color: #f6e6bb; text-wrap: balance; }
-@media (max-width: 719px) { .crash { grid-template-columns: minmax(0, 1fr); gap: 18px; } .crash-art { width: min(86%, 340px); } .crash-txt { text-align: center; } .crash-txt .wname { text-align: center; } }
+@media (max-width: 719px) { .crash { grid-template-columns: minmax(0, 1fr); gap: 18px; } .crash-art { width: min(104%, 440px); margin-inline: -2%; } .crash-txt { text-align: center; } .crash-txt .wname { text-align: center; } }
 @media (prefers-reduced-motion: reduce) { .pnd { animation: none; } }
 @media (min-width: 720px) { .nav button span { white-space: nowrap; } }
 
