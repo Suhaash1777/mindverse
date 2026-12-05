@@ -387,7 +387,24 @@ window.MV = window.MV || {};
     else if (MV.S.view === 'progress') MV.views.open('progress');
   });
 
-  var R = { today: renderToday, studio: renderStudio, journal: renderJournal, progress: renderProgress, code: function (w) { MV.learn.render(w); } };
+  /* ================= MENTAL CRASH OUT (early design, content to come) ================= */
+  function renderCrash(w) {
+    w.appendChild(head('Mental crash out', 'A space for the hard moments. The content is still to come, this is the first look.'));
+    var scene = el('div', { class: 'crash' }, [
+      el('div', { class: 'crash-art' }, [
+        MV.panda.make(),
+        el('span', { class: 'crash-tiny', 'aria-hidden': 'true' }, [MV.warrior.make({})])
+      ]),
+      el('div', { class: 'crash-txt' }, [
+        el('p', { class: 'wname', text: 'The Friendly Giant Ancient Warrior' }),
+        el('p', { class: 'crash-say', text: 'Rough day? Come and sit with me. We will figure out the rest later.' }),
+        el('p', { class: 'fine', text: 'Early design. Tell me what this page needs to do.' })
+      ])
+    ]);
+    w.appendChild(scene);
+  }
+
+  var R = { crash: renderCrash, today: renderToday, studio: renderStudio, journal: renderJournal, progress: renderProgress, code: function (w) { MV.learn.render(w); } };
 
   MV.views = {
     init: function () { root = document.getElementById('view'); },

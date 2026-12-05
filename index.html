@@ -748,6 +748,19 @@ canvas.grabbing { cursor: grabbing; }
   .intro-card .mq p { font-size: 19px; margin: 0; }
   .inav { margin-top: 14px; }
 }
+
+/* Mental crash out */
+.crash { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 28px; align-items: center; max-width: 980px; }
+.crash-art { position: relative; justify-self: center; width: min(100%, 440px); }
+.pnd { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 18px 40px rgba(122, 92, 223, .45)); animation: pndbreath 5.5s ease-in-out infinite; transform-origin: 50% 90%; }
+@keyframes pndbreath { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.025); } }
+.crash-tiny { position: absolute; right: -2%; bottom: 0; width: 17%; opacity: .95; }
+.crash-tiny svg { display: block; width: 100%; height: auto; }
+.crash-txt { min-width: 0; }
+.crash-txt .wname { text-align: left; font-size: 11px; margin: 0 0 10px; }
+.crash-say { margin: 0 0 14px; font: italic 500 clamp(24px, 3.6vw, 32px)/1.25 var(--font-display); color: #f6e6bb; text-wrap: balance; }
+@media (max-width: 719px) { .crash { grid-template-columns: minmax(0, 1fr); gap: 18px; } .crash-art { width: min(86%, 340px); } .crash-txt { text-align: center; } .crash-txt .wname { text-align: center; } }
+@media (prefers-reduced-motion: reduce) { .pnd { animation: none; } }
 </style>
 
 <main class="stage" id="stage">
@@ -3127,7 +3140,24 @@ window.MV = window.MV || {};
     else if (MV.S.view === 'progress') MV.views.open('progress');
   });
 
-  var R = { today: renderToday, studio: renderStudio, journal: renderJournal, progress: renderProgress, code: function (w) { MV.learn.render(w); } };
+  /* ================= MENTAL CRASH OUT (early design, content to come) ================= */
+  function renderCrash(w) {
+    w.appendChild(head('Mental crash out', 'A space for the hard moments. The content is still to come, this is the first look.'));
+    var scene = el('div', { class: 'crash' }, [
+      el('div', { class: 'crash-art' }, [
+        MV.panda.make(),
+        el('span', { class: 'crash-tiny', 'aria-hidden': 'true' }, [MV.warrior.make({})])
+      ]),
+      el('div', { class: 'crash-txt' }, [
+        el('p', { class: 'wname', text: 'The Friendly Giant Ancient Warrior' }),
+        el('p', { class: 'crash-say', text: 'Rough day? Come and sit with me. We will figure out the rest later.' }),
+        el('p', { class: 'fine', text: 'Early design. Tell me what this page needs to do.' })
+      ])
+    ]);
+    w.appendChild(scene);
+  }
+
+  var R = { crash: renderCrash, today: renderToday, studio: renderStudio, journal: renderJournal, progress: renderProgress, code: function (w) { MV.learn.render(w); } };
 
   MV.views = {
     init: function () { root = document.getElementById('view'); },
@@ -4682,6 +4712,80 @@ window.MV = window.MV || {};
 })(window.MV);
 </script>
 <script>
+/* The Friendly Giant Ancient Warrior: a big, gentle space panda in purple armour. Early design. */
+window.MV = window.MV || {};
+(function (MV) {
+  'use strict';
+  var K = '#0c0a22', P = '#7a5cdf', PD = '#4a33a6', PL = '#a98ff7', F = '#f1ecff', G = '#e2c586', GD = '#b8975a';
+
+  function star(x, y, r, fill) {
+    var q = r * 0.28;
+    return '<path d="M' + x + ' ' + (y - r) + ' L' + (x + q) + ' ' + (y - q) + ' L' + (x + r) + ' ' + y + ' L' + (x + q) + ' ' + (y + q) + ' L' + x + ' ' + (y + r) + ' L' + (x - q) + ' ' + (y + q) + ' L' + (x - r) + ' ' + y + ' L' + (x - q) + ' ' + (y - q) + ' Z" fill="' + (fill || '#fff6d8') + '"/>';
+  }
+
+  function art() {
+    var s = '';
+    var line = 'stroke="' + K + '" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"';
+    /* floating stars */
+    s += star(52, 70, 9) + star(352, 56, 11) + star(34, 250, 6) + star(372, 240, 7) + star(70, 420, 6) + star(340, 430, 8);
+    /* cape */
+    s += '<path d="M118 232 C70 300 62 400 84 452 L316 452 C338 400 330 300 282 232 Z" fill="#1d1a5c" ' + line + '/>';
+    s += star(104, 340, 4) + star(296, 372, 4) + star(130, 420, 3) + star(272, 318, 3);
+    /* legs */
+    s += '<ellipse cx="146" cy="420" rx="50" ry="36" fill="' + P + '" ' + line + '/>';
+    s += '<ellipse cx="254" cy="420" rx="50" ry="36" fill="' + P + '" ' + line + '/>';
+    s += '<path d="M104 436 Q146 462 190 436 L190 446 Q146 474 104 446 Z" fill="' + G + '" ' + line + '/>';
+    s += '<path d="M210 436 Q254 462 296 436 L296 446 Q254 474 210 446 Z" fill="' + G + '" ' + line + '/>';
+    s += '<ellipse cx="146" cy="432" rx="22" ry="12" fill="' + PL + '" opacity=".55"/><ellipse cx="254" cy="432" rx="22" ry="12" fill="' + PL + '" opacity=".55"/>';
+    /* arms */
+    s += '<ellipse cx="88" cy="318" rx="34" ry="62" transform="rotate(14 88 318)" fill="' + P + '" ' + line + '/>';
+    s += '<ellipse cx="312" cy="318" rx="34" ry="62" transform="rotate(-14 312 318)" fill="' + P + '" ' + line + '/>';
+    s += '<path d="M62 344 Q92 360 120 344 L116 366 Q90 380 66 366 Z" fill="' + G + '" ' + line + '/>';
+    s += '<path d="M280 344 Q308 360 338 344 L334 366 Q310 380 284 366 Z" fill="' + G + '" ' + line + '/>';
+    /* belly and chest armour */
+    s += '<ellipse cx="200" cy="318" rx="112" ry="118" fill="' + F + '" ' + line + '/>';
+    s += '<path d="M132 262 Q200 236 268 262 L258 352 Q200 388 142 352 Z" fill="' + P + '" ' + line + '/>';
+    s += '<path d="M132 262 Q200 236 268 262" fill="none" stroke="' + G + '" stroke-width="7" stroke-linecap="round"/>';
+    s += '<path d="M142 352 Q200 388 258 352" fill="none" stroke="' + G + '" stroke-width="7" stroke-linecap="round"/>';
+    s += '<circle cx="200" cy="312" r="30" fill="' + PD + '" stroke="' + G + '" stroke-width="5"/>' + star(200, 312, 19);
+    s += '<path d="M150 276 Q200 262 250 276" fill="none" stroke="' + PL + '" stroke-width="4" stroke-linecap="round" opacity=".7"/>';
+    /* shoulder plates */
+    s += '<ellipse cx="120" cy="262" rx="36" ry="26" transform="rotate(-18 120 262)" fill="' + PD + '" stroke="' + G + '" stroke-width="5"/>' + star(118, 262, 8);
+    s += '<ellipse cx="280" cy="262" rx="36" ry="26" transform="rotate(18 280 262)" fill="' + PD + '" stroke="' + G + '" stroke-width="5"/>' + star(282, 262, 8);
+    /* ears */
+    s += '<circle cx="122" cy="62" r="34" fill="' + P + '" ' + line + '/><circle cx="122" cy="64" r="16" fill="' + PL + '" opacity=".6"/>';
+    s += '<circle cx="278" cy="62" r="34" fill="' + P + '" ' + line + '/><circle cx="278" cy="64" r="16" fill="' + PL + '" opacity=".6"/>';
+    /* head */
+    s += '<ellipse cx="200" cy="144" rx="100" ry="88" fill="' + F + '" ' + line + '/>';
+    /* circlet */
+    s += '<path d="M104 112 Q200 70 296 112 L292 132 Q200 92 108 132 Z" fill="' + G + '" ' + line + '/>';
+    s += '<circle cx="200" cy="96" r="14" fill="' + PD + '" stroke="' + K + '" stroke-width="3"/>' + star(200, 96, 10);
+    /* eye patches */
+    s += '<ellipse cx="156" cy="156" rx="25" ry="31" transform="rotate(24 156 156)" fill="' + P + '"/>';
+    s += '<ellipse cx="244" cy="156" rx="25" ry="31" transform="rotate(-24 244 156)" fill="' + P + '"/>';
+    s += '<circle cx="158" cy="154" r="11" fill="#fff"/><circle cx="242" cy="154" r="11" fill="#fff"/>';
+    s += '<circle cx="160" cy="155" r="6.5" fill="' + K + '"/><circle cx="240" cy="155" r="6.5" fill="' + K + '"/>';
+    s += '<circle cx="162" cy="152" r="2.4" fill="#fff"/><circle cx="242" cy="152" r="2.4" fill="#fff"/>';
+    /* nose, smile, cheeks */
+    s += '<path d="M188 180 Q200 172 212 180 Q210 192 200 194 Q190 192 188 180 Z" fill="' + PD + '" ' + 'stroke="' + K + '" stroke-width="3" stroke-linejoin="round"/>';
+    s += '<path d="M200 194 L200 202 M200 202 Q188 214 174 204 M200 202 Q212 214 226 204" fill="none" stroke="' + K + '" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>';
+    s += '<ellipse cx="136" cy="190" rx="14" ry="8" fill="#ff9ec4" opacity=".5"/><ellipse cx="264" cy="190" rx="14" ry="8" fill="#ff9ec4" opacity=".5"/>';
+    /* paws holding a star */
+    s += '<ellipse cx="170" cy="368" rx="24" ry="20" fill="' + P + '" ' + line + '/><ellipse cx="230" cy="368" rx="24" ry="20" fill="' + P + '" ' + line + '/>';
+    s += star(200, 356, 22, G).replace('fill="' + G + '"', 'fill="' + G + '" stroke="' + K + '" stroke-width="3" stroke-linejoin="round"');
+    return s;
+  }
+
+  MV.panda = {
+    make: function () {
+      var d = document.createElement('div');
+      d.innerHTML = '<svg class="pnd" viewBox="0 0 400 480" role="img" aria-label="The Friendly Giant Ancient Warrior, a purple space panda">' + art() + '</svg>';
+      return d.firstChild;
+    }
+  };
+})(window.MV);
+</script>
+<script>
 /* First-visit gate: a message from the black hole, then the screen fades into the map. */
 window.MV = window.MV || {};
 (function (MV) {
@@ -4764,7 +4868,8 @@ window.MV = window.MV || {};
     ['today', 'Today', '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M18.4 5.6l-1.8 1.8M7.4 16.6l-1.8 1.8"/></svg>'],
     ['studio', 'Studio', '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 15A8 8 0 0 1 9 5a8 8 0 1 0 10 10z"/></svg>'],
     ['journal', 'Journal', '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M9 9h6M9 13h4"/></svg>'],
-    ['code', 'Code', '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></svg>'],
+['crash', 'Crash out', '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="6.5" r="2.5"/><path d="M12 20c-4.4 0-7-2.6-7-6.2S7.6 8 12 8s7 2.2 7 5.8S16.4 20 12 20z"/><circle cx="9.5" cy="13" r=".6" fill="currentColor"/><circle cx="14.5" cy="13" r=".6" fill="currentColor"/><path d="M10.6 16c.9.7 1.9.7 2.8 0"/></svg>'],
+        ['code', 'Code', '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></svg>'],
     ['progress', 'Progress', '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M12 3l2.3 5.2 5.7.5-4.3 3.8 1.3 5.5L12 15l-5 3 1.3-5.5L4 8.7l5.7-.5z"/></svg>']
   ];
 
