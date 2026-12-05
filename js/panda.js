@@ -1,4 +1,4 @@
-/* The Friendly Giant Ancient Warrior: a big, gentle space panda in full purple metal armour (bare head), a big bamboo-style sword on his back. Early design. */
+/* The Friendly Giant Panda Warrior: a big, gentle space panda in full purple metal armour and helmet, glowing eyes, a big bamboo-style sword on his back. Early design. */
 window.MV = window.MV || {};
 (function (MV) {
   'use strict';
@@ -96,37 +96,32 @@ window.MV = window.MV || {};
     });
     /* gorget (neck armour), head sits on top */
     s += '<path d="M138 232 Q200 262 262 232 L258 250 Q200 280 142 250 Z" fill="url(#pndG)" ' + LN + '/>';
-    /* ears */
-    s += '<circle cx="122" cy="62" r="34" fill="' + P + '" ' + LN + '/><circle cx="122" cy="64" r="16" fill="' + PL + '" opacity=".6"/>';
-    s += '<circle cx="278" cy="62" r="34" fill="' + P + '" ' + LN + '/><circle cx="278" cy="64" r="16" fill="' + PL + '" opacity=".6"/>';
-    /* bare head, more defined */
-    s += '<ellipse cx="200" cy="142" rx="100" ry="90" fill="url(#pndFace)" ' + LN + '/>';
-    s += '<path d="M114 172 Q110 184 118 196 M286 172 Q290 184 282 196" fill="none" stroke="#c9bdf0" stroke-width="3" stroke-linecap="round"/>';
-    /* eye patches: sharp teardrops */
-    s += '<path d="M126 128 Q160 112 188 146 Q190 182 160 190 Q126 190 120 158 Q118 140 126 128 Z" fill="' + P + '" stroke="' + K + '" stroke-width="3" stroke-linejoin="round"/>';
-    s += '<path d="M274 128 Q240 112 212 146 Q210 182 240 190 Q274 190 280 158 Q282 140 274 128 Z" fill="' + P + '" stroke="' + K + '" stroke-width="3" stroke-linejoin="round"/>';
-    /* eyes with lids */
-    s += '<ellipse cx="158" cy="154" rx="14" ry="12.5" fill="#fff" stroke="' + K + '" stroke-width="2.5"/><ellipse cx="242" cy="154" rx="14" ry="12.5" fill="#fff" stroke="' + K + '" stroke-width="2.5"/>';
-    s += '<circle cx="160" cy="155" r="8.5" fill="' + PD + '"/><circle cx="240" cy="155" r="8.5" fill="' + PD + '"/>';
-    s += '<circle cx="160" cy="155" r="5" fill="' + K + '"/><circle cx="240" cy="155" r="5" fill="' + K + '"/>';
-    s += '<circle cx="163" cy="151.5" r="2.6" fill="#fff"/><circle cx="243" cy="151.5" r="2.6" fill="#fff"/>';
-    s += '<path d="M143 150 Q158 138 173 148 M227 148 Q242 138 257 150" fill="none" stroke="' + K + '" stroke-width="3.5" stroke-linecap="round"/>';
-    /* strong, kind brows */
-    s += '<path d="M132 124 Q154 108 182 120 M218 120 Q246 108 268 124" fill="none" stroke="' + K + '" stroke-width="6.5" stroke-linecap="round"/>';
-    /* muzzle */
-    s += '<ellipse cx="200" cy="192" rx="46" ry="34" fill="#ffffff" stroke="#cbbff0" stroke-width="2.5"/>';
-    /* nose */
-    s += '<path d="M184 176 Q200 166 216 176 Q214 192 200 196 Q186 192 184 176 Z" fill="' + PD + '" stroke="' + K + '" stroke-width="3" stroke-linejoin="round"/>';
-    s += '<path d="M192 175 Q200 171 208 175" fill="none" stroke="#c9b8ff" stroke-width="3" stroke-linecap="round"/>';
-    /* smile with cheek creases */
-    s += '<path d="M200 196 L200 204 M200 204 Q186 218 168 205 M200 204 Q214 218 232 205" fill="none" stroke="' + K + '" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>';
-    s += '<path d="M164 203 Q160 207 162 211 M236 203 Q240 207 238 211" fill="none" stroke="' + K + '" stroke-width="2.5" stroke-linecap="round"/>';
-    s += '<ellipse cx="132" cy="198" rx="12" ry="7" fill="#ff9ec4" opacity=".5"/><ellipse cx="268" cy="198" rx="12" ry="7" fill="#ff9ec4" opacity=".5"/>';
-    /* scars: one long down the left of the face past the eye, a small one on the right cheek */
-    s += '<path d="M134 88 L120 132 L114 178" fill="none" stroke="#7a2f66" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>';
-    s += '<path d="M134 88 L120 132 L114 178" fill="none" stroke="#ffb3cf" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>';
-    s += '<path d="M126 104 L141 108 M120 134 L135 136 M116 160 L130 158" stroke="#7a2f66" stroke-width="3" stroke-linecap="round"/>';
-    s += '<path d="M262 170 L282 190" fill="none" stroke="#7a2f66" stroke-width="5.5" stroke-linecap="round"/><path d="M262 170 L282 190" fill="none" stroke="#ffb3cf" stroke-width="2.6" stroke-linecap="round"/>';
+    /* ears: armoured plates */
+    [122, 278].forEach(function (cx) {
+      s += '<circle cx="' + cx + '" cy="62" r="34" fill="url(#pndV)" ' + LN + '/><circle cx="' + cx + '" cy="62" r="25" fill="none" stroke="' + G + '" stroke-width="4"/><circle cx="' + cx + '" cy="64" r="14" fill="' + PD + '" stroke="' + K + '" stroke-width="3"/>';
+    });
+    /* full helmet */
+    s += '<ellipse cx="200" cy="142" rx="100" ry="90" fill="url(#pndV)" ' + LN + '/>';
+    s += '<path d="M124 78 Q200 46 276 78" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".3"/>';
+    s += '<path d="M104 108 Q200 66 296 108 L292 124 Q200 84 108 124 Z" fill="url(#pndG)" ' + LN + '/>';
+    s += '<circle cx="200" cy="92" r="14" fill="' + PD + '" stroke="' + K + '" stroke-width="3"/>' + star(200, 92, 10);
+    /* battle scratches across the forehead plate */
+    s += '<path d="M150 70 L136 100 M160 66 L148 90" stroke="#efe8ff" stroke-width="2.5" stroke-linecap="round" opacity=".55"/>';
+    /* visor: panda eye patches in dark glass, with glowing eyes */
+    s += '<path d="M126 132 Q160 116 188 148 Q190 182 160 190 Q126 190 120 160 Q118 144 126 132 Z" fill="#120b3a" stroke="url(#pndG)" stroke-width="3.5" stroke-linejoin="round"/>';
+    s += '<path d="M274 132 Q240 116 212 148 Q210 182 240 190 Q274 190 280 160 Q282 144 274 132 Z" fill="#120b3a" stroke="url(#pndG)" stroke-width="3.5" stroke-linejoin="round"/>';
+    [[160, 158], [240, 158]].forEach(function (e) {
+      s += '<g class="pnd-eye"><ellipse cx="' + e[0] + '" cy="' + e[1] + '" rx="22" ry="19" fill="#7ff0ff" opacity=".2"/><ellipse cx="' + e[0] + '" cy="' + e[1] + '" rx="15" ry="13" fill="#7ff0ff" opacity=".4"/><ellipse cx="' + e[0] + '" cy="' + e[1] + '" rx="10" ry="8.5" fill="#d9fbff"/><ellipse cx="' + (e[0] + 2) + '" cy="' + (e[1] - 2) + '" rx="4" ry="3" fill="#fff"/></g>';
+    });
+    /* brow ridge */
+    s += '<path d="M126 124 Q156 106 186 122 M214 122 Q244 106 274 124" fill="none" stroke="' + K + '" stroke-width="6" stroke-linecap="round"/>';
+    /* muzzle plate, nose, engraved smile */
+    s += '<ellipse cx="200" cy="198" rx="50" ry="34" fill="url(#pndV)" stroke="' + K + '" stroke-width="3.5"/>';
+    s += '<path d="M184 180 Q200 170 216 180 Q214 194 200 198 Q186 194 184 180 Z" fill="' + PD + '" stroke="' + K + '" stroke-width="3" stroke-linejoin="round"/>';
+    s += '<path d="M192 179 Q200 175 208 179" fill="none" stroke="#c9b8ff" stroke-width="3" stroke-linecap="round"/>';
+    s += '<path d="M200 198 L200 206 M200 206 Q187 219 170 207 M200 206 Q213 219 230 207" fill="none" stroke="' + K + '" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>';
+    /* rivets */
+    s += '<circle cx="118" cy="198" r="4" fill="url(#pndG)" stroke="' + K + '" stroke-width="2"/><circle cx="282" cy="198" r="4" fill="url(#pndG)" stroke="' + K + '" stroke-width="2"/>';
     /* armoured fists at his sides */
     [[78, 346], [322, 346]].forEach(function (h) {
       s += '<rect x="' + (h[0] - 22) + '" y="' + (h[1] - 16) + '" width="44" height="36" rx="15" fill="url(#pndH)" ' + LN + '/>';
@@ -138,7 +133,7 @@ window.MV = window.MV || {};
   MV.panda = {
     make: function () {
       var d = document.createElement('div');
-      d.innerHTML = '<svg class="pnd" viewBox="-40 0 480 490" role="img" aria-label="The Friendly Giant Ancient Warrior, a purple space panda in armour with a big bamboo sword on his back">' + art() + '</svg>';
+      d.innerHTML = '<svg class="pnd" viewBox="-40 0 480 490" role="img" aria-label="The Friendly Giant Panda Warrior, a purple space panda in full armour and helmet with glowing eyes and a big bamboo sword on his back">' + art() + '</svg>';
       return d.firstChild;
     }
   };

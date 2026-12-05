@@ -395,7 +395,7 @@ window.MV = window.MV || {};
         MV.panda.make()
       ]),
       el('div', { class: 'crash-txt' }, [
-        el('p', { class: 'wname', text: 'The Friendly Giant Ancient Warrior' }),
+        el('p', { class: 'wname', text: 'The Friendly Giant Panda Warrior' }),
         el('p', { class: 'crash-say', text: 'Rough day? Come and sit with me. We will figure out the rest later.' }),
         el('p', { class: 'fine', text: 'Early design. Tell me what this page needs to do.' })
       ])

@@ -750,3 +750,7 @@ canvas.grabbing { cursor: grabbing; }
 @media (max-width: 719px) { .crash { grid-template-columns: minmax(0, 1fr); gap: 18px; } .crash-art { width: min(86%, 340px); } .crash-txt { text-align: center; } .crash-txt .wname { text-align: center; } }
 @media (prefers-reduced-motion: reduce) { .pnd { animation: none; } }
 @media (min-width: 720px) { .nav button span { white-space: nowrap; } }
+
+.pnd-eye { animation: pndglow 3.6s ease-in-out infinite; }
+@keyframes pndglow { 0%, 100% { opacity: 1; } 50% { opacity: .62; } }
+@media (prefers-reduced-motion: reduce) { .pnd-eye { animation: none; } }
