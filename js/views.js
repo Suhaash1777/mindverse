@@ -392,8 +392,7 @@ window.MV = window.MV || {};
     w.appendChild(head('Mental crash out', 'A space for the hard moments. The content is still to come, this is the first look.'));
     var scene = el('div', { class: 'crash' }, [
       el('div', { class: 'crash-art' }, [
-        MV.panda.make(),
-        el('span', { class: 'crash-tiny', 'aria-hidden': 'true' }, [MV.warrior.make({})])
+        MV.panda.make()
       ]),
       el('div', { class: 'crash-txt' }, [
         el('p', { class: 'wname', text: 'The Friendly Giant Ancient Warrior' }),
