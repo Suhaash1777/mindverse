@@ -684,6 +684,42 @@ canvas.grabbing { cursor: grabbing; }
 
 .sfig-pnd { width: 104px; height: 106px; }
 .sfig-pnd .pnd { width: 100%; height: 100%; animation: none; filter: none; }
+
+/* Links */
+.lk { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 26px; align-items: start; max-width: 1060px; }
+.lk-map { min-width: 0; }
+.lk-svg { display: block; width: 100%; height: auto; max-width: 600px; margin-inline: auto; overflow: visible; }
+.lk-line { opacity: .55; transition: opacity .25s, stroke-width .25s; }
+.lk-edge.on .lk-line { opacity: 1; }
+.lk-edge.dim .lk-line { opacity: .1; }
+.lk-hit { cursor: pointer; pointer-events: stroke; outline: none; }
+.lk-hit:focus-visible { stroke: rgba(255, 246, 216, .35); }
+.lk-edge:hover .lk-line { opacity: .95; }
+.lk-node { cursor: pointer; transition: opacity .25s; outline: none; }
+.lk-node.dim { opacity: .28; }
+.lk-node:hover .lk-halo, .lk-node.sel .lk-halo, .lk-node:focus-visible .lk-halo { opacity: .4; }
+.lk-num { font: 600 15px/1 var(--font-mono, monospace); fill: #0b0b2c; pointer-events: none; }
+.lk-lab { font: 500 14px/1 var(--font-sans, system-ui, sans-serif); fill: #e6e1ff; pointer-events: none; }
+.lk-detail { min-width: 0; }
+.lk-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.lk-title { margin: 0 0 6px; font: 500 clamp(24px, 3.4vw, 32px)/1.15 var(--font-display, Georgia, serif); color: #f6e6bb; }
+.lk-lead { margin: 0 0 12px; color: #cfc8f2; line-height: 1.6; }
+.lk-sub { margin: 18px 0 8px; font: 500 11px/1.3 var(--font-mono, monospace); letter-spacing: .14em; text-transform: uppercase; color: #b9b0e8; }
+.lk-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.lk-chip { font: 500 12px/1.3 var(--font-mono, monospace); letter-spacing: .04em; padding: 8px 12px; border-radius: 999px; border: 1px solid rgba(190, 175, 240, .3); background: rgba(14, 14, 50, .5); color: #e6e1ff; cursor: pointer; }
+.lk-chip:hover { border-color: #f1deae; }
+.lk-pair { margin: 14px 0 0; padding: 14px 16px; border: 1px solid rgba(190, 175, 240, .2); border-radius: 16px; background: rgba(14, 14, 50, .45); }
+.lk-h { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; font: 500 12px/1.3 var(--font-mono, monospace); letter-spacing: .1em; text-transform: uppercase; color: #e6e1ff; }
+.lk-dot { width: 26px; height: 6px; border-radius: 6px; flex: none; background: #b9b0e8; }
+.lk-ct { margin-left: auto; color: #b9b0e8; letter-spacing: .04em; text-transform: none; }
+.lk-item + .lk-item { margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(190, 175, 240, .14); }
+.lk-t { margin: 0 0 4px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.lk-topic { font: 500 13px/1.3 var(--font-sans, system-ui, sans-serif); padding: 5px 10px; border-radius: 10px; border: 1px solid color-mix(in srgb, var(--c) 55%, transparent); background: color-mix(in srgb, var(--c) 14%, transparent); color: #fff; cursor: pointer; text-align: left; }
+.lk-topic:hover { background: color-mix(in srgb, var(--c) 30%, transparent); }
+.lk-arrow { color: #b9b0e8; }
+.lk-why { margin: 0; color: #cfc8f2; line-height: 1.5; font-size: 14px; }
+@media (max-width: 719px) { .lk { grid-template-columns: minmax(0, 1fr); gap: 16px; } .lk-lab { font-size: 15px; } }
+@media (prefers-reduced-motion: reduce) { .lk-line, .lk-node { transition: none; } }
 </style>
 
 <main class="stage" id="stage">
@@ -770,7 +806,7 @@ canvas.grabbing { cursor: grabbing; }
         <section class="icard" aria-label="Card 4 of 5">
           <p class="p-eyebrow"><span>Daily practice</span></p>
           <h2 tabindex="-1">What to do each day</h2>
-          <p><strong>Today</strong> gives you a short routine. <strong>Studio</strong> has guided visualisations with the Ancient Warrior. <strong>Pause</strong> is for when you need to slow down. <strong>Journal</strong> and <strong>Progress</strong> keep track of how you are doing across the 30 days.</p>
+          <p><strong>Links</strong> shows how the constellations connect. <strong>Today</strong> gives you a short routine. <strong>Studio</strong> has guided visualisations with the Ancient Warrior. <strong>Pause</strong> is for when you need to slow down. <strong>Journal</strong> and <strong>Progress</strong> keep track of how you are doing across the 30 days.</p>
         </section>
         <section class="icard" aria-label="Card 5 of 5">
           <p class="p-eyebrow"><span>Where it comes from</span></p>
@@ -3094,7 +3130,132 @@ window.MV = window.MV || {};
     ]);
   }
 
-  var R = { today: renderToday, studio: renderStudio, journal: renderJournal, progress: renderProgress, code: function (w) { MV.learn.render(w); } };
+  /* ================= LINKS: how the constellations intertwine ================= */
+  function renderLinks(w) {
+    w.appendChild(head('Links', 'No skill stands alone. Here is how the eight constellations lean on each other. Tap a constellation or a line to see why they connect.'));
+    var CONS = MV.CONS, n = CONS.length, NS = 'http://www.w3.org/2000/svg';
+    var pairs = {}, within = {}, cnt = CONS.map(function () { return 0; });
+    MV.LINKS.forEach(function (l) {
+      var a = l.a[0], b = l.b[0];
+      if (a === b) { (within[a] = within[a] || []).push(l); cnt[a]++; return; }
+      var lo = Math.min(a, b), hi = Math.max(a, b), k = lo + '-' + hi;
+      (pairs[k] = pairs[k] || { a: lo, b: hi, key: k, items: [] }).items.push(l);
+      cnt[a]++; cnt[b]++;
+    });
+    var plist = Object.keys(pairs).map(function (k) { return pairs[k]; });
+    var hub = 0; cnt.forEach(function (c, i) { if (c > cnt[hub]) hub = i; });
+
+    var CX = 300, CY = 290, R = 205, NR = 32;
+    var pos = CONS.map(function (c, i) { var an = -Math.PI / 2 + i * 2 * Math.PI / n; return { x: CX + R * Math.cos(an), y: CY + R * Math.sin(an) }; });
+    function sh(name) { return name === 'Self-Awareness and Metacognition' ? 'Self-Awareness' : name === 'Mental Resilience and Pressure' ? 'Resilience' : name === 'Happiness and Gratitude' ? 'Happiness' : name; }
+
+    var svg = '<svg class="lk-svg" viewBox="0 0 600 600" role="group" aria-label="Map of how the constellations link together"><defs>';
+    plist.forEach(function (p, i) {
+      svg += '<linearGradient id="lkg' + i + '" gradientUnits="userSpaceOnUse" x1="' + pos[p.a].x + '" y1="' + pos[p.a].y + '" x2="' + pos[p.b].x + '" y2="' + pos[p.b].y + '"><stop offset="0" stop-color="' + CONS[p.a].color + '"/><stop offset="1" stop-color="' + CONS[p.b].color + '"/></linearGradient>';
+    });
+    svg += '</defs>';
+    plist.forEach(function (p, i) {
+      var A = pos[p.a], B = pos[p.b];
+      var mx = (A.x + B.x) / 2, my = (A.y + B.y) / 2;
+      var cx = CX + (mx - CX) * 0.35, cy = CY + (my - CY) * 0.35;
+      var d = 'M' + A.x.toFixed(1) + ' ' + A.y.toFixed(1) + ' Q' + cx.toFixed(1) + ' ' + cy.toFixed(1) + ' ' + B.x.toFixed(1) + ' ' + B.y.toFixed(1);
+      svg += '<g class="lk-edge" data-k="' + p.key + '"><path d="' + d + '" fill="none" stroke="url(#lkg' + i + ')" stroke-width="' + (2.5 + p.items.length * 2.2) + '" stroke-linecap="round" class="lk-line"/><path d="' + d + '" fill="none" stroke="transparent" stroke-width="22" class="lk-hit" tabindex="0" role="button" aria-label="' + sh(CONS[p.a].name) + ' and ' + sh(CONS[p.b].name) + ': ' + p.items.length + (p.items.length === 1 ? ' link' : ' links') + '"/></g>';
+    });
+    CONS.forEach(function (c, i) {
+      var P = pos[i], words = sh(c.name).split(' '), lab = '';
+      words.forEach(function (wd, k) { lab += '<text x="' + P.x.toFixed(1) + '" y="' + (P.y + NR + 20 + k * 15).toFixed(1) + '" text-anchor="middle" class="lk-lab">' + wd + '</text>'; });
+      svg += '<g class="lk-node" data-i="' + i + '" tabindex="0" role="button" aria-label="' + c.name + ': ' + cnt[i] + ' links">' +
+        '<circle cx="' + P.x.toFixed(1) + '" cy="' + P.y.toFixed(1) + '" r="' + (NR + 12) + '" fill="' + c.color + '" opacity=".14" class="lk-halo"/>' +
+        '<circle cx="' + P.x.toFixed(1) + '" cy="' + P.y.toFixed(1) + '" r="' + NR + '" fill="#0d0d33" stroke="' + c.color + '" stroke-width="3.5"/>' +
+        '<circle cx="' + P.x.toFixed(1) + '" cy="' + P.y.toFixed(1) + '" r="' + (NR - 11) + '" fill="' + c.color + '" opacity=".85"/>' +
+        '<text x="' + P.x.toFixed(1) + '" y="' + (P.y + 5).toFixed(1) + '" text-anchor="middle" class="lk-num">' + cnt[i] + '</text>' + lab + '</g>';
+    });
+    svg += '</svg>';
+
+    var mapBox = el('div', { class: 'lk-map' });
+    mapBox.innerHTML = svg;
+    var detail = el('div', { class: 'lk-detail', 'aria-live': 'polite' });
+    w.appendChild(el('div', { class: 'lk' }, [mapBox, detail]));
+    w.appendChild(el('p', { class: 'fine', text: 'The number in each circle is how many links that constellation has. Thicker lines mean more links between the same two.' }));
+
+    var sel = null;
+    function topicBtn(ci, j) {
+      var b = el('button', { type: 'button', class: 'lk-topic', text: MV.TOPICS[ci][j].n, onclick: function () { MV.go.openTopic(ci, j); } });
+      b.style.setProperty('--c', CONS[ci].color);
+      return b;
+    }
+    function linkItem(l) {
+      return el('div', { class: 'lk-item' }, [
+        el('p', { class: 'lk-t' }, [topicBtn(l.a[0], l.a[1]), el('span', { class: 'lk-arrow', text: '↔', 'aria-hidden': 'true' }), topicBtn(l.b[0], l.b[1])]),
+        el('p', { class: 'lk-why', text: l.t })
+      ]);
+    }
+    function pairBlock(p, from) {
+      var o = from === p.a ? p.b : p.a;
+      var h = el('h4', { class: 'lk-h' }, [
+        el('span', { class: 'lk-dot' }), document.createTextNode(from == null ? sh(CONS[p.a].name) + ' and ' + sh(CONS[p.b].name) : 'With ' + sh(CONS[o].name)),
+        el('span', { class: 'lk-ct', text: p.items.length + (p.items.length === 1 ? ' link' : ' links') })
+      ]);
+      h.firstChild.style.background = 'linear-gradient(90deg,' + CONS[p.a].color + ',' + CONS[p.b].color + ')';
+      var box = el('div', { class: 'lk-pair' }, [h]);
+      p.items.forEach(function (l) { box.appendChild(linkItem(l)); });
+      return box;
+    }
+    function paint() {
+      Array.prototype.forEach.call(mapBox.querySelectorAll('.lk-edge'), function (e) {
+        var k = e.getAttribute('data-k'), p = pairs[k], on = !sel || (sel.t === 'pair' && sel.k === k) || (sel.t === 'node' && (p.a === sel.i || p.b === sel.i));
+        e.classList.toggle('on', !!sel && on); e.classList.toggle('dim', !!sel && !on);
+      });
+      Array.prototype.forEach.call(mapBox.querySelectorAll('.lk-node'), function (g) {
+        var i = +g.getAttribute('data-i'), on = !sel || (sel.t === 'node' && (sel.i === i || (pairs[Math.min(sel.i, i) + '-' + Math.max(sel.i, i)]))) || (sel.t === 'pair' && (pairs[sel.k].a === i || pairs[sel.k].b === i));
+        g.classList.toggle('dim', !!sel && !on); g.classList.toggle('sel', !!sel && sel.t === 'node' && sel.i === i);
+      });
+      detail.textContent = '';
+      if (!sel) {
+        detail.appendChild(el('h3', { class: 'lk-title', text: 'How it all fits' }));
+        detail.appendChild(el('p', { class: 'lk-lead', text: MV.LINKS.length + ' links tie the eight constellations together. ' + CONS[hub].name + ' is the busiest, with ' + cnt[hub] + ' links, because staying steady under pressure leans on almost every other skill.' }));
+        detail.appendChild(el('p', { class: 'lk-lead', text: 'Pick any constellation to see what it borrows from the others, or a line to see the reasons two of them connect.' }));
+        var strong = plist.slice().sort(function (a, b) { return b.items.length - a.items.length; }).slice(0, 4);
+        detail.appendChild(el('h4', { class: 'lk-sub', text: 'Strongest bonds' }));
+        var chips = el('div', { class: 'lk-chips' });
+        strong.forEach(function (p) {
+          var b = el('button', { type: 'button', class: 'lk-chip', text: sh(CONS[p.a].name) + ' + ' + sh(CONS[p.b].name) + ' (' + p.items.length + ')', onclick: function () { sel = { t: 'pair', k: p.key }; paint(); } });
+          chips.appendChild(b);
+        });
+        detail.appendChild(chips);
+      } else if (sel.t === 'node') {
+        var c = CONS[sel.i];
+        var top = el('div', { class: 'lk-top' }, [el('h3', { class: 'lk-title', text: c.name }), el('button', { type: 'button', class: 'btn small', text: 'Show all', onclick: function () { sel = null; paint(); } })]);
+        top.firstChild.style.color = c.color;
+        detail.appendChild(top);
+        detail.appendChild(el('p', { class: 'lk-lead', text: c.blurb }));
+        var mine = plist.filter(function (p) { return p.a === sel.i || p.b === sel.i; }).sort(function (a, b) { return b.items.length - a.items.length; });
+        mine.forEach(function (p) { detail.appendChild(pairBlock(p, sel.i)); });
+        if (within[sel.i]) {
+          var wb = el('div', { class: 'lk-pair' }, [el('h4', { class: 'lk-h' }, [document.createTextNode('Inside itself'), el('span', { class: 'lk-ct', text: within[sel.i].length + (within[sel.i].length === 1 ? ' link' : ' links') })])]);
+          within[sel.i].forEach(function (l) { wb.appendChild(linkItem(l)); });
+          detail.appendChild(wb);
+        }
+      } else {
+        var p = pairs[sel.k];
+        detail.appendChild(el('div', { class: 'lk-top' }, [el('h3', { class: 'lk-title', text: sh(CONS[p.a].name) + ' and ' + sh(CONS[p.b].name) }), el('button', { type: 'button', class: 'btn small', text: 'Show all', onclick: function () { sel = null; paint(); } })]));
+        detail.appendChild(pairBlock(p, null));
+      }
+    }
+    function pick(target) {
+      var nd = target.closest('.lk-node'), ed = target.closest('.lk-edge');
+      if (nd) sel = { t: 'node', i: +nd.getAttribute('data-i') };
+      else if (ed) sel = { t: 'pair', k: ed.getAttribute('data-k') };
+      else return;
+      paint();
+      if (window.innerWidth < 720) detail.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    }
+    mapBox.addEventListener('click', function (e) { pick(e.target); });
+    mapBox.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(e.target); } });
+    paint();
+  }
+
+  var R = { links: renderLinks, today: renderToday, studio: renderStudio, journal: renderJournal, progress: renderProgress, code: function (w) { MV.learn.render(w); } };
 
   MV.views = {
     init: function () { root = document.getElementById('view'); },
@@ -4027,7 +4188,7 @@ window.MV = window.MV || {};
     w.appendChild(el('h3', { class: 'psub', text: 'How much code is it?' }));
     var lcTotal = el('p', { class: 'lc-total' }), lcList = el('ul', { class: 'lc-list' });
     w.appendChild(lcTotal); w.appendChild(lcList);
-    var LC = [['mindverse.html', 142], ['css/styles.css', 674], ['js/util.js', 96], ['js/content.js', 436], ['js/extras.js', 116], ['js/state.js', 176], ['js/player.js', 90], ['js/sky.js', 692], ['js/panel.js', 247], ['js/views.js', 439], ['js/pause.js', 153], ['js/learn.js', 832], ['js/warrior.js', 137], ['js/gate.js', 68], ['js/app.js', 161]];
+    var LC = [['mindverse.html', 142], ['css/styles.css', 710], ['js/util.js', 96], ['js/content.js', 436], ['js/extras.js', 116], ['js/state.js', 176], ['js/player.js', 90], ['js/sky.js', 692], ['js/panel.js', 247], ['js/views.js', 564], ['js/pause.js', 153], ['js/learn.js', 832], ['js/warrior.js', 137], ['js/gate.js', 68], ['js/app.js', 162]];
     function paintLC(rows) {
       var t = 0; lcList.textContent = '';
       rows.forEach(function (r) { t += r[1]; lcList.appendChild(el('li', {}, [el('span', { text: r[0] }), el('b', { text: String(r[1]) })])); });
@@ -4491,6 +4652,7 @@ window.MV = window.MV || {};
 
   var NAV = [
     ['map', 'Map', '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="17" r="1.4"/><circle cx="10" cy="8" r="1.4"/><circle cx="17" cy="13" r="1.4"/><circle cx="19" cy="5" r="1.4"/><path d="M5 17l5-9 7 5 2-8"/></svg>'],
+    ['links', 'Links', '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="5.5" cy="6" r="2.4"/><circle cx="18.5" cy="8" r="2.4"/><circle cx="9" cy="18.5" r="2.4"/><path d="M7.7 7l8.5.7M6.6 8.2l1.7 8M16.9 10l-6.2 6.9"/></svg>'],
     ['today', 'Today', '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M18.4 5.6l-1.8 1.8M7.4 16.6l-1.8 1.8"/></svg>'],
     ['studio', 'Studio', '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 15A8 8 0 0 1 9 5a8 8 0 1 0 10 10z"/></svg>'],
     ['journal', 'Journal', '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M9 9h6M9 13h4"/></svg>'],

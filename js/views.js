@@ -417,7 +417,132 @@ window.MV = window.MV || {};
     ]);
   }
 
-  var R = { today: renderToday, studio: renderStudio, journal: renderJournal, progress: renderProgress, code: function (w) { MV.learn.render(w); } };
+  /* ================= LINKS: how the constellations intertwine ================= */
+  function renderLinks(w) {
+    w.appendChild(head('Links', 'No skill stands alone. Here is how the eight constellations lean on each other. Tap a constellation or a line to see why they connect.'));
+    var CONS = MV.CONS, n = CONS.length, NS = 'http://www.w3.org/2000/svg';
+    var pairs = {}, within = {}, cnt = CONS.map(function () { return 0; });
+    MV.LINKS.forEach(function (l) {
+      var a = l.a[0], b = l.b[0];
+      if (a === b) { (within[a] = within[a] || []).push(l); cnt[a]++; return; }
+      var lo = Math.min(a, b), hi = Math.max(a, b), k = lo + '-' + hi;
+      (pairs[k] = pairs[k] || { a: lo, b: hi, key: k, items: [] }).items.push(l);
+      cnt[a]++; cnt[b]++;
+    });
+    var plist = Object.keys(pairs).map(function (k) { return pairs[k]; });
+    var hub = 0; cnt.forEach(function (c, i) { if (c > cnt[hub]) hub = i; });
+
+    var CX = 300, CY = 290, R = 205, NR = 32;
+    var pos = CONS.map(function (c, i) { var an = -Math.PI / 2 + i * 2 * Math.PI / n; return { x: CX + R * Math.cos(an), y: CY + R * Math.sin(an) }; });
+    function sh(name) { return name === 'Self-Awareness and Metacognition' ? 'Self-Awareness' : name === 'Mental Resilience and Pressure' ? 'Resilience' : name === 'Happiness and Gratitude' ? 'Happiness' : name; }
+
+    var svg = '<svg class="lk-svg" viewBox="0 0 600 600" role="group" aria-label="Map of how the constellations link together"><defs>';
+    plist.forEach(function (p, i) {
+      svg += '<linearGradient id="lkg' + i + '" gradientUnits="userSpaceOnUse" x1="' + pos[p.a].x + '" y1="' + pos[p.a].y + '" x2="' + pos[p.b].x + '" y2="' + pos[p.b].y + '"><stop offset="0" stop-color="' + CONS[p.a].color + '"/><stop offset="1" stop-color="' + CONS[p.b].color + '"/></linearGradient>';
+    });
+    svg += '</defs>';
+    plist.forEach(function (p, i) {
+      var A = pos[p.a], B = pos[p.b];
+      var mx = (A.x + B.x) / 2, my = (A.y + B.y) / 2;
+      var cx = CX + (mx - CX) * 0.35, cy = CY + (my - CY) * 0.35;
+      var d = 'M' + A.x.toFixed(1) + ' ' + A.y.toFixed(1) + ' Q' + cx.toFixed(1) + ' ' + cy.toFixed(1) + ' ' + B.x.toFixed(1) + ' ' + B.y.toFixed(1);
+      svg += '<g class="lk-edge" data-k="' + p.key + '"><path d="' + d + '" fill="none" stroke="url(#lkg' + i + ')" stroke-width="' + (2.5 + p.items.length * 2.2) + '" stroke-linecap="round" class="lk-line"/><path d="' + d + '" fill="none" stroke="transparent" stroke-width="22" class="lk-hit" tabindex="0" role="button" aria-label="' + sh(CONS[p.a].name) + ' and ' + sh(CONS[p.b].name) + ': ' + p.items.length + (p.items.length === 1 ? ' link' : ' links') + '"/></g>';
+    });
+    CONS.forEach(function (c, i) {
+      var P = pos[i], words = sh(c.name).split(' '), lab = '';
+      words.forEach(function (wd, k) { lab += '<text x="' + P.x.toFixed(1) + '" y="' + (P.y + NR + 20 + k * 15).toFixed(1) + '" text-anchor="middle" class="lk-lab">' + wd + '</text>'; });
+      svg += '<g class="lk-node" data-i="' + i + '" tabindex="0" role="button" aria-label="' + c.name + ': ' + cnt[i] + ' links">' +
+        '<circle cx="' + P.x.toFixed(1) + '" cy="' + P.y.toFixed(1) + '" r="' + (NR + 12) + '" fill="' + c.color + '" opacity=".14" class="lk-halo"/>' +
+        '<circle cx="' + P.x.toFixed(1) + '" cy="' + P.y.toFixed(1) + '" r="' + NR + '" fill="#0d0d33" stroke="' + c.color + '" stroke-width="3.5"/>' +
+        '<circle cx="' + P.x.toFixed(1) + '" cy="' + P.y.toFixed(1) + '" r="' + (NR - 11) + '" fill="' + c.color + '" opacity=".85"/>' +
+        '<text x="' + P.x.toFixed(1) + '" y="' + (P.y + 5).toFixed(1) + '" text-anchor="middle" class="lk-num">' + cnt[i] + '</text>' + lab + '</g>';
+    });
+    svg += '</svg>';
+
+    var mapBox = el('div', { class: 'lk-map' });
+    mapBox.innerHTML = svg;
+    var detail = el('div', { class: 'lk-detail', 'aria-live': 'polite' });
+    w.appendChild(el('div', { class: 'lk' }, [mapBox, detail]));
+    w.appendChild(el('p', { class: 'fine', text: 'The number in each circle is how many links that constellation has. Thicker lines mean more links between the same two.' }));
+
+    var sel = null;
+    function topicBtn(ci, j) {
+      var b = el('button', { type: 'button', class: 'lk-topic', text: MV.TOPICS[ci][j].n, onclick: function () { MV.go.openTopic(ci, j); } });
+      b.style.setProperty('--c', CONS[ci].color);
+      return b;
+    }
+    function linkItem(l) {
+      return el('div', { class: 'lk-item' }, [
+        el('p', { class: 'lk-t' }, [topicBtn(l.a[0], l.a[1]), el('span', { class: 'lk-arrow', text: '↔', 'aria-hidden': 'true' }), topicBtn(l.b[0], l.b[1])]),
+        el('p', { class: 'lk-why', text: l.t })
+      ]);
+    }
+    function pairBlock(p, from) {
+      var o = from === p.a ? p.b : p.a;
+      var h = el('h4', { class: 'lk-h' }, [
+        el('span', { class: 'lk-dot' }), document.createTextNode(from == null ? sh(CONS[p.a].name) + ' and ' + sh(CONS[p.b].name) : 'With ' + sh(CONS[o].name)),
+        el('span', { class: 'lk-ct', text: p.items.length + (p.items.length === 1 ? ' link' : ' links') })
+      ]);
+      h.firstChild.style.background = 'linear-gradient(90deg,' + CONS[p.a].color + ',' + CONS[p.b].color + ')';
+      var box = el('div', { class: 'lk-pair' }, [h]);
+      p.items.forEach(function (l) { box.appendChild(linkItem(l)); });
+      return box;
+    }
+    function paint() {
+      Array.prototype.forEach.call(mapBox.querySelectorAll('.lk-edge'), function (e) {
+        var k = e.getAttribute('data-k'), p = pairs[k], on = !sel || (sel.t === 'pair' && sel.k === k) || (sel.t === 'node' && (p.a === sel.i || p.b === sel.i));
+        e.classList.toggle('on', !!sel && on); e.classList.toggle('dim', !!sel && !on);
+      });
+      Array.prototype.forEach.call(mapBox.querySelectorAll('.lk-node'), function (g) {
+        var i = +g.getAttribute('data-i'), on = !sel || (sel.t === 'node' && (sel.i === i || (pairs[Math.min(sel.i, i) + '-' + Math.max(sel.i, i)]))) || (sel.t === 'pair' && (pairs[sel.k].a === i || pairs[sel.k].b === i));
+        g.classList.toggle('dim', !!sel && !on); g.classList.toggle('sel', !!sel && sel.t === 'node' && sel.i === i);
+      });
+      detail.textContent = '';
+      if (!sel) {
+        detail.appendChild(el('h3', { class: 'lk-title', text: 'How it all fits' }));
+        detail.appendChild(el('p', { class: 'lk-lead', text: MV.LINKS.length + ' links tie the eight constellations together. ' + CONS[hub].name + ' is the busiest, with ' + cnt[hub] + ' links, because staying steady under pressure leans on almost every other skill.' }));
+        detail.appendChild(el('p', { class: 'lk-lead', text: 'Pick any constellation to see what it borrows from the others, or a line to see the reasons two of them connect.' }));
+        var strong = plist.slice().sort(function (a, b) { return b.items.length - a.items.length; }).slice(0, 4);
+        detail.appendChild(el('h4', { class: 'lk-sub', text: 'Strongest bonds' }));
+        var chips = el('div', { class: 'lk-chips' });
+        strong.forEach(function (p) {
+          var b = el('button', { type: 'button', class: 'lk-chip', text: sh(CONS[p.a].name) + ' + ' + sh(CONS[p.b].name) + ' (' + p.items.length + ')', onclick: function () { sel = { t: 'pair', k: p.key }; paint(); } });
+          chips.appendChild(b);
+        });
+        detail.appendChild(chips);
+      } else if (sel.t === 'node') {
+        var c = CONS[sel.i];
+        var top = el('div', { class: 'lk-top' }, [el('h3', { class: 'lk-title', text: c.name }), el('button', { type: 'button', class: 'btn small', text: 'Show all', onclick: function () { sel = null; paint(); } })]);
+        top.firstChild.style.color = c.color;
+        detail.appendChild(top);
+        detail.appendChild(el('p', { class: 'lk-lead', text: c.blurb }));
+        var mine = plist.filter(function (p) { return p.a === sel.i || p.b === sel.i; }).sort(function (a, b) { return b.items.length - a.items.length; });
+        mine.forEach(function (p) { detail.appendChild(pairBlock(p, sel.i)); });
+        if (within[sel.i]) {
+          var wb = el('div', { class: 'lk-pair' }, [el('h4', { class: 'lk-h' }, [document.createTextNode('Inside itself'), el('span', { class: 'lk-ct', text: within[sel.i].length + (within[sel.i].length === 1 ? ' link' : ' links') })])]);
+          within[sel.i].forEach(function (l) { wb.appendChild(linkItem(l)); });
+          detail.appendChild(wb);
+        }
+      } else {
+        var p = pairs[sel.k];
+        detail.appendChild(el('div', { class: 'lk-top' }, [el('h3', { class: 'lk-title', text: sh(CONS[p.a].name) + ' and ' + sh(CONS[p.b].name) }), el('button', { type: 'button', class: 'btn small', text: 'Show all', onclick: function () { sel = null; paint(); } })]));
+        detail.appendChild(pairBlock(p, null));
+      }
+    }
+    function pick(target) {
+      var nd = target.closest('.lk-node'), ed = target.closest('.lk-edge');
+      if (nd) sel = { t: 'node', i: +nd.getAttribute('data-i') };
+      else if (ed) sel = { t: 'pair', k: ed.getAttribute('data-k') };
+      else return;
+      paint();
+      if (window.innerWidth < 720) detail.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    }
+    mapBox.addEventListener('click', function (e) { pick(e.target); });
+    mapBox.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(e.target); } });
+    paint();
+  }
+
+  var R = { links: renderLinks, today: renderToday, studio: renderStudio, journal: renderJournal, progress: renderProgress, code: function (w) { MV.learn.render(w); } };
 
   MV.views = {
     init: function () { root = document.getElementById('view'); },
