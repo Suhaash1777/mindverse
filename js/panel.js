@@ -68,7 +68,8 @@ window.MV = window.MV || {};
       var h = head(C.color, ci, 'Constellation ' + (ci + 1) + ' of 8', C.name);
       back('ME', function () { MV.go.openMe(); });
       body.appendChild(el('p', { class: 'blurb', text: C.blurb }));
-      body.appendChild(sub('Stars in this constellation', D.lit(ci) + ' of 6 lit'));
+      var cnt = sub('Stars in this constellation', D.lit(ci) + ' of 6 lit');
+      body.appendChild(cnt);
       var ul = el('ul', { class: 'stars' });
       MV.TOPICS[ci].forEach(function (T, j) {
         var b = el('button', { type: 'button', class: 'srow' + (D.isDone(ci, j) ? ' lit' : '') }, [
@@ -77,7 +78,19 @@ window.MV = window.MV || {};
         b.addEventListener('click', function () { MV.go.openTopic(ci, j); });
         b.addEventListener('mouseenter', function () { S.hoverStar = { ci: ci, j: j }; });
         b.addEventListener('mouseleave', function () { S.hoverStar = null; });
-        ul.appendChild(el('li', null, [b]));
+        var li = el('li', { class: 'srli' }, [b]);
+        if (D.isDone(ci, j)) {
+          var un = el('button', { type: 'button', class: 'unlit', 'aria-label': 'Unlight ' + T.n, text: 'Unlight' });
+          un.addEventListener('click', function () {
+            D.setDone(ci, j, false);
+            MV.sky.refresh();
+            b.classList.remove('lit'); b.querySelector('.prog').textContent = ''; un.remove();
+            cnt.querySelector('.cnt').textContent = D.lit(ci) + ' of 6 lit';
+            MV.toast('Star unlit. You can light it again any time.');
+          });
+          li.appendChild(un);
+        }
+        ul.appendChild(li);
       });
       body.appendChild(ul);
       body.appendChild(el('div', { class: 'p-nav' }, [
@@ -111,6 +124,11 @@ window.MV = window.MV || {};
       var h = head(C.color, ci, C.name + ' \u00B7 star ' + (j + 1) + ' of 6', T.n);
       back(C.name, function () { MV.go.openCon(ci); });
       body.appendChild(el('p', { class: 'blurb', text: T.d }));
+      if (D.isDone(ci, j)) {
+        body.appendChild(el('button', { type: 'button', class: 'btn small unlit-top', text: 'Unlight this star', onclick: function () {
+          D.setDone(ci, j, false); MV.sky.refresh(); MV.toast('Star unlit. You can light it again any time.'); MV.panel.showTopic(ci, j);
+        } }));
+      }
       if (ci === 3 && j === 1) {
         body.appendChild(el('button', { type: 'button', class: 'btn solid small pausenow', text: 'Take a pause now', onclick: function () { MV.pause.open(); } }));
       }

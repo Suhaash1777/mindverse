@@ -820,6 +820,13 @@ canvas.grabbing { cursor: grabbing; }
 .plist li { display: flex; gap: 14px; padding: 8px 0; border-bottom: 1px solid var(--line); color: #d6d1f2; font-size: 15px; line-height: 1.5; }
 .pdate { flex: none; min-width: 64px; font: 500 11px/1.8 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--gold); }
 
+.srli { display: flex; align-items: center; gap: 8px; }
+.srli .srow { flex: 1; min-width: 0; width: auto; }
+.unlit { flex: none; padding: 6px 10px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255,255,255,.04); color: var(--muted); font: 500 10.5px/1 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; cursor: pointer; }
+.unlit:hover { border-color: var(--c, var(--gold)); color: var(--ink); }
+.unlit:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.unlit-top { margin: 4px 0 10px; }
+
 </style>
 
 <main class="stage" id="stage">
@@ -2738,7 +2745,8 @@ window.MV = window.MV || {};
       var h = head(C.color, ci, 'Constellation ' + (ci + 1) + ' of 8', C.name);
       back('ME', function () { MV.go.openMe(); });
       body.appendChild(el('p', { class: 'blurb', text: C.blurb }));
-      body.appendChild(sub('Stars in this constellation', D.lit(ci) + ' of 6 lit'));
+      var cnt = sub('Stars in this constellation', D.lit(ci) + ' of 6 lit');
+      body.appendChild(cnt);
       var ul = el('ul', { class: 'stars' });
       MV.TOPICS[ci].forEach(function (T, j) {
         var b = el('button', { type: 'button', class: 'srow' + (D.isDone(ci, j) ? ' lit' : '') }, [
@@ -2747,7 +2755,19 @@ window.MV = window.MV || {};
         b.addEventListener('click', function () { MV.go.openTopic(ci, j); });
         b.addEventListener('mouseenter', function () { S.hoverStar = { ci: ci, j: j }; });
         b.addEventListener('mouseleave', function () { S.hoverStar = null; });
-        ul.appendChild(el('li', null, [b]));
+        var li = el('li', { class: 'srli' }, [b]);
+        if (D.isDone(ci, j)) {
+          var un = el('button', { type: 'button', class: 'unlit', 'aria-label': 'Unlight ' + T.n, text: 'Unlight' });
+          un.addEventListener('click', function () {
+            D.setDone(ci, j, false);
+            MV.sky.refresh();
+            b.classList.remove('lit'); b.querySelector('.prog').textContent = ''; un.remove();
+            cnt.querySelector('.cnt').textContent = D.lit(ci) + ' of 6 lit';
+            MV.toast('Star unlit. You can light it again any time.');
+          });
+          li.appendChild(un);
+        }
+        ul.appendChild(li);
       });
       body.appendChild(ul);
       body.appendChild(el('div', { class: 'p-nav' }, [
@@ -2781,6 +2801,11 @@ window.MV = window.MV || {};
       var h = head(C.color, ci, C.name + ' \u00B7 star ' + (j + 1) + ' of 6', T.n);
       back(C.name, function () { MV.go.openCon(ci); });
       body.appendChild(el('p', { class: 'blurb', text: T.d }));
+      if (D.isDone(ci, j)) {
+        body.appendChild(el('button', { type: 'button', class: 'btn small unlit-top', text: 'Unlight this star', onclick: function () {
+          D.setDone(ci, j, false); MV.sky.refresh(); MV.toast('Star unlit. You can light it again any time.'); MV.panel.showTopic(ci, j);
+        } }));
+      }
       if (ci === 3 && j === 1) {
         body.appendChild(el('button', { type: 'button', class: 'btn solid small pausenow', text: 'Take a pause now', onclick: function () { MV.pause.open(); } }));
       }
@@ -4510,7 +4535,7 @@ window.MV = window.MV || {};
     w.appendChild(el('h3', { class: 'psub', text: 'How much code is it?' }));
     var lcTotal = el('p', { class: 'lc-total' }), lcList = el('ul', { class: 'lc-list' });
     w.appendChild(lcTotal); w.appendChild(lcList);
-    var LC = [['mindverse.html', 196], ['css/styles.css', 795], ['js/util.js', 96], ['js/content.js', 436], ['js/extras.js', 131], ['js/state.js', 221], ['js/player.js', 90], ['js/sky.js', 692], ['js/panel.js', 255], ['js/views.js', 677], ['js/pause.js', 153], ['js/learn.js', 813], ['js/warrior.js', 137], ['js/gate.js', 68], ['js/app.js', 189]];
+    var LC = [['mindverse.html', 196], ['css/styles.css', 802], ['js/util.js', 96], ['js/content.js', 436], ['js/extras.js', 131], ['js/state.js', 221], ['js/player.js', 90], ['js/sky.js', 692], ['js/panel.js', 273], ['js/views.js', 677], ['js/pause.js', 153], ['js/learn.js', 813], ['js/warrior.js', 137], ['js/gate.js', 68], ['js/app.js', 189]];
     function paintLC(rows) {
       var t = 0; lcList.textContent = '';
       rows.forEach(function (r) { t += r[1]; lcList.appendChild(el('li', {}, [el('span', { text: r[0] }), el('b', { text: String(r[1]) })])); });
