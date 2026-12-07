@@ -121,7 +121,6 @@ Contents: 1. The 8 constellations and 48 topics, 2. Links between topics, 3. Stu
 **C. Technique:**
 1. Name the feeling ("this stings") and give it a minute before you decide what it means.
 2. Ask what you can learn, then separate that from what was out of your hands.
-3. Example: After a rejection, send one more application or message within 48 hours.
 
 **D. Questions to ask yourself:**
 - What is the worst rejection I remember, and how did I recover?
