@@ -597,11 +597,12 @@ canvas.grabbing { cursor: grabbing; }
 .ipl-ring { left: 50%; top: 50%; width: 116px; height: 28px; margin: -14px 0 0 -58px; border-radius: 50%; border: 3px solid color-mix(in srgb, var(--a) 70%, transparent); transform: rotate(-16deg); opacity: 0; }
 .ipl-moon { right: 12px; top: 8px; width: 12px; height: 12px; border-radius: 50%; background: radial-gradient(circle at 32% 28%, #fff, #bdb6e8 60%, #6a63a8); box-shadow: 0 0 10px rgba(220, 215, 255, 0.5); opacity: 0; }
 .ipl.p1 .ipl-ring, .ipl.p3 .ipl-ring { opacity: 1; }
-.ipl.p2 .ipl-moon, .ipl.p5 .ipl-moon, .ipl.p4 .ipl-moon { opacity: 1; }
+.ipl.p2 .ipl-moon, .ipl.p5 .ipl-moon, .ipl.p4 .ipl-moon, .ipl.p6 .ipl-moon { opacity: 1; }
 .ipl.p2 { --a: #bfd2ff; --b: #5a6fe0; --c: #1d1b63; }
 .ipl.p3 { --a: #b6f5e6; --b: #2fae9c; --c: #0e3a47; }
 .ipl.p4 { --a: #ffd2e6; --b: #d8628f; --c: #4a1650; }
-.ipl.p5 { --a: #e6dcff; --b: #8a6fe0; --c: #2c1a63; }
+.ipl.p5 { --a: #d6f1ff; --b: #4fb2e8; --c: #123a66; }
+.ipl.p6 { --a: #e6dcff; --b: #8a6fe0; --c: #2c1a63; }
 @media (prefers-reduced-motion: reduce) { .ipl, .ipl-body::after { animation: none; } }
 
 /* ---------- four exploding stars, one per corner, coloured to match each card's planet ---------- */
@@ -609,7 +610,8 @@ canvas.grabbing { cursor: grabbing; }
 .intro-card[data-p="2"] { --sa: #bfd2ff; --sb: #6a82f0; }
 .intro-card[data-p="3"] { --sa: #b6f5e6; --sb: #2fc4aa; }
 .intro-card[data-p="4"] { --sa: #ffd2e6; --sb: #e8709f; }
-.intro-card[data-p="5"] { --sa: #e6dcff; --sb: #9a7cf0; }
+.intro-card[data-p="5"] { --sa: #d6f1ff; --sb: #4fb2e8; }
+.intro-card[data-p="6"] { --sa: #e6dcff; --sb: #9a7cf0; }
 .intro-card::before, .intro-card::after, .inav::before, .inav::after { content: ""; position: absolute; width: 150px; height: 150px; margin: -75px 0 0 -75px; border-radius: 50%; pointer-events: none;
   background:
     radial-gradient(circle, #fff 0, var(--sa) 5%, color-mix(in srgb, var(--sb) 75%, transparent) 12%, color-mix(in srgb, var(--sb) 25%, transparent) 28%, transparent 48%),
