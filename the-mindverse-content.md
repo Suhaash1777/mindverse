@@ -133,7 +133,7 @@ Contents: 1. The 8 constellations and 48 topics, 2. Links between topics, 3. Stu
 - Breathe out slowly and watch the feeling peak and then soften.
 - See yourself thanking them, closing the door gently and moving on to the next try.
 
-**F. Real-world challenge:** Ask for something this week where a no is likely, like a favour, a discount or an opportunity.
+**F. Real-world challenge:** Ask for something this week where a no is likely, like a favour, a discount or an opportunity. Rejection can feel like the worst thing out there, but the more you experience it and do not take it to heart, oh my days, you will become unstoppable. I tell you.
 
 #### 1.6 Other people's opinions
 
@@ -237,7 +237,7 @@ Contents: 1. The 8 constellations and 48 topics, 2. Links between topics, 3. Stu
 - Feel how calm it is when distractions are out of sight.
 - Picture yourself moving through the day with almost no effort.
 
-**F. Real-world challenge:** Change one thing in your surroundings today to make a good habit easier or a bad one harder.
+**F. Real-world challenge:** Change one thing in your surroundings today to make a good habit easier or a bad one harder. Environment is a big thing. It could be the people you hang out with, or even your bedroom. When I am at home I slack so much, but just by going to a cafe or meeting a friend to do work, my productivity goes up 10x.
 
 #### 2.4 Delaying gratification
 
@@ -287,7 +287,7 @@ Contents: 1. The 8 constellations and 48 topics, 2. Links between topics, 3. Stu
 - Notice the urge to give up, and gently let it pass.
 - See yourself returning the next day with a smaller step, calm and kind.
 
-**F. Real-world challenge:** Think of a habit you dropped. Do the smallest version of it today.
+**F. Real-world challenge:** Think of a habit you dropped. Do the smallest version of it today. This may be the most important one: the more consistent you are, the higher your chance of succeeding in life.
 
 #### 2.6 Identity-based habits
 
