@@ -3042,7 +3042,13 @@ window.MV = window.MV || {};
       sess.appendChild(el('div', { class: 'srow2' }, [
         el('button', { type: 'button', class: 'btn solid', text: 'Mark as practised', onclick: function (ev) {
           var btn = ev.currentTarget; if (btn.disabled) return;
-          D.studioMark(sc.id); marked = true; MV.toast('Scene practised. Lovely.');
+          D.studioMark(sc.id); marked = true;
+          var parts = [];
+          sc.q.forEach(function (q, i) { if (s.q[i] && s.q[i].trim()) parts.push(q + '\n' + s.q[i].trim()); });
+          if (s.r && s.r.trim()) parts.push('Reflection\n' + s.r.trim());
+          if (parts.length) D.addEntry(sc.t, parts.join('\n\n'));
+          s.q = ['', '', '']; s.r = ''; s.ts = 0; D.saveStudio();
+          MV.toast(parts.length ? 'Scene practised. Your answers are saved in your journal.' : 'Scene practised. Lovely.');
           btn.disabled = true; btn.textContent = 'Practised \u2713';
           setTimeout(function () { MV.stopPlayers(); sess.hidden = true; grid.hidden = false; MV.views.open('studio'); }, 1100);
         } }),
@@ -4393,7 +4399,7 @@ window.MV = window.MV || {};
     w.appendChild(el('h3', { class: 'psub', text: 'How much code is it?' }));
     var lcTotal = el('p', { class: 'lc-total' }), lcList = el('ul', { class: 'lc-list' });
     w.appendChild(lcTotal); w.appendChild(lcList);
-    var LC = [['mindverse.html', 196], ['css/styles.css', 765], ['js/util.js', 96], ['js/content.js', 436], ['js/extras.js', 131], ['js/state.js', 176], ['js/player.js', 90], ['js/sky.js', 692], ['js/panel.js', 255], ['js/views.js', 635], ['js/pause.js', 153], ['js/learn.js', 813], ['js/warrior.js', 137], ['js/gate.js', 68], ['js/app.js', 189]];
+    var LC = [['mindverse.html', 196], ['css/styles.css', 765], ['js/util.js', 96], ['js/content.js', 436], ['js/extras.js', 131], ['js/state.js', 176], ['js/player.js', 90], ['js/sky.js', 692], ['js/panel.js', 255], ['js/views.js', 641], ['js/pause.js', 153], ['js/learn.js', 813], ['js/warrior.js', 137], ['js/gate.js', 68], ['js/app.js', 189]];
     function paintLC(rows) {
       var t = 0; lcList.textContent = '';
       rows.forEach(function (r) { t += r[1]; lcList.appendChild(el('li', {}, [el('span', { text: r[0] }), el('b', { text: String(r[1]) })])); });

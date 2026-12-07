@@ -189,7 +189,13 @@ window.MV = window.MV || {};
       sess.appendChild(el('div', { class: 'srow2' }, [
         el('button', { type: 'button', class: 'btn solid', text: 'Mark as practised', onclick: function (ev) {
           var btn = ev.currentTarget; if (btn.disabled) return;
-          D.studioMark(sc.id); marked = true; MV.toast('Scene practised. Lovely.');
+          D.studioMark(sc.id); marked = true;
+          var parts = [];
+          sc.q.forEach(function (q, i) { if (s.q[i] && s.q[i].trim()) parts.push(q + '\n' + s.q[i].trim()); });
+          if (s.r && s.r.trim()) parts.push('Reflection\n' + s.r.trim());
+          if (parts.length) D.addEntry(sc.t, parts.join('\n\n'));
+          s.q = ['', '', '']; s.r = ''; s.ts = 0; D.saveStudio();
+          MV.toast(parts.length ? 'Scene practised. Your answers are saved in your journal.' : 'Scene practised. Lovely.');
           btn.disabled = true; btn.textContent = 'Practised \u2713';
           setTimeout(function () { MV.stopPlayers(); sess.hidden = true; grid.hidden = false; MV.views.open('studio'); }, 1100);
         } }),
