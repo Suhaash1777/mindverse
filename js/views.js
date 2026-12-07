@@ -147,7 +147,6 @@ window.MV = window.MV || {};
       sess.appendChild(crashScene());
       root.scrollTop = 0;
     });
-    grid.appendChild(cc);
 
     MV.STUDIO.forEach(function (sc, idx) {
       var s = D.studio(sc.id);
@@ -160,6 +159,7 @@ window.MV = window.MV || {};
       b.addEventListener('click', function () { open(sc); });
       grid.appendChild(b);
     });
+    grid.appendChild(cc);
 
     function open(sc) {
       MV.stopPlayers();
