@@ -800,3 +800,4 @@ canvas.grabbing { cursor: grabbing; }
 .unlit:hover { border-color: var(--c, var(--gold)); color: var(--ink); }
 .unlit:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .unlit-top { margin: 4px 0 10px; }
+@media (max-width: 719px) { .howto-list li { margin-bottom: 8px; font-size: 14.5px; line-height: 1.5; } .howto-list li::before { width: 24px; height: 24px; } .howto-list li { padding-left: 34px; } }
