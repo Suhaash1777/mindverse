@@ -154,6 +154,36 @@ window.MV = window.MV || {};
       return res;
     },
 
+    /* A plain list of what you did, by day: { 'YYYY-MM-DD': ['Ticked ...', 'Lit a star ...', ...] } */
+    activity: function () {
+      var out = {};
+      function add(date, text) { if (!date) return; (out[date] = out[date] || []).push(text); }
+      Object.keys(daily).forEach(function (date) {
+        var d = daily[date];
+        MV.DAILY.forEach(function (p) {
+          p.items.forEach(function (it) {
+            if ((it.k === 'tick' || it.k === 'player') && d.c[it.id]) add(date, it.t);
+            else if (it.k === 'count' && (d.n[it.id] || 0) > 0) add(date, it.t + ' (' + d.n[it.id] + (d.n[it.id] === 1 ? ' time)' : ' times)'));
+          });
+        });
+      });
+      Object.keys(doneAt).forEach(function (k) {
+        var p = k.split('-'), T = MV.TOPICS[+p[0]] && MV.TOPICS[+p[0]][+p[1]];
+        if (T) add(doneAt[k], 'Lit a star: ' + T.n + ' (' + MV.CONS[+p[0]].name + ')');
+      });
+      MV.STUDIO.forEach(function (sc) {
+        var s = studio[sc.id];
+        if (s) s.log.forEach(function (date) { add(date, 'Practised in the Studio: ' + sc.t); });
+      });
+      var pc = {};
+      pauses.forEach(function (z) { pc[z.date] = (pc[z.date] || 0) + 1; });
+      Object.keys(pc).forEach(function (date) { add(date, 'Took ' + (pc[date] === 1 ? 'a pause' : pc[date] + ' pauses')); });
+      var jc = {};
+      journal.forEach(function (e) { jc[e.date] = (jc[e.date] || 0) + 1; });
+      Object.keys(jc).forEach(function (date) { add(date, 'Wrote ' + (jc[date] === 1 ? 'a journal entry' : jc[date] + ' journal entries')); });
+      return out;
+    },
+
     reflections: function () {
       var out = [];
       journal.forEach(function (e) { out.push({ src: 'journal', id: e.id, date: e.date, ts: e.ts, title: e.p, text: e.x }); });

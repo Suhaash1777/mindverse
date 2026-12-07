@@ -792,6 +792,11 @@ canvas.grabbing { cursor: grabbing; }
 .rst { margin-top: 12px; }
 .rst.armed { border-color: #e8a23c; color: #ffd9a0; }
 
+.daylog { margin: 4px 0 14px; }
+.dl-day { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.dl-day h4 { margin: 0 0 6px; font: 600 12px/1.3 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--gold); }
+.dl-list { margin: 0; padding-left: 18px; color: #d6d1f2; font-size: 15px; line-height: 1.6; }
+
 </style>
 
 <main class="stage" id="stage">
@@ -1782,6 +1787,36 @@ window.MV = window.MV || {};
       });
       if (MV.diffDays(prev, MV.today()) <= 2) res.current = run;
       return res;
+    },
+
+    /* A plain list of what you did, by day: { 'YYYY-MM-DD': ['Ticked ...', 'Lit a star ...', ...] } */
+    activity: function () {
+      var out = {};
+      function add(date, text) { if (!date) return; (out[date] = out[date] || []).push(text); }
+      Object.keys(daily).forEach(function (date) {
+        var d = daily[date];
+        MV.DAILY.forEach(function (p) {
+          p.items.forEach(function (it) {
+            if ((it.k === 'tick' || it.k === 'player') && d.c[it.id]) add(date, it.t);
+            else if (it.k === 'count' && (d.n[it.id] || 0) > 0) add(date, it.t + ' (' + d.n[it.id] + (d.n[it.id] === 1 ? ' time)' : ' times)'));
+          });
+        });
+      });
+      Object.keys(doneAt).forEach(function (k) {
+        var p = k.split('-'), T = MV.TOPICS[+p[0]] && MV.TOPICS[+p[0]][+p[1]];
+        if (T) add(doneAt[k], 'Lit a star: ' + T.n + ' (' + MV.CONS[+p[0]].name + ')');
+      });
+      MV.STUDIO.forEach(function (sc) {
+        var s = studio[sc.id];
+        if (s) s.log.forEach(function (date) { add(date, 'Practised in the Studio: ' + sc.t); });
+      });
+      var pc = {};
+      pauses.forEach(function (z) { pc[z.date] = (pc[z.date] || 0) + 1; });
+      Object.keys(pc).forEach(function (date) { add(date, 'Took ' + (pc[date] === 1 ? 'a pause' : pc[date] + ' pauses')); });
+      var jc = {};
+      journal.forEach(function (e) { jc[e.date] = (jc[e.date] || 0) + 1; });
+      Object.keys(jc).forEach(function (date) { add(date, 'Wrote ' + (jc[date] === 1 ? 'a journal entry' : jc[date] + ' journal entries')); });
+      return out;
     },
 
     reflections: function () {
@@ -2885,19 +2920,6 @@ window.MV = window.MV || {};
 
     var ringWrap = el('div', { class: 'ringwrap' });
     var msg = el('p', { class: 'ringmsg' });
-    var step = D.currentStep();
-    var stepBox = el('div', { class: 'stepbox' });
-    if (step <= 30) {
-      var P = MV.PROGRAM[step - 1];
-      stepBox.appendChild(el('span', { class: 'conn-l', text: 'Your 30-day programme: day ' + step }));
-      stepBox.appendChild(el('strong', { text: P.title }));
-      stepBox.appendChild(el('span', { class: 'stepbtns' }, [
-        P.r ? el('button', { type: 'button', class: 'btn small', text: 'Open lesson', onclick: function () { MV.go.openTopic(P.r[0], P.r[1]); } }) : null,
-        el('button', { type: 'button', class: 'btn small', text: 'See programme', onclick: function () { MV.go.view('progress'); } })
-      ]));
-    } else {
-      stepBox.appendChild(el('strong', { text: 'You have completed the 30-day programme.' }));
-    }
     w.appendChild(el('blockquote', { class: 'mq' }, [el('p', { text: 'Show me how good it gets.' }), el('cite', { text: 'Maya Raichoora' })]));
     var rst = el('button', { type: 'button', class: 'btn small rst', text: 'Reset today' });
     var rstT = null;
@@ -2916,7 +2938,7 @@ window.MV = window.MV || {};
       if (todayRefresh) todayRefresh();
       MV.toast('Today is reset. Fresh start.');
     });
-    w.appendChild(el('div', { class: 'todaytop' }, [ringWrap, el('div', { class: 'todaymsg' }, [msg, stepBox, rst])]));
+    w.appendChild(el('div', { class: 'todaytop' }, [ringWrap, el('div', { class: 'todaymsg' }, [msg, rst])]));
 
     var rows = [], nums = {};
     function upd() {
@@ -3263,43 +3285,25 @@ window.MV = window.MV || {};
     });
     w.appendChild(cl);
 
-    /* programme */
-    w.appendChild(el('h3', { class: 'psub', text: '30-day mental fitness programme' }));
-    w.appendChild(el('p', { class: 'fine', text: MV.data.progCount() + ' of 30 days complete. Take them in your own time. Missing a day never loses your place.' }));
-    var cur = D.currentStep(), pick = cur <= 30 ? cur : 30;
-    var detail = el('div', { class: 'pdetail' });
-    var grid = el('div', { class: 'pgrid' });
-    function paintDetail() {
-      detail.textContent = '';
-      var P = MV.PROGRAM[pick - 1];
-      var week = MV.WEEKS.filter(function (x) { return pick >= x.from && pick <= x.to; })[0];
-      detail.appendChild(el('span', { class: 'conn-l', text: 'Day ' + pick + ' \u00B7 ' + week.t }));
-      detail.appendChild(el('h4', { text: P.title }));
-      detail.appendChild(el('p', { text: P.task }));
-      detail.appendChild(el('div', { class: 'stepbtns' }, [
-        P.r ? el('button', { type: 'button', class: 'btn small', text: 'Open lesson', onclick: function () { MV.go.openTopic(P.r[0], P.r[1]); } }) : el('button', { type: 'button', class: 'btn small', text: 'Open journal', onclick: function () { MV.go.view('journal'); } }),
-        el('button', { type: 'button', class: 'btn small solid', text: D.progDone(pick) ? 'Completed. Tap to undo' : 'Mark day complete', onclick: function () { D.toggleProg(pick); if (D.progDone(pick)) MV.toast('Day ' + pick + ' complete. Well done.'); MV.views.open('progress'); } })
-      ]));
+    /* what you did each day */
+    w.appendChild(el('h3', { class: 'psub', text: 'What you did each day' }));
+    var act = D.activity(), dates = Object.keys(act).sort().reverse(), shown = 14;
+    var logBox = el('div', { class: 'daylog' });
+    var moreBtn = el('button', { type: 'button', class: 'btn small', text: 'Show earlier days' });
+    function paintLog() {
+      logBox.textContent = '';
+      if (!dates.length) { logBox.appendChild(el('p', { class: 'empty', text: 'Nothing yet. Tick something on Today, light a star or take a pause, and it will show up here.' })); moreBtn.hidden = true; return; }
+      dates.slice(0, shown).forEach(function (k) {
+        var ul = el('ul', { class: 'dl-list' });
+        act[k].forEach(function (t) { ul.appendChild(el('li', { text: t })); });
+        logBox.appendChild(el('section', { class: 'dl-day' }, [el('h4', { text: k === MV.today() ? 'Today' : MV.fmt(k, { weekday: 'long', day: 'numeric', month: 'long' }) }), ul]));
+      });
+      moreBtn.hidden = shown >= dates.length;
     }
-    MV.WEEKS.forEach(function (wk) {
-      grid.appendChild(el('p', { class: 'wk', text: 'Week ' + (MV.WEEKS.indexOf(wk) + 1) + ': ' + wk.t }));
-      var row = el('div', { class: 'prow' });
-      for (var d = wk.from; d <= wk.to; d++) {
-        (function (day) {
-          var b = el('button', { type: 'button', class: 'pd' + (D.progDone(day) ? ' done' : '') + (day === cur ? ' now' : '') + (day === pick ? ' sel' : ''), text: String(day), 'aria-label': 'Day ' + day + (D.progDone(day) ? ', complete' : '') });
-          b.addEventListener('click', function () {
-            pick = day;
-            Array.prototype.forEach.call(grid.querySelectorAll('.pd'), function (x) { x.classList.toggle('sel', x === b); });
-            paintDetail();
-          });
-          row.appendChild(b);
-        })(d);
-      }
-      grid.appendChild(row);
-    });
-    w.appendChild(grid);
-    w.appendChild(detail);
-    paintDetail();
+    moreBtn.addEventListener('click', function () { shown += 14; paintLog(); });
+    w.appendChild(logBox);
+    w.appendChild(moreBtn);
+    paintLog();
 
     /* reflections */
     var refl = D.reflections();
@@ -3911,7 +3915,7 @@ window.MV = window.MV || {};
     },
     {
       id: 'state', file: 'js/state.js', title: 'Remembering your progress', tech: ['js', 'ls'],
-      intro: 'Which stars you have lit, your journal, your 30-day days. All of it lives in this one module, which loads from storage once and saves on every change.',
+      intro: 'Which stars you have lit, your journal, your daily activity. All of it lives in this one module, which loads from storage once and saves on every change.',
       demo: 'stars',
       snips: [{
         lang: 'js', cap: 'Load, validate, save, announce (simplified)',
@@ -4418,7 +4422,7 @@ window.MV = window.MV || {};
     w.appendChild(el('h3', { class: 'psub', text: 'How much code is it?' }));
     var lcTotal = el('p', { class: 'lc-total' }), lcList = el('ul', { class: 'lc-list' });
     w.appendChild(lcTotal); w.appendChild(lcList);
-    var LC = [['mindverse.html', 196], ['css/styles.css', 767], ['js/util.js', 96], ['js/content.js', 436], ['js/extras.js', 131], ['js/state.js', 176], ['js/player.js', 90], ['js/sky.js', 692], ['js/panel.js', 255], ['js/views.js', 658], ['js/pause.js', 153], ['js/learn.js', 813], ['js/warrior.js', 137], ['js/gate.js', 68], ['js/app.js', 189]];
+    var LC = [['mindverse.html', 196], ['css/styles.css', 772], ['js/util.js', 96], ['js/content.js', 436], ['js/extras.js', 131], ['js/state.js', 206], ['js/player.js', 90], ['js/sky.js', 692], ['js/panel.js', 255], ['js/views.js', 627], ['js/pause.js', 153], ['js/learn.js', 813], ['js/warrior.js', 137], ['js/gate.js', 68], ['js/app.js', 189]];
     function paintLC(rows) {
       var t = 0; lcList.textContent = '';
       rows.forEach(function (r) { t += r[1]; lcList.appendChild(el('li', {}, [el('span', { text: r[0] }), el('b', { text: String(r[1]) })])); });

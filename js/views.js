@@ -30,19 +30,6 @@ window.MV = window.MV || {};
 
     var ringWrap = el('div', { class: 'ringwrap' });
     var msg = el('p', { class: 'ringmsg' });
-    var step = D.currentStep();
-    var stepBox = el('div', { class: 'stepbox' });
-    if (step <= 30) {
-      var P = MV.PROGRAM[step - 1];
-      stepBox.appendChild(el('span', { class: 'conn-l', text: 'Your 30-day programme: day ' + step }));
-      stepBox.appendChild(el('strong', { text: P.title }));
-      stepBox.appendChild(el('span', { class: 'stepbtns' }, [
-        P.r ? el('button', { type: 'button', class: 'btn small', text: 'Open lesson', onclick: function () { MV.go.openTopic(P.r[0], P.r[1]); } }) : null,
-        el('button', { type: 'button', class: 'btn small', text: 'See programme', onclick: function () { MV.go.view('progress'); } })
-      ]));
-    } else {
-      stepBox.appendChild(el('strong', { text: 'You have completed the 30-day programme.' }));
-    }
     w.appendChild(el('blockquote', { class: 'mq' }, [el('p', { text: 'Show me how good it gets.' }), el('cite', { text: 'Maya Raichoora' })]));
     var rst = el('button', { type: 'button', class: 'btn small rst', text: 'Reset today' });
     var rstT = null;
@@ -61,7 +48,7 @@ window.MV = window.MV || {};
       if (todayRefresh) todayRefresh();
       MV.toast('Today is reset. Fresh start.');
     });
-    w.appendChild(el('div', { class: 'todaytop' }, [ringWrap, el('div', { class: 'todaymsg' }, [msg, stepBox, rst])]));
+    w.appendChild(el('div', { class: 'todaytop' }, [ringWrap, el('div', { class: 'todaymsg' }, [msg, rst])]));
 
     var rows = [], nums = {};
     function upd() {
@@ -408,43 +395,25 @@ window.MV = window.MV || {};
     });
     w.appendChild(cl);
 
-    /* programme */
-    w.appendChild(el('h3', { class: 'psub', text: '30-day mental fitness programme' }));
-    w.appendChild(el('p', { class: 'fine', text: MV.data.progCount() + ' of 30 days complete. Take them in your own time. Missing a day never loses your place.' }));
-    var cur = D.currentStep(), pick = cur <= 30 ? cur : 30;
-    var detail = el('div', { class: 'pdetail' });
-    var grid = el('div', { class: 'pgrid' });
-    function paintDetail() {
-      detail.textContent = '';
-      var P = MV.PROGRAM[pick - 1];
-      var week = MV.WEEKS.filter(function (x) { return pick >= x.from && pick <= x.to; })[0];
-      detail.appendChild(el('span', { class: 'conn-l', text: 'Day ' + pick + ' \u00B7 ' + week.t }));
-      detail.appendChild(el('h4', { text: P.title }));
-      detail.appendChild(el('p', { text: P.task }));
-      detail.appendChild(el('div', { class: 'stepbtns' }, [
-        P.r ? el('button', { type: 'button', class: 'btn small', text: 'Open lesson', onclick: function () { MV.go.openTopic(P.r[0], P.r[1]); } }) : el('button', { type: 'button', class: 'btn small', text: 'Open journal', onclick: function () { MV.go.view('journal'); } }),
-        el('button', { type: 'button', class: 'btn small solid', text: D.progDone(pick) ? 'Completed. Tap to undo' : 'Mark day complete', onclick: function () { D.toggleProg(pick); if (D.progDone(pick)) MV.toast('Day ' + pick + ' complete. Well done.'); MV.views.open('progress'); } })
-      ]));
+    /* what you did each day */
+    w.appendChild(el('h3', { class: 'psub', text: 'What you did each day' }));
+    var act = D.activity(), dates = Object.keys(act).sort().reverse(), shown = 14;
+    var logBox = el('div', { class: 'daylog' });
+    var moreBtn = el('button', { type: 'button', class: 'btn small', text: 'Show earlier days' });
+    function paintLog() {
+      logBox.textContent = '';
+      if (!dates.length) { logBox.appendChild(el('p', { class: 'empty', text: 'Nothing yet. Tick something on Today, light a star or take a pause, and it will show up here.' })); moreBtn.hidden = true; return; }
+      dates.slice(0, shown).forEach(function (k) {
+        var ul = el('ul', { class: 'dl-list' });
+        act[k].forEach(function (t) { ul.appendChild(el('li', { text: t })); });
+        logBox.appendChild(el('section', { class: 'dl-day' }, [el('h4', { text: k === MV.today() ? 'Today' : MV.fmt(k, { weekday: 'long', day: 'numeric', month: 'long' }) }), ul]));
+      });
+      moreBtn.hidden = shown >= dates.length;
     }
-    MV.WEEKS.forEach(function (wk) {
-      grid.appendChild(el('p', { class: 'wk', text: 'Week ' + (MV.WEEKS.indexOf(wk) + 1) + ': ' + wk.t }));
-      var row = el('div', { class: 'prow' });
-      for (var d = wk.from; d <= wk.to; d++) {
-        (function (day) {
-          var b = el('button', { type: 'button', class: 'pd' + (D.progDone(day) ? ' done' : '') + (day === cur ? ' now' : '') + (day === pick ? ' sel' : ''), text: String(day), 'aria-label': 'Day ' + day + (D.progDone(day) ? ', complete' : '') });
-          b.addEventListener('click', function () {
-            pick = day;
-            Array.prototype.forEach.call(grid.querySelectorAll('.pd'), function (x) { x.classList.toggle('sel', x === b); });
-            paintDetail();
-          });
-          row.appendChild(b);
-        })(d);
-      }
-      grid.appendChild(row);
-    });
-    w.appendChild(grid);
-    w.appendChild(detail);
-    paintDetail();
+    moreBtn.addEventListener('click', function () { shown += 14; paintLog(); });
+    w.appendChild(logBox);
+    w.appendChild(moreBtn);
+    paintLog();
 
     /* reflections */
     var refl = D.reflections();
