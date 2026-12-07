@@ -446,14 +446,6 @@ window.MV = window.MV || {};
     }
   ];
 
-  var FLOW = [
-    ['You describe it', 'You write what you want in plain English, like "put the black hole at the top and make it say click here".'],
-    ['Claude Code writes the files', 'It edits the HTML, CSS and JavaScript files in a private workspace, one small module at a time.'],
-    ['Playwright tests it', 'A script opens the site in a real headless browser, clicks through it, takes screenshots and checks for errors.'],
-    ['Git saves a version', 'The change is committed and pushed to GitHub, so every version stays in history and nothing is ever lost.'],
-    ['It goes live', 'The same files are published as the artifact you open here, and index.html works on GitHub Pages too.']
-  ];
-
   /* ---------- small demo helpers ---------- */
   function row(kids) { return el('div', { class: 'ld-row' }, kids); }
   function lab(text, input) { return el('label', { class: 'ld-lab' }, [el('span', { text: text }), input]); }
@@ -754,7 +746,7 @@ window.MV = window.MV || {};
     w.appendChild(el('h3', { class: 'psub', text: 'How much code is it?' }));
     var lcTotal = el('p', { class: 'lc-total' }), lcList = el('ul', { class: 'lc-list' });
     w.appendChild(lcTotal); w.appendChild(lcList);
-    var LC = [['mindverse.html', 180], ['css/styles.css', 750], ['js/util.js', 96], ['js/content.js', 436], ['js/extras.js', 131], ['js/state.js', 176], ['js/player.js', 90], ['js/sky.js', 692], ['js/panel.js', 255], ['js/views.js', 600], ['js/pause.js', 153], ['js/learn.js', 832], ['js/warrior.js', 137], ['js/gate.js', 68], ['js/app.js', 189]];
+    var LC = [['mindverse.html', 180], ['css/styles.css', 750], ['js/util.js', 96], ['js/content.js', 436], ['js/extras.js', 131], ['js/state.js', 176], ['js/player.js', 90], ['js/sky.js', 692], ['js/panel.js', 255], ['js/views.js', 600], ['js/pause.js', 153], ['js/learn.js', 813], ['js/warrior.js', 137], ['js/gate.js', 68], ['js/app.js', 189]];
     function paintLC(rows) {
       var t = 0; lcList.textContent = '';
       rows.forEach(function (r) { t += r[1]; lcList.appendChild(el('li', {}, [el('span', { text: r[0] }), el('b', { text: String(r[1]) })])); });
@@ -815,17 +807,6 @@ window.MV = window.MV || {};
       card.appendChild(head); card.appendChild(body); w.appendChild(card); cards.push(c);
     });
     openCard('util', false);
-
-    /* workflow */
-    w.appendChild(el('h3', { class: 'psub', text: 'How it was made, from idea to live site' }));
-    var flow = el('ol', { class: 'lf' });
-    FLOW.forEach(function (f, i) {
-      flow.appendChild(el('li', null, [el('span', { class: 'lf-n', text: String(i + 1) }), el('div', null, [el('strong', { text: f[0] }), el('p', { text: f[1] })])]));
-    });
-    w.appendChild(flow);
-    var tools = el('p', { class: 'fine', text: 'Tools in the workflow: ' });
-    ['ai', 'pw', 'git', 'pages'].forEach(function (id) { var b = el('button', { type: 'button', class: 'lt-file', text: TBY[id].n, onclick: function () { selectTech(id, false); window.scrollTo(0, 0); var v = document.getElementById('view'); if (v) v.scrollTop = 0; } }); tools.appendChild(b); tools.appendChild(document.createTextNode(' ')); });
-    w.appendChild(tools);
   }
 
   MV.learn = { render: render, MODS: MODS, TECH: TECH, TBY: TBY, highlight: highlight };
