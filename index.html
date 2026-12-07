@@ -1705,6 +1705,20 @@ window.MV = window.MV || {};
       MV.store.set(KA, doneAt);
       MV.emit('progress');
     },
+    /* Unlight a star: clear everything saved for it, but keep any reflection by copying it into the journal first. Returns true if a reflection was kept. */
+    unlight: function (ci, j) {
+      var k = ci + '-' + j, a = ans[k], T = MV.TOPICS[ci] && MV.TOPICS[ci][j], kept = false;
+      if (a && T) {
+        var parts = [];
+        if (a.r && a.r[0] && a.r[0].trim()) parts.push('What I learned: ' + a.r[0].trim());
+        if (a.r && a.r[1] && a.r[1].trim()) parts.push('What I would do differently: ' + a.r[1].trim());
+        if (parts.length) { D.addEntry(T.n, parts.join('\n\n')); kept = true; }
+      }
+      delete ans[k];
+      MV.store.set(KN, ans);
+      D.setDone(ci, j, false);
+      return kept;
+    },
     lit: function (ci) {
       var n = 0;
       for (var j = 0; j < 6; j++) if (done[ci + '-' + j]) n++;
@@ -2700,6 +2714,7 @@ window.MV = window.MV || {};
     return h;
   }
 
+function unMsg(kept) { MV.toast(kept ? 'Star unlit. Everything was cleared and only your reflection is saved in your journal.' : 'Star unlit. Everything saved for it was cleared.'); }
   function back(label, fn) {
     var b = el('button', { type: 'button', class: 'p-back', 'aria-label': 'Back to ' + label }, [el('span', { 'aria-hidden': 'true', text: '\u2190' }), el('span', { text: label })]);
     b.addEventListener('click', fn);
@@ -2760,11 +2775,11 @@ window.MV = window.MV || {};
         if (D.isDone(ci, j)) {
           var un = el('button', { type: 'button', class: 'unlit', 'aria-label': 'Unlight ' + T.n, text: 'Unlight' });
           un.addEventListener('click', function () {
-            D.setDone(ci, j, false);
+            var kept = D.unlight(ci, j);
             MV.sky.refresh();
             b.classList.remove('lit'); b.querySelector('.prog').textContent = ''; un.remove();
             cnt.querySelector('.cnt').textContent = D.lit(ci) + ' of 6 lit';
-            MV.toast('Star unlit. You can light it again any time.');
+            unMsg(kept);
           });
           li.appendChild(un);
         }
@@ -2804,7 +2819,7 @@ window.MV = window.MV || {};
       body.appendChild(el('p', { class: 'blurb', text: T.d }));
       if (D.isDone(ci, j)) {
         body.appendChild(el('button', { type: 'button', class: 'btn small unlit-top', text: 'Unlight this star', onclick: function () {
-          D.setDone(ci, j, false); MV.sky.refresh(); MV.toast('Star unlit. You can light it again any time.'); MV.panel.showTopic(ci, j);
+          var kept = D.unlight(ci, j); MV.sky.refresh(); unMsg(kept); MV.panel.showTopic(ci, j);
         } }));
       }
       if (ci === 3 && j === 1) {
@@ -2929,6 +2944,7 @@ window.MV = window.MV || {};
       }
       btn.addEventListener('click', function () {
         var v = !D.isDone(ci, j);
+        if (!v) { var kept = D.unlight(ci, j); MV.sky.refresh(); unMsg(kept); MV.panel.showTopic(ci, j); return; }
         a.ts = Date.now(); D.saveAns();
         D.setDone(ci, j, v);
         MV.sky.refresh();
@@ -4522,7 +4538,7 @@ window.MV = window.MV || {};
     w.appendChild(el('h3', { class: 'psub', text: 'How much code is it?' }));
     var lcTotal = el('p', { class: 'lc-total' }), lcList = el('ul', { class: 'lc-list' });
     w.appendChild(lcTotal); w.appendChild(lcList);
-    var LC = [['mindverse.html', 197], ['css/styles.css', 802], ['js/util.js', 96], ['js/content.js', 436], ['js/extras.js', 131], ['js/state.js', 221], ['js/player.js', 90], ['js/sky.js', 692], ['js/panel.js', 273], ['js/views.js', 663], ['js/pause.js', 153], ['js/learn.js', 813], ['js/warrior.js', 137], ['js/gate.js', 68], ['js/app.js', 189]];
+    var LC = [['mindverse.html', 197], ['css/styles.css', 802], ['js/util.js', 96], ['js/content.js', 436], ['js/extras.js', 131], ['js/state.js', 235], ['js/player.js', 90], ['js/sky.js', 692], ['js/panel.js', 275], ['js/views.js', 663], ['js/pause.js', 153], ['js/learn.js', 813], ['js/warrior.js', 137], ['js/gate.js', 68], ['js/app.js', 189]];
     function paintLC(rows) {
       var t = 0; lcList.textContent = '';
       rows.forEach(function (r) { t += r[1]; lcList.appendChild(el('li', {}, [el('span', { text: r[0] }), el('b', { text: String(r[1]) })])); });

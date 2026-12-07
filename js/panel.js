@@ -22,6 +22,7 @@ window.MV = window.MV || {};
     return h;
   }
 
+function unMsg(kept) { MV.toast(kept ? 'Star unlit. Everything was cleared and only your reflection is saved in your journal.' : 'Star unlit. Everything saved for it was cleared.'); }
   function back(label, fn) {
     var b = el('button', { type: 'button', class: 'p-back', 'aria-label': 'Back to ' + label }, [el('span', { 'aria-hidden': 'true', text: '\u2190' }), el('span', { text: label })]);
     b.addEventListener('click', fn);
@@ -82,11 +83,11 @@ window.MV = window.MV || {};
         if (D.isDone(ci, j)) {
           var un = el('button', { type: 'button', class: 'unlit', 'aria-label': 'Unlight ' + T.n, text: 'Unlight' });
           un.addEventListener('click', function () {
-            D.setDone(ci, j, false);
+            var kept = D.unlight(ci, j);
             MV.sky.refresh();
             b.classList.remove('lit'); b.querySelector('.prog').textContent = ''; un.remove();
             cnt.querySelector('.cnt').textContent = D.lit(ci) + ' of 6 lit';
-            MV.toast('Star unlit. You can light it again any time.');
+            unMsg(kept);
           });
           li.appendChild(un);
         }
@@ -126,7 +127,7 @@ window.MV = window.MV || {};
       body.appendChild(el('p', { class: 'blurb', text: T.d }));
       if (D.isDone(ci, j)) {
         body.appendChild(el('button', { type: 'button', class: 'btn small unlit-top', text: 'Unlight this star', onclick: function () {
-          D.setDone(ci, j, false); MV.sky.refresh(); MV.toast('Star unlit. You can light it again any time.'); MV.panel.showTopic(ci, j);
+          var kept = D.unlight(ci, j); MV.sky.refresh(); unMsg(kept); MV.panel.showTopic(ci, j);
         } }));
       }
       if (ci === 3 && j === 1) {
@@ -251,6 +252,7 @@ window.MV = window.MV || {};
       }
       btn.addEventListener('click', function () {
         var v = !D.isDone(ci, j);
+        if (!v) { var kept = D.unlight(ci, j); MV.sky.refresh(); unMsg(kept); MV.panel.showTopic(ci, j); return; }
         a.ts = Date.now(); D.saveAns();
         D.setDone(ci, j, v);
         MV.sky.refresh();

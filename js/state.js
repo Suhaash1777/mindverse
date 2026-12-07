@@ -39,6 +39,20 @@ window.MV = window.MV || {};
       MV.store.set(KA, doneAt);
       MV.emit('progress');
     },
+    /* Unlight a star: clear everything saved for it, but keep any reflection by copying it into the journal first. Returns true if a reflection was kept. */
+    unlight: function (ci, j) {
+      var k = ci + '-' + j, a = ans[k], T = MV.TOPICS[ci] && MV.TOPICS[ci][j], kept = false;
+      if (a && T) {
+        var parts = [];
+        if (a.r && a.r[0] && a.r[0].trim()) parts.push('What I learned: ' + a.r[0].trim());
+        if (a.r && a.r[1] && a.r[1].trim()) parts.push('What I would do differently: ' + a.r[1].trim());
+        if (parts.length) { D.addEntry(T.n, parts.join('\n\n')); kept = true; }
+      }
+      delete ans[k];
+      MV.store.set(KN, ans);
+      D.setDone(ci, j, false);
+      return kept;
+    },
     lit: function (ci) {
       var n = 0;
       for (var j = 0; j < 6; j++) if (done[ci + '-' + j]) n++;
