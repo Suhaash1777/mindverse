@@ -72,6 +72,9 @@ canvas.grabbing { cursor: grabbing; }
 .tw { animation: twinkle 5s ease-in-out infinite; }
 .tw2 { animation-duration: 6.5s; animation-delay: -2.2s; }
 @keyframes twinkle { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
+.moon .tw { fill: #ffc93c; transform-box: fill-box; transform-origin: center; filter: drop-shadow(0 0 3px rgba(255, 190, 40, 0.95)); animation: moonburst 3.2s ease-in-out infinite; }
+.moon .tw2 { animation-duration: 4.1s; animation-delay: -1.4s; }
+@keyframes moonburst { 0%, 100% { opacity: 0.4; transform: scale(0.65) rotate(0deg); } 50% { opacity: 1; transform: scale(1.45) rotate(45deg); } }
 
 .hint { position: absolute; left: 0; right: 0; bottom: 84px; z-index: 3; margin: 0; padding-inline: max(16px, env(safe-area-inset-left, 0px)); text-align: center; font: 400 11px/1.4 var(--font-mono); letter-spacing: 0.06em; color: #a99ccf; pointer-events: none; transition: opacity 0.3s; }
 .hint-touch { display: none; }
@@ -358,7 +361,7 @@ canvas.grabbing { cursor: grabbing; }
   .pd { width: 40px; height: 40px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .neb, .moon, .tw, .sfig, .sorb, .pline.fade, .view.open { animation: none; }
+  .neb, .moon, .moon .tw, .tw, .sfig, .sorb, .pline.fade, .view.open { animation: none; }
   .panel, .panel.open, .label, .hint, .toast, .tip, .nav, .scard { transition: none; }
 }
 
