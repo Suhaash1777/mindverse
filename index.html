@@ -2954,7 +2954,7 @@ window.MV = window.MV || {};
 
     var cc = el('button', { type: 'button', class: 'scard' }, [
       el('span', { class: 'sfig sfig-pnd', 'aria-hidden': 'true' }, [MV.panda.make()]),
-      el('span', { class: 'st', text: 'Mental crash out?' }),
+      el('span', { class: 'st', text: 'Mental crash out???' }),
       el('span', { class: 'sc', text: 'With the Friendly Giant Panda Warrior' })
     ]);
     cc.style.setProperty('--c', '#8b6ff0');
@@ -2963,7 +2963,7 @@ window.MV = window.MV || {};
       grid.hidden = true; sess.hidden = false; sess.textContent = '';
       sess.style.setProperty('--c', '#8b6ff0');
       sess.appendChild(el('button', { type: 'button', class: 'btn small back', text: 'All scenes', onclick: function () { sess.hidden = true; grid.hidden = false; MV.views.open('studio'); } }));
-      sess.appendChild(el('h3', { class: 'sh', text: 'Mental crash out?' }));
+      sess.appendChild(el('h3', { class: 'sh', text: 'Mental crash out???' }));
       sess.appendChild(el('p', { class: 'sintro', text: 'A space for the hard moments.' }));
       sess.appendChild(crashScene());
       root.scrollTop = 0;
