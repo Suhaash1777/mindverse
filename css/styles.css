@@ -732,3 +732,11 @@ canvas.grabbing { cursor: grabbing; }
 .talk-h { margin: 16px 0 4px; font: 600 12px/1.3 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
 .talk-p { margin: 0 0 14px; font-size: 15px; line-height: 1.65; color: #d6d1f2; }
 .sgrid[hidden], .session[hidden] { display: none; }
+
+/* ---------- How to use popup ---------- */
+.howto-list { margin: 4px 0 8px; padding: 0; list-style: none; counter-reset: h; }
+.howto-list li { counter-increment: h; position: relative; margin: 0 0 12px; padding-left: 38px; font-size: 15px; line-height: 1.6; color: #d6d1f2; }
+.howto-list li::before { content: counter(h); position: absolute; left: 0; top: 1px; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font: 600 12px/1 var(--font-mono); color: #0c0a22; background: linear-gradient(180deg, #fff2c9, #e2b25a); box-shadow: 0 0 12px rgba(226, 178, 90, .5); }
+.howto-list strong { color: var(--gold); font-weight: 600; }
+.howto-act { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; margin-top: 14px; }
+.howto-act .btn { margin: 0; }

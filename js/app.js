@@ -154,6 +154,14 @@ window.MV = window.MV || {};
     mqNext.addEventListener('click', function () { if (mqi === 1) mqClose(); else mqShow(1); });
     mq.addEventListener('click', function (e) { if (e.target === mq) mqClose(); });
     mqShow(0);
+    var hw = document.getElementById('howto'), hwBtn = document.getElementById('helpbtn');
+    function hwClose() { hw.hidden = true; hwBtn.focus({ preventScroll: true }); }
+    MV.howto = { open: function () { hw.hidden = false; document.getElementById('howto-h').focus({ preventScroll: true }); }, close: hwClose, isOpen: function () { return !hw.hidden; } };
+    hwBtn.addEventListener('click', MV.howto.open);
+    document.getElementById('howto-x').addEventListener('click', hwClose);
+    document.getElementById('howto-done').addEventListener('click', hwClose);
+    document.getElementById('howto-links').addEventListener('click', function () { hw.hidden = true; MV.go.view('links'); });
+    hw.addEventListener('click', function (e) { if (e.target === hw) hwClose(); });
     MV.go.sync();
     MV.gate.init();
 
@@ -163,7 +171,8 @@ window.MV = window.MV || {};
       if (MV.moonq.isOpen() && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { MV.moonq.step(e.key === 'ArrowRight' ? 1 : -1); return; }
       if (MV.intro.isOpen() && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { MV.intro.step(e.key === 'ArrowRight' ? 1 : -1); return; }
       if (e.key === 'Escape') {
-        if (MV.moonq.isOpen()) MV.moonq.close();
+        if (MV.howto.isOpen()) MV.howto.close();
+        else if (MV.moonq.isOpen()) MV.moonq.close();
         else if (MV.intro.isOpen()) MV.intro.close();
         else if (MV.pause.isOpen()) MV.pause.close();
         else if (S.view !== 'map') MV.go.view('map');
