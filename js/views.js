@@ -133,7 +133,7 @@ window.MV = window.MV || {};
 
     var cc = el('button', { type: 'button', class: 'scard' }, [
       el('span', { class: 'sfig sfig-pnd', 'aria-hidden': 'true' }, [MV.panda.make()]),
-      el('span', { class: 'st', text: 'Mental crash out' }),
+      el('span', { class: 'st', text: 'Mental crash out?' }),
       el('span', { class: 'sc', text: 'With the Friendly Giant Panda Warrior' })
     ]);
     cc.style.setProperty('--c', '#8b6ff0');
@@ -142,8 +142,8 @@ window.MV = window.MV || {};
       grid.hidden = true; sess.hidden = false; sess.textContent = '';
       sess.style.setProperty('--c', '#8b6ff0');
       sess.appendChild(el('button', { type: 'button', class: 'btn small back', text: 'All scenes', onclick: function () { sess.hidden = true; grid.hidden = false; MV.views.open('studio'); } }));
-      sess.appendChild(el('h3', { class: 'sh', text: 'Mental crash out' }));
-      sess.appendChild(el('p', { class: 'sintro', text: 'A space for the hard moments. The content is still to come, this is the first look.' }));
+      sess.appendChild(el('h3', { class: 'sh', text: 'Mental crash out?' }));
+      sess.appendChild(el('p', { class: 'sintro', text: 'A space for the hard moments.' }));
       sess.appendChild(crashScene());
       root.scrollTop = 0;
     });
@@ -447,8 +447,10 @@ window.MV = window.MV || {};
       el('div', { class: 'crash-art' }, [MV.panda.make()]),
       el('div', { class: 'crash-txt' }, [
         el('p', { class: 'wname', text: 'The Friendly Giant Panda Warrior' }),
-        el('p', { class: 'crash-say', text: 'Rough day? Come and sit with me. We will figure out the rest later.' }),
-        el('p', { class: 'fine', text: 'Early design. Tell me what this page needs to do.' })
+        el('p', { class: 'crash-say', text: 'Hey there, buddy.' }),
+        el('p', { class: 'crash-p', text: 'So you are here. Why? Because everything is going wrong in your life.' }),
+        el('p', { class: 'crash-p', text: 'I am not here to judge or give advice. I am just here to sit with you.' }),
+        el('p', { class: 'crash-p', text: 'I cannot imagine the pain you are feeling, and I hope I can help, but I am unsure. So just sit with me, and let me tell you positive stories that can make you laugh or smile.' })
       ])
     ]);
   }
