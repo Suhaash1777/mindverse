@@ -290,7 +290,7 @@ window.MV = window.MV || {};
         t: [`Use your name or a warm phrase: "It is okay, you are learning".`, `Place a hand on your chest and breathe slowly.`, `Example: After a mistake, say "That was hard. What do I need now?"`],
         q: [`How would I speak to a friend in my position?`, `What do I need to hear?`, `What changes when I am kind to myself?`],
         v: [`Picture a younger version of you who is upset.`, `Say what they need to hear, warmly.`, `Feel the comfort as you offer it to yourself.`],
-        a: `Next time you make a mistake, speak to yourself the way you would to a friend.` },
+        a: `Next time you make a mistake, speak to yourself the way you would to a friend. Oh my days, self-talk, let me tell you, that is real. You genuinely cannot bad mouth yourself. You have to be a coach, not a monster who says bad things and demotivates you.` },
       { n: `Third-person self-talk`, d: `Coach yourself by name.`,
         u: `Talking to yourself using your own name creates distance and helps you think more clearly under stress.`,
         w: `It lowers emotional intensity and helps you advise yourself well.`,

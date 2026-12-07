@@ -853,7 +853,7 @@ Contents: 1. The 8 constellations and 48 topics, 2. Links between topics, 3. Stu
 - Say what they need to hear, warmly.
 - Feel the comfort as you offer it to yourself.
 
-**F. Real-world challenge:** Next time you make a mistake, speak to yourself the way you would to a friend.
+**F. Real-world challenge:** Next time you make a mistake, speak to yourself the way you would to a friend. Oh my days, self-talk, let me tell you, that is real. You genuinely cannot bad mouth yourself. You have to be a coach, not a monster who says bad things and demotivates you.
 
 #### 6.4 Third-person self-talk
 
