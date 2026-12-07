@@ -22,6 +22,12 @@ window.MV = window.MV || {};
     return h;
   }
 
+  function back(label, fn) {
+    var b = el('button', { type: 'button', class: 'p-back', 'aria-label': 'Back to ' + label }, [el('span', { 'aria-hidden': 'true', text: '\u2190' }), el('span', { text: label })]);
+    b.addEventListener('click', fn);
+    body.insertBefore(b, body.firstChild);
+  }
+
   function sub(text, right) {
     return el('h3', { class: 'sub' }, [el('span', { text: text }), right ? el('span', { class: 'cnt', text: right }) : null]);
   }
@@ -60,6 +66,7 @@ window.MV = window.MV || {};
       cur = null;
       var C = MV.CONS[ci];
       var h = head(C.color, ci, 'Constellation ' + (ci + 1) + ' of 8', C.name);
+      back('ME', function () { MV.go.openMe(); });
       body.appendChild(el('p', { class: 'blurb', text: C.blurb }));
       body.appendChild(sub('Stars in this constellation', D.lit(ci) + ' of 6 lit'));
       var ul = el('ul', { class: 'stars' });
@@ -84,7 +91,7 @@ window.MV = window.MV || {};
       MV.stopPlayers();
       cur = null;
       var h = head('#f3dfae', 4, 'The centre', 'ME');
-      body.appendChild(el('p', { class: 'blurb', text: 'Every constellation feeds the person you are becoming. Choose one to begin.' }));
+      body.appendChild(el('p', { class: 'blurb', text: 'Every constellation feeds the person you are becoming. Click a constellation to dig deeper, either below or any one you see around you on the map.' }));
       body.appendChild(sub('The eight constellations', D.total() + ' of 48 lit'));
       var ul = el('ul', { class: 'stars' });
       MV.CONS.forEach(function (C, j) {
@@ -102,6 +109,7 @@ window.MV = window.MV || {};
       var C = MV.CONS[ci], T = MV.TOPICS[ci][j], key = ci + '-' + j;
       cur = { ci: ci, j: j };
       var h = head(C.color, ci, C.name + ' \u00B7 star ' + (j + 1) + ' of 6', T.n);
+      back(C.name, function () { MV.go.openCon(ci); });
       body.appendChild(el('p', { class: 'blurb', text: T.d }));
       if (ci === 3 && j === 1) {
         body.appendChild(el('button', { type: 'button', class: 'btn solid small pausenow', text: 'Take a pause now', onclick: function () { MV.pause.open(); } }));
