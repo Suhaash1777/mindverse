@@ -58,7 +58,7 @@ Contents: 1. The 8 constellations and 48 topics, 2. Links between topics, 3. Stu
 - Feel your feet on the floor and your breath settle low in your belly.
 - Notice people noticing your calm, and notice that you are comfortable being seen.
 
-**F. Real-world challenge:** Set three phone reminders today. Each time one goes off, reset your posture and take one slow breath.
+**F. Real-world challenge:** Set three phone reminders today. Each time one goes off, reset your posture and take one slow breath. Body language is key to projecting yourself. It does not matter if you are scared inside, you have to not show it. The concept of LARPing is legit: basically faking it till you make it. So fake it. Act confident and walk confident. Walk like your favourite character and ask how they would act. For me, it would be a character who will stand his ground in any situation.
 
 #### 1.3 Keeping promises to yourself
 

@@ -58,7 +58,7 @@ window.MV = window.MV || {};
         t: [`Stand tall with your shoulders back and chin level, then breathe out slowly.`, `Take up a normal amount of space. Uncross your arms and keep your hands visible.`, `Example: Before a call, stand for one minute with your feet planted and breathe low into your belly.`],
         q: [`How do I usually hold my body when I feel unsure?`, `When did I last feel physically confident, and what was I doing?`, `What small posture change could I make every day?`],
         v: [`See yourself walking into a room with your head level and your shoulders relaxed.`, `Feel your feet on the floor and your breath settle low in your belly.`, `Notice people noticing your calm, and notice that you are comfortable being seen.`],
-        a: `Set three phone reminders today. Each time one goes off, reset your posture and take one slow breath.` },
+        a: `Set three phone reminders today. Each time one goes off, reset your posture and take one slow breath. Body language is key to projecting yourself. It does not matter if you are scared inside, you have to not show it. The concept of LARPing is legit: basically faking it till you make it. So fake it. Act confident and walk confident. Walk like your favourite character and ask how they would act. For me, it would be a character who will stand his ground in any situation.` },
       { n: `Keeping promises to yourself`, d: `Self-trust is built one kept promise at a time.`,
         u: `Every time you tell yourself you will do something and then do it, you add to a quiet account of trust. Every time you break one, you take something out.`,
         w: `Confidence is mostly self-trust. If you keep your word to yourself on small things, big things start to feel possible.`,
