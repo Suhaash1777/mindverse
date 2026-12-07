@@ -349,20 +349,6 @@ window.MV = window.MV || {};
     w.appendChild(stats);
     w.appendChild(el('p', { class: 'fine', text: 'Your rhythm keeps going if you miss a single day. Rest days are part of it. Start again whenever you like.' }));
 
-    /* last 14 days */
-    var set = D.practised(), today = MV.today();
-    var strip = el('div', { class: 'strip' });
-    for (var i = 13; i >= 0; i--) {
-      var k = MV.addDays(today, -i), n = D.dayDone(k);
-      var lvl = n >= 10 ? 3 : n >= 5 ? 2 : set[k] ? 1 : 0;
-      var cell = el('div', { class: 'day l' + lvl + (k === today ? ' today' : ''), title: MV.fmt(k) + (set[k] ? ': practised' : '') }, [
-        el('i'), el('span', { text: MV.parse(k).toLocaleDateString('en-GB', { weekday: 'narrow' }) })
-      ]);
-      strip.appendChild(cell);
-    }
-    w.appendChild(el('h3', { class: 'psub', text: 'The last 14 days' }));
-    w.appendChild(strip);
-
     /* pauses */
     var pz = D.pauses();
     w.appendChild(el('h3', { class: 'psub', text: 'Your pauses' }));

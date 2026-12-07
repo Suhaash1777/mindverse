@@ -3302,20 +3302,6 @@ window.MV = window.MV || {};
     w.appendChild(stats);
     w.appendChild(el('p', { class: 'fine', text: 'Your rhythm keeps going if you miss a single day. Rest days are part of it. Start again whenever you like.' }));
 
-    /* last 14 days */
-    var set = D.practised(), today = MV.today();
-    var strip = el('div', { class: 'strip' });
-    for (var i = 13; i >= 0; i--) {
-      var k = MV.addDays(today, -i), n = D.dayDone(k);
-      var lvl = n >= 10 ? 3 : n >= 5 ? 2 : set[k] ? 1 : 0;
-      var cell = el('div', { class: 'day l' + lvl + (k === today ? ' today' : ''), title: MV.fmt(k) + (set[k] ? ': practised' : '') }, [
-        el('i'), el('span', { text: MV.parse(k).toLocaleDateString('en-GB', { weekday: 'narrow' }) })
-      ]);
-      strip.appendChild(cell);
-    }
-    w.appendChild(el('h3', { class: 'psub', text: 'The last 14 days' }));
-    w.appendChild(strip);
-
     /* pauses */
     var pz = D.pauses();
     w.appendChild(el('h3', { class: 'psub', text: 'Your pauses' }));
@@ -4535,7 +4521,7 @@ window.MV = window.MV || {};
     w.appendChild(el('h3', { class: 'psub', text: 'How much code is it?' }));
     var lcTotal = el('p', { class: 'lc-total' }), lcList = el('ul', { class: 'lc-list' });
     w.appendChild(lcTotal); w.appendChild(lcList);
-    var LC = [['mindverse.html', 196], ['css/styles.css', 802], ['js/util.js', 96], ['js/content.js', 436], ['js/extras.js', 131], ['js/state.js', 221], ['js/player.js', 90], ['js/sky.js', 692], ['js/panel.js', 273], ['js/views.js', 677], ['js/pause.js', 153], ['js/learn.js', 813], ['js/warrior.js', 137], ['js/gate.js', 68], ['js/app.js', 189]];
+    var LC = [['mindverse.html', 196], ['css/styles.css', 802], ['js/util.js', 96], ['js/content.js', 436], ['js/extras.js', 131], ['js/state.js', 221], ['js/player.js', 90], ['js/sky.js', 692], ['js/panel.js', 273], ['js/views.js', 663], ['js/pause.js', 153], ['js/learn.js', 813], ['js/warrior.js', 137], ['js/gate.js', 68], ['js/app.js', 189]];
     function paintLC(rows) {
       var t = 0; lcList.textContent = '';
       rows.forEach(function (r) { t += r[1]; lcList.appendChild(el('li', {}, [el('span', { text: r[0] }), el('b', { text: String(r[1]) })])); });
