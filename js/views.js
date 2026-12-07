@@ -380,6 +380,21 @@ window.MV = window.MV || {};
       cl.appendChild(b);
     });
     w.appendChild(cl);
+    var ra = el('button', { type: 'button', class: 'btn small rst', text: 'Reset all stars' }), raT = null;
+    ra.disabled = D.total() === 0 && !Object.keys(D.allAns ? D.allAns() : {}).length;
+    ra.addEventListener('click', function () {
+      if (!ra.classList.contains('armed')) {
+        ra.classList.add('armed'); ra.textContent = 'Press again to unlight all stars';
+        raT = setTimeout(function () { ra.classList.remove('armed'); ra.textContent = 'Reset all stars'; }, 4000);
+        return;
+      }
+      clearTimeout(raT);
+      var kept = D.unlightAll();
+      if (MV.sky && MV.sky.refresh) MV.sky.refresh();
+      MV.toast(kept ? 'All stars unlit. Everything was cleared and only your reflections are saved in your journal.' : 'All stars unlit. Everything saved for them was cleared.');
+      MV.go.view('progress');
+    });
+    w.appendChild(ra);
 
     /* what you did each day: pick 7 days or a month, then a day */
     w.appendChild(el('h3', { class: 'psub', text: 'What you did each day' }));

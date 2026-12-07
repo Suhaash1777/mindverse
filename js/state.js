@@ -53,6 +53,16 @@ window.MV = window.MV || {};
       D.setDone(ci, j, false);
       return kept;
     },
+    /* Unlight every star. Reflections are copied into the journal first, just like a single unlight. Returns how many reflections were kept. */
+    unlightAll: function () {
+      var keys = Object.keys(done).concat(Object.keys(ans)), seen = {}, kept = 0;
+      keys.forEach(function (k) {
+        if (seen[k]) return; seen[k] = 1;
+        var p = k.split('-');
+        if (D.unlight(+p[0], +p[1])) kept++;
+      });
+      return kept;
+    },
     lit: function (ci) {
       var n = 0;
       for (var j = 0; j < 6; j++) if (done[ci + '-' + j]) n++;
