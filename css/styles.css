@@ -745,3 +745,6 @@ canvas.grabbing { cursor: grabbing; }
 .p-back { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 12px; padding: 6px 12px 6px 10px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255, 255, 255, .04); color: var(--ink); font: 500 11px/1 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; cursor: pointer; }
 .p-back:hover { border-color: var(--c, var(--gold)); color: var(--c, var(--gold)); }
 .p-back:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.field[hidden] { display: none; }
+.jbody input[type="file"] { display: block; margin: 8px 0 12px; max-width: 100%; color: var(--muted); font: 12px/1.4 var(--font-mono); }
+.jbody input[type="file"]::file-selector-button { margin-right: 10px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255, 255, 255, .05); color: var(--ink); font: 500 11px/1 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; cursor: pointer; }
