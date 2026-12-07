@@ -43,7 +43,11 @@ window.MV = window.MV || {};
     { id: 'happier', t: `Becoming happier and enjoying everyday life`, c: '#f6dc94',
       intro: `Slow down and tune in to the small pleasures that are already here.`,
       s: [`Picture an ordinary part of your day, like a warm drink or a walk.`, `Slow it down. Notice the colours, sounds and textures.`, `Let yourself feel the small pleasure fully, without rushing on.`, `Think of one person or thing you are grateful for and feel the warmth.`, `See yourself moving through your day with lightness.`, `Smile gently and carry this noticing into your day.`],
-      q: [`Which small things make me happy?`, `What do I rush through that I would like to enjoy?`, `What will I savour today?`] }
+      q: [`Which small things make me happy?`, `What do I rush through that I would like to enjoy?`, `What will I savour today?`] },
+    { id: 'discipline', t: `Discipline: beating doomscrolling and procrastination`, c: '#ffb27a',
+      intro: `Rehearse the exact moment you reach for your phone or put the task off, and practise choosing differently.`,
+      s: [`Picture the moment you usually drift. Maybe you sit down to work, and your hand reaches for your phone.`, `Notice the urge before you act on it. It is a small pull, a bit of boredom or a bit of dread about the task.`, `Say to yourself, "That is just an urge. It will pass." Watch it rise, peak and fade, like a wave.`, `Now see the phone face down, out of reach. Putting it there took five seconds, and it made the choice for you.`, `Turn to the task and promise yourself only two minutes. See yourself starting the smallest first step.`, `Feel the shift after a few minutes. The dread has gone, and you are simply doing the work.`, `See yourself finish the session and feel proud. You chose what you wanted over what was easy.`],
+      q: [`When do I doomscroll or put things off most, and what am I usually avoiding?`, `What would make the distraction harder to reach, like phone in another room, app limits or logging out?`, `What is the two minute first step for the thing I keep delaying?`] }
   ];
 
   MV.PROMPTS = [

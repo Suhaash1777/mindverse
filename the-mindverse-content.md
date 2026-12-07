@@ -1368,6 +1368,18 @@ Contents: 1. The 8 constellations and 48 topics, 2. Links between topics, 3. Stu
 5. See yourself moving through your day with lightness.
 6. Smile gently and carry this noticing into your day.
 
+### Discipline: beating doomscrolling and procrastination
+
+*Rehearse the exact moment you reach for your phone or put the task off, and practise choosing differently.*
+
+1. Picture the moment you usually drift. Maybe you sit down to work, and your hand reaches for your phone.
+2. Notice the urge before you act on it. It is a small pull, a bit of boredom or a bit of dread about the task.
+3. Say to yourself, "That is just an urge. It will pass." Watch it rise, peak and fade, like a wave.
+4. Now see the phone face down, out of reach. Putting it there took five seconds, and it made the choice for you.
+5. Turn to the task and promise yourself only two minutes. See yourself starting the smallest first step.
+6. Feel the shift after a few minutes. The dread has gone, and you are simply doing the work.
+7. See yourself finish the session and feel proud. You chose what you wanted over what was easy.
+
 ## 4. Pause prompts
 
 - Who do I want to be today?
