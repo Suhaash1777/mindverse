@@ -262,7 +262,7 @@ Contents: 1. The 8 constellations and 48 topics, 2. Links between topics, 3. Stu
 - Watch it like a wave: it rises, peaks and falls.
 - See yourself calm on the other side, proud and ahead.
 
-**F. Real-world challenge:** The next time you feel a strong urge today, wait ten minutes before deciding.
+**F. Real-world challenge:** The next time you feel a strong urge today, wait ten minutes before deciding. Waiting for gratification might seem stupid, but at the same time it is something to be proud of. Say you are trying to lose weight and you want that chocolate bar, but you do not eat it. You might feel sad, but you should not. You should feel proud, because not eating that one chocolate bar will add up every day. Then, boom, the day it happens, you are already happy from before and you are even happier now. Delayed gratification is not about delaying happiness. That is completely wrong. It is about enjoying life and controlling yourself, and then being happier about something you did before that only shows now.
 
 #### 2.5 Streaks and recovery
 
