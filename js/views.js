@@ -187,7 +187,12 @@ window.MV = window.MV || {};
       sess.appendChild(el('h4', { class: 'sq', text: 'Record a reflection' }));
       sess.appendChild(textField('sr-' + sc.id, s.r, function (v) { s.r = v; s.ts = Date.now(); save(); }, 'How did that feel? What stood out?', 4));
       sess.appendChild(el('div', { class: 'srow2' }, [
-        el('button', { type: 'button', class: 'btn solid', text: 'Mark as practised', onclick: function () { D.studioMark(sc.id); marked = true; MV.toast('Scene practised. Lovely.'); } }),
+        el('button', { type: 'button', class: 'btn solid', text: 'Mark as practised', onclick: function (ev) {
+          var btn = ev.currentTarget; if (btn.disabled) return;
+          D.studioMark(sc.id); marked = true; MV.toast('Scene practised. Lovely.');
+          btn.disabled = true; btn.textContent = 'Practised \u2713';
+          setTimeout(function () { MV.stopPlayers(); sess.hidden = true; grid.hidden = false; MV.views.open('studio'); }, 1100);
+        } }),
         el('span', { class: 'fine', text: 'Saved as you type.' })
       ]));
       root.scrollTop = 0;
