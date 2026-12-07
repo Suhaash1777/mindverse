@@ -443,14 +443,42 @@ window.MV = window.MV || {};
 
   /* ================= MENTAL CRASH OUT (lives in the Studio, early design, content to come) ================= */
   function crashScene() {
+    var SL = [
+      { h: 'Welcome to the Positivity Laboratory! \u2728', p: ['Life can sometimes feel overwhelming. Perhaps you\u2019ve had a difficult day, your mind is full of thoughts, or you simply need a little time away from everything.', 'Whatever brings you here, this is your space to pause, unwind and enjoy a little something for yourself.'] },
+      { h: 'No pressure, no rules', p: ['There are no expectations, no pressure and certainly no rules. You don\u2019t have to do anything you don\u2019t feel like doing.', 'Instead, why not try something different?'] },
+      { h: '\uD83C\uDFB5 Listen to your favourite music', p: ['Put on a song you love, discover something new or simply lose yourself in the music.'] },
+      { h: '\uD83C\uDFAE Play a game', p: ['Enjoy a few puzzles, challenges or fun little games to give your mind something different to focus on.'] },
+      { h: '\uD83D\uDE02 Have a little laugh', p: ['Discover funny moments, amusing surprises and things that might bring a smile to your face.'] },
+      { h: '\uD83C\uDF0D Explore something fascinating', p: ['Discover incredible facts, curious places, amazing animals and wonderful things about our world.'] },
+      { h: '\uD83C\uDFA8 Get creative', p: ['Draw, paint, create or let your imagination take you somewhere new.'] },
+      { h: '\uD83C\uDF3F Take a moment to relax', p: ['Enjoy calming sounds, peaceful surroundings or a little breathing space.'] },
+      { h: '\uD83D\uDCAC Have a chat', p: ['Talk about your day, share your thoughts or simply enjoy a friendly conversation.'] },
+      { h: 'Remember', p: ['You don\u2019t have to change your mood, solve your problems or have everything figured out.', 'Sometimes it\u2019s enough to take a little time for yourself, discover something enjoyable and remember that there are still plenty of little things in life worth smiling about.'] },
+      { h: 'So, make yourself comfortable.', p: ['Your time. Your space. Your Mindverse. \u2764\uFE0F'] }
+    ], i = 0;
+    var slide = el('div', { class: 'crash-slide', 'aria-live': 'polite' });
+    var dots = el('div', { class: 'crash-dots', 'aria-hidden': 'true' });
+    SL.forEach(function () { dots.appendChild(el('i')); });
+    var back = el('button', { type: 'button', class: 'crash-arrow', 'aria-label': 'Previous', text: '\u2190' });
+    var next = el('button', { type: 'button', class: 'crash-arrow solid', 'aria-label': 'Next', text: '\u2192' });
+    function show(n) {
+      i = Math.max(0, Math.min(SL.length - 1, n));
+      slide.textContent = '';
+      slide.appendChild(el('p', { class: 'crash-say', text: SL[i].h }));
+      SL[i].p.forEach(function (t) { slide.appendChild(el('p', { class: 'crash-p', text: t })); });
+      Array.prototype.forEach.call(dots.children, function (d, k) { d.classList.toggle('on', k === i); });
+      back.disabled = i === 0;
+      next.disabled = i === SL.length - 1;
+    }
+    back.addEventListener('click', function () { show(i - 1); });
+    next.addEventListener('click', function () { show(i + 1); });
+    show(0);
     return el('div', { class: 'crash' }, [
       el('div', { class: 'crash-art' }, [MV.panda.make()]),
       el('div', { class: 'crash-txt' }, [
         el('p', { class: 'wname', text: 'The Friendly Giant Panda Warrior' }),
-        el('p', { class: 'crash-say', text: 'Hey there, buddy.' }),
-        el('p', { class: 'crash-p', text: 'So you are here. Why? Because everything is going wrong in your life.' }),
-        el('p', { class: 'crash-p', text: 'I am not here to judge or give advice. I am just here to sit with you.' }),
-        el('p', { class: 'crash-p', text: 'I cannot imagine the pain you are feeling, and I hope I can help, but I am unsure. So just sit with me, and let me tell you positive stories that can make you laugh or smile.' })
+        slide,
+        el('div', { class: 'crash-nav' }, [back, dots, next])
       ])
     ]);
   }
