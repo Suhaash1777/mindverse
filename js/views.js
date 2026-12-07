@@ -131,6 +131,24 @@ window.MV = window.MV || {};
     sess.hidden = true;
     w.appendChild(sess);
 
+    var cc = el('button', { type: 'button', class: 'scard' }, [
+      el('span', { class: 'sfig sfig-pnd', 'aria-hidden': 'true' }, [MV.panda.make()]),
+      el('span', { class: 'st', text: 'Mental crash out' }),
+      el('span', { class: 'sc', text: 'With the Friendly Giant Panda Warrior' })
+    ]);
+    cc.style.setProperty('--c', '#8b6ff0');
+    cc.addEventListener('click', function () {
+      MV.stopPlayers();
+      grid.hidden = true; sess.hidden = false; sess.textContent = '';
+      sess.style.setProperty('--c', '#8b6ff0');
+      sess.appendChild(el('button', { type: 'button', class: 'btn small back', text: 'All scenes', onclick: function () { sess.hidden = true; grid.hidden = false; MV.views.open('studio'); } }));
+      sess.appendChild(el('h3', { class: 'sh', text: 'Mental crash out' }));
+      sess.appendChild(el('p', { class: 'sintro', text: 'A space for the hard moments. The content is still to come, this is the first look.' }));
+      sess.appendChild(crashScene());
+      root.scrollTop = 0;
+    });
+    grid.appendChild(cc);
+
     MV.STUDIO.forEach(function (sc, idx) {
       var s = D.studio(sc.id);
       var b = el('button', { type: 'button', class: 'scard' }, [
@@ -387,23 +405,19 @@ window.MV = window.MV || {};
     else if (MV.S.view === 'progress') MV.views.open('progress');
   });
 
-  /* ================= MENTAL CRASH OUT (early design, content to come) ================= */
-  function renderCrash(w) {
-    w.appendChild(head('Mental crash out', 'A space for the hard moments. The content is still to come, this is the first look.'));
-    var scene = el('div', { class: 'crash' }, [
-      el('div', { class: 'crash-art' }, [
-        MV.panda.make()
-      ]),
+  /* ================= MENTAL CRASH OUT (lives in the Studio, early design, content to come) ================= */
+  function crashScene() {
+    return el('div', { class: 'crash' }, [
+      el('div', { class: 'crash-art' }, [MV.panda.make()]),
       el('div', { class: 'crash-txt' }, [
         el('p', { class: 'wname', text: 'The Friendly Giant Panda Warrior' }),
         el('p', { class: 'crash-say', text: 'Rough day? Come and sit with me. We will figure out the rest later.' }),
         el('p', { class: 'fine', text: 'Early design. Tell me what this page needs to do.' })
       ])
     ]);
-    w.appendChild(scene);
   }
 
-  var R = { crash: renderCrash, today: renderToday, studio: renderStudio, journal: renderJournal, progress: renderProgress, code: function (w) { MV.learn.render(w); } };
+  var R = { today: renderToday, studio: renderStudio, journal: renderJournal, progress: renderProgress, code: function (w) { MV.learn.render(w); } };
 
   MV.views = {
     init: function () { root = document.getElementById('view'); },

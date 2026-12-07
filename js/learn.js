@@ -754,7 +754,7 @@ window.MV = window.MV || {};
     w.appendChild(el('h3', { class: 'psub', text: 'How much code is it?' }));
     var lcTotal = el('p', { class: 'lc-total' }), lcList = el('ul', { class: 'lc-list' });
     w.appendChild(lcTotal); w.appendChild(lcList);
-    var LC = [['mindverse.html', 142], ['css/styles.css', 671], ['js/util.js', 96], ['js/content.js', 436], ['js/extras.js', 116], ['js/state.js', 176], ['js/player.js', 90], ['js/sky.js', 692], ['js/panel.js', 247], ['js/views.js', 425], ['js/pause.js', 153], ['js/learn.js', 832], ['js/warrior.js', 137], ['js/gate.js', 68], ['js/app.js', 162]];
+    var LC = [['mindverse.html', 142], ['css/styles.css', 674], ['js/util.js', 96], ['js/content.js', 436], ['js/extras.js', 116], ['js/state.js', 176], ['js/player.js', 90], ['js/sky.js', 692], ['js/panel.js', 247], ['js/views.js', 439], ['js/pause.js', 153], ['js/learn.js', 832], ['js/warrior.js', 137], ['js/gate.js', 68], ['js/app.js', 161]];
     function paintLC(rows) {
       var t = 0; lcList.textContent = '';
       rows.forEach(function (r) { t += r[1]; lcList.appendChild(el('li', {}, [el('span', { text: r[0] }), el('b', { text: String(r[1]) })])); });

@@ -156,7 +156,10 @@ window.MV = window.MV || {};
   MV.panda = {
     make: function () {
       var d = document.createElement('div');
-      d.innerHTML = '<svg class="pnd" viewBox="-40 0 480 490" role="img" aria-label="The Friendly Giant Panda Warrior, a purple space panda in full armour and helmet with glowing eyes and a big bamboo sword on his back">' + art() + '</svg>';
+      /* each copy gets its own gradient ids, so a copy inside a hidden container never breaks another */
+      var n = (MV.panda._n = (MV.panda._n || 0) + 1);
+      var uid = function (str) { return str.replace(/(url\(#|id=")(pnd[A-Za-z]+)/g, function (m, a, b) { return a + b + n; }); };
+      d.innerHTML = uid( '<svg class="pnd" viewBox="-40 0 480 490" role="img" aria-label="The Friendly Giant Panda Warrior, a purple space panda in full armour and helmet with glowing eyes and a big bamboo sword on his back">' + art() + '</svg>');
       return d.firstChild;
     }
   };

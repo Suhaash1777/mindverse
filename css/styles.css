@@ -669,3 +669,6 @@ canvas.grabbing { cursor: grabbing; }
 .pnd-eye { animation: pndglow 3.6s ease-in-out infinite; }
 @keyframes pndglow { 0%, 100% { opacity: 1; } 50% { opacity: .62; } }
 @media (prefers-reduced-motion: reduce) { .pnd-eye { animation: none; } }
+
+.sfig-pnd { width: 104px; height: 106px; }
+.sfig-pnd .pnd { width: 100%; height: 100%; animation: none; filter: none; }
