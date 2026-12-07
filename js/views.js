@@ -44,7 +44,24 @@ window.MV = window.MV || {};
       stepBox.appendChild(el('strong', { text: 'You have completed the 30-day programme.' }));
     }
     w.appendChild(el('blockquote', { class: 'mq' }, [el('p', { text: 'Show me how good it gets.' }), el('cite', { text: 'Maya Raichoora' })]));
-    w.appendChild(el('div', { class: 'todaytop' }, [ringWrap, el('div', { class: 'todaymsg' }, [msg, stepBox])]));
+    var rst = el('button', { type: 'button', class: 'btn small rst', text: 'Reset today' });
+    var rstT = null;
+    rst.addEventListener('click', function () {
+      if (!rst.classList.contains('armed')) {
+        rst.classList.add('armed'); rst.textContent = 'Press again to clear today';
+        rstT = setTimeout(function () { rst.classList.remove('armed'); rst.textContent = 'Reset today'; }, 4000);
+        return;
+      }
+      clearTimeout(rstT); rst.classList.remove('armed'); rst.textContent = 'Reset today';
+      MV.stopPlayers();
+      d.c = {}; d.n = {};
+      D.saveDaily();
+      Array.prototype.forEach.call(w.querySelectorAll('.chk'), function (b) { b.setAttribute('aria-pressed', 'false'); });
+      Array.prototype.forEach.call(w.querySelectorAll('.pholder'), function (h) { h.textContent = ''; });
+      if (todayRefresh) todayRefresh();
+      MV.toast('Today is reset. Fresh start.');
+    });
+    w.appendChild(el('div', { class: 'todaytop' }, [ringWrap, el('div', { class: 'todaymsg' }, [msg, stepBox, rst])]));
 
     var rows = [], nums = {};
     function upd() {

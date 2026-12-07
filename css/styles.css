@@ -763,3 +763,5 @@ canvas.grabbing { cursor: grabbing; }
 .crash-dots i { width: 7px; height: 7px; border-radius: 50%; background: rgba(255, 255, 255, .22); }
 .crash-dots i.on { background: var(--gold); box-shadow: 0 0 8px rgba(241, 222, 174, .7); }
 @media (max-width: 719px) { .crash-slide { min-height: 0; } .crash-nav { justify-content: center; } }
+.rst { margin-top: 12px; }
+.rst.armed { border-color: #e8a23c; color: #ffd9a0; }
