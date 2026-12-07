@@ -1,8 +1,3 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>html{color-scheme:dark}body{margin:0}[hidden]{display:none!important}</style>
 <title>The Mindverse</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -71,12 +66,22 @@ canvas.grabbing { cursor: grabbing; }
 .top { position: absolute; top: 0; left: 0; right: 0; z-index: 3; padding: 20px max(24px, env(safe-area-inset-right, 0px)) 0 max(24px, env(safe-area-inset-left, 0px)); pointer-events: none; }
 .wordmark { margin: 0; font: 600 15px/1 var(--font-display); letter-spacing: 0.34em; text-transform: uppercase; color: var(--gold); text-shadow: 0 0 18px rgba(241, 222, 174, 0.35); }
 .tagline { margin: 8px 0 0; font: 400 10.5px/1.3 var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; color: #a99ccf; }
-.moon { position: absolute; top: 14px; right: max(24px, env(safe-area-inset-right, 0px)); width: 54px; height: 54px; z-index: 3; pointer-events: none; filter: drop-shadow(0 0 14px rgba(241, 222, 174, 0.5)); animation: float 11s ease-in-out infinite alternate; }
-.moon svg { display: block; width: 100%; height: 100%; }
+.moon { position: absolute; top: 14px; right: max(24px, env(safe-area-inset-right, 0px)); width: 54px; height: auto; z-index: 3; pointer-events: auto; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 0; border: 0; background: none; color: var(--gold); -webkit-tap-highlight-color: transparent; filter: drop-shadow(0 0 14px rgba(241, 222, 174, 0.5)); animation: float 11s ease-in-out infinite alternate; }
+.moon { animation: float 11s ease-in-out infinite alternate, moonglow 3.4s ease-in-out infinite; }
+.moon:hover, .moon:focus-visible { animation-play-state: running; filter: drop-shadow(0 0 22px rgba(255, 240, 190, 0.95)) drop-shadow(0 0 48px rgba(241, 222, 174, 0.65)); }
+@keyframes moonglow { 0%, 100% { filter: drop-shadow(0 0 10px rgba(241, 222, 174, 0.55)) drop-shadow(0 0 22px rgba(241, 222, 174, 0.25)); } 50% { filter: drop-shadow(0 0 20px rgba(255, 240, 190, 0.95)) drop-shadow(0 0 44px rgba(241, 222, 174, 0.6)); } }
+.moon:focus-visible { outline: 2px solid var(--gold); outline-offset: 6px; border-radius: 12px; }
+.mq-card .mq { margin: 18px 30px 8px 0; }
+.mq-card .mq p { font-size: clamp(24px, 5vw, 30px); }
+.mslide[hidden] { display: none; }
+.moon svg { display: block; width: 54px; height: 54px; }
 @keyframes float { from { transform: translateY(0) rotate(-4deg); } to { transform: translateY(-6px) rotate(3deg); } }
 .tw { animation: twinkle 5s ease-in-out infinite; }
 .tw2 { animation-duration: 6.5s; animation-delay: -2.2s; }
 @keyframes twinkle { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
+.moon .tw { fill: #ffc93c; transform-box: fill-box; transform-origin: center; filter: drop-shadow(0 0 3px rgba(255, 190, 40, 0.95)); animation: moonburst 3.2s ease-in-out infinite; }
+.moon .tw2 { animation-duration: 4.1s; animation-delay: -1.4s; }
+@keyframes moonburst { 0%, 100% { opacity: 0.4; transform: scale(0.65) rotate(0deg); } 50% { opacity: 1; transform: scale(1.45) rotate(45deg); } }
 
 .hint { position: absolute; left: 0; right: 0; bottom: 84px; z-index: 3; margin: 0; padding-inline: max(16px, env(safe-area-inset-left, 0px)); text-align: center; font: 400 11px/1.4 var(--font-mono); letter-spacing: 0.06em; color: #a99ccf; pointer-events: none; transition: opacity 0.3s; }
 .hint-touch { display: none; }
@@ -339,7 +344,8 @@ canvas.grabbing { cursor: grabbing; }
   .top { padding-top: 16px; }
   .wordmark { font-size: 13px; }
   .tagline { font-size: 9.5px; }
-  .moon { width: 38px; height: 38px; top: 12px; }
+  .moon { width: 38px; top: 12px; }
+  .moon svg { width: 38px; height: 38px; }
   .hint { bottom: calc(var(--navh) + env(safe-area-inset-bottom, 0px) + 10px); font-size: 10.5px; }
   .mapctl { bottom: calc(var(--navh) + env(safe-area-inset-bottom, 0px) + 50px); left: max(12px, env(safe-area-inset-left, 0px)); gap: 6px; }
   .mapctl button { width: 38px; height: 38px; }
@@ -362,7 +368,7 @@ canvas.grabbing { cursor: grabbing; }
   .pd { width: 40px; height: 40px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .neb, .moon, .tw, .sfig, .sorb, .pline.fade, .view.open { animation: none; }
+  .neb, .moon, .moon .tw, .tw, .sfig, .sorb, .pline.fade, .view.open { animation: none; }
   .panel, .panel.open, .label, .hint, .toast, .tip, .nav, .scard { transition: none; }
 }
 
@@ -601,11 +607,12 @@ canvas.grabbing { cursor: grabbing; }
 .ipl-ring { left: 50%; top: 50%; width: 116px; height: 28px; margin: -14px 0 0 -58px; border-radius: 50%; border: 3px solid color-mix(in srgb, var(--a) 70%, transparent); transform: rotate(-16deg); opacity: 0; }
 .ipl-moon { right: 12px; top: 8px; width: 12px; height: 12px; border-radius: 50%; background: radial-gradient(circle at 32% 28%, #fff, #bdb6e8 60%, #6a63a8); box-shadow: 0 0 10px rgba(220, 215, 255, 0.5); opacity: 0; }
 .ipl.p1 .ipl-ring, .ipl.p3 .ipl-ring { opacity: 1; }
-.ipl.p2 .ipl-moon, .ipl.p5 .ipl-moon, .ipl.p4 .ipl-moon { opacity: 1; }
+.ipl.p2 .ipl-moon, .ipl.p5 .ipl-moon, .ipl.p4 .ipl-moon, .ipl.p6 .ipl-moon { opacity: 1; }
 .ipl.p2 { --a: #bfd2ff; --b: #5a6fe0; --c: #1d1b63; }
 .ipl.p3 { --a: #b6f5e6; --b: #2fae9c; --c: #0e3a47; }
 .ipl.p4 { --a: #ffd2e6; --b: #d8628f; --c: #4a1650; }
-.ipl.p5 { --a: #e6dcff; --b: #8a6fe0; --c: #2c1a63; }
+.ipl.p5 { --a: #d6f1ff; --b: #4fb2e8; --c: #123a66; }
+.ipl.p6 { --a: #e6dcff; --b: #8a6fe0; --c: #2c1a63; }
 @media (prefers-reduced-motion: reduce) { .ipl, .ipl-body::after { animation: none; } }
 
 /* ---------- four exploding stars, one per corner, coloured to match each card's planet ---------- */
@@ -613,7 +620,8 @@ canvas.grabbing { cursor: grabbing; }
 .intro-card[data-p="2"] { --sa: #bfd2ff; --sb: #6a82f0; }
 .intro-card[data-p="3"] { --sa: #b6f5e6; --sb: #2fc4aa; }
 .intro-card[data-p="4"] { --sa: #ffd2e6; --sb: #e8709f; }
-.intro-card[data-p="5"] { --sa: #e6dcff; --sb: #9a7cf0; }
+.intro-card[data-p="5"] { --sa: #d6f1ff; --sb: #4fb2e8; }
+.intro-card[data-p="6"] { --sa: #e6dcff; --sb: #9a7cf0; }
 .intro-card::before, .intro-card::after, .inav::before, .inav::after { content: ""; position: absolute; width: 150px; height: 150px; margin: -75px 0 0 -75px; border-radius: 50%; pointer-events: none;
   background:
     radial-gradient(circle, #fff 0, var(--sa) 5%, color-mix(in srgb, var(--sb) 75%, transparent) 12%, color-mix(in srgb, var(--sb) 25%, transparent) 28%, transparent 48%),
@@ -720,6 +728,34 @@ canvas.grabbing { cursor: grabbing; }
 .lk-why { margin: 0; color: #cfc8f2; line-height: 1.5; font-size: 14px; }
 @media (max-width: 719px) { .lk { grid-template-columns: minmax(0, 1fr); gap: 16px; } .lk-lab { font-size: 15px; } }
 @media (prefers-reduced-motion: reduce) { .lk-line, .lk-node { transition: none; } }
+
+/* ---------- The Black Knight: the Ancient Warrior in glowing black ---------- */
+.sfig-knt { filter: drop-shadow(0 0 6px rgba(255, 214, 120, .9)) drop-shadow(0 0 18px rgba(226, 178, 90, .7)); }
+.talk-art .wr { display: block; width: 100%; height: auto; animation: kntpulse 3.6s ease-in-out infinite; }
+@keyframes kntpulse { 0%, 100% { filter: drop-shadow(0 0 6px rgba(255, 214, 120, .8)) drop-shadow(0 0 20px rgba(226, 178, 90, .55)); } 50% { filter: drop-shadow(0 0 10px rgba(255, 230, 160, 1)) drop-shadow(0 0 34px rgba(226, 178, 90, .85)); } }
+@media (prefers-reduced-motion: reduce) { .talk-art .wr { animation: none; } }
+.talk { margin: 6px 0 22px; padding: 18px 20px 6px; border-radius: 18px; border: 1px solid rgba(226, 178, 90, .35); background: linear-gradient(180deg, rgba(40, 30, 70, .55), rgba(10, 10, 34, .55)); }
+.talk-art { width: min(52%, 190px); margin: 0 auto 8px; }
+.talk-h { margin: 16px 0 4px; font: 600 12px/1.3 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+.talk-p { margin: 0 0 14px; font-size: 15px; line-height: 1.65; color: #d6d1f2; }
+.sgrid[hidden], .session[hidden] { display: none; }
+
+/* ---------- How to use popup ---------- */
+.howto-list { margin: 4px 0 8px; padding: 0; list-style: none; counter-reset: h; }
+.howto-list li { counter-increment: h; position: relative; margin: 0 0 12px; padding-left: 38px; font-size: 15px; line-height: 1.6; color: #d6d1f2; }
+.howto-list li::before { content: counter(h); position: absolute; left: 0; top: 1px; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font: 600 12px/1 var(--font-mono); color: #0c0a22; background: linear-gradient(180deg, #fff2c9, #e2b25a); box-shadow: 0 0 12px rgba(226, 178, 90, .5); }
+.howto-list strong { color: var(--gold); font-weight: 600; }
+.howto-act { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; margin-top: 14px; }
+.howto-act .btn { margin: 0; }
+
+/* ---------- panel back button ---------- */
+.p-back { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 12px; padding: 6px 12px 6px 10px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255, 255, 255, .04); color: var(--ink); font: 500 11px/1 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; cursor: pointer; }
+.p-back:hover { border-color: var(--c, var(--gold)); color: var(--c, var(--gold)); }
+.p-back:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.field[hidden] { display: none; }
+.jbody input[type="file"] { display: block; margin: 8px 0 12px; max-width: 100%; color: var(--muted); font: 12px/1.4 var(--font-mono); }
+.jbody input[type="file"]::file-selector-button { margin-right: 10px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255, 255, 255, .05); color: var(--ink); font: 500 11px/1 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; cursor: pointer; }
+
 </style>
 
 <main class="stage" id="stage">
@@ -739,8 +775,8 @@ canvas.grabbing { cursor: grabbing; }
     <span class="hole-txt">Click here</span>
   </button>
 
-  <div class="moon" aria-hidden="true">
-    <svg viewBox="0 0 64 64" focusable="false">
+  <button class="moon" id="moon" type="button" aria-label="Click the moon for a message" aria-haspopup="dialog">
+    <svg viewBox="0 0 64 64" focusable="false" aria-hidden="true">
       <defs>
         <mask id="cmask"><rect width="64" height="64" fill="#fff"/><circle cx="41" cy="26" r="22" fill="#000"/></mask>
         <radialGradient id="cgrad" cx="30%" cy="40%" r="80%"><stop offset="0" stop-color="#fff6dc"/><stop offset="1" stop-color="#e3c78c"/></radialGradient>
@@ -750,7 +786,7 @@ canvas.grabbing { cursor: grabbing; }
       <g transform="translate(46 24) scale(.55)"><path class="tw tw2" fill="#f6e6bb" d="M0 -6Q.8 -.8 6 0Q.8 .8 0 6Q-.8 .8 -6 0Q-.8 -.8 0 -6Z"/></g>
       <g transform="translate(12 10) scale(.5)"><path class="tw" fill="#f6e6bb" d="M0 -6Q.8 -.8 6 0Q.8 .8 0 6Q-.8 .8 -6 0Q-.8 -.8 0 -6Z"/></g>
     </svg>
-  </div>
+  </button>
 
   <div class="labels" id="labels">
     <button class="me-btn" id="me-btn" type="button" aria-label="Open ME, the centre of the map">ME</button>
@@ -760,6 +796,7 @@ canvas.grabbing { cursor: grabbing; }
     <button type="button" id="z-in" aria-label="Zoom in"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M9 3v12M3 9h12"/></svg></button>
     <button type="button" id="z-out" aria-label="Zoom out"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 9h12"/></svg></button>
     <button type="button" id="z-home" aria-label="Return to the central map" title="Return to the central map"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="9" r="2.4" fill="currentColor"/><circle cx="9" cy="9" r="6.2"/></svg></button>
+    <button type="button" id="helpbtn" aria-label="How to use the Mindverse" title="How to use this" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 6.9a2.5 2.5 0 1 1 3.6 2.2c-.8.45-1.2.9-1.2 1.8"/><circle cx="9" cy="13.6" r=".6" fill="currentColor"/></svg></button>
   </div>
 
   <p class="hint">
@@ -785,30 +822,37 @@ canvas.grabbing { cursor: grabbing; }
     <div class="intro-card">
       <button class="close" id="intro-x" type="button" aria-label="Close"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 4l10 10M14 4L4 14"/></svg></button>
       <div class="icards" id="icards">
-        <section class="icard" aria-label="Card 1 of 5">
+        <section class="icard" aria-label="Card 1 of 6">
           <p class="p-eyebrow"><span>Welcome</span></p>
           <h2 id="intro-h" tabindex="-1">So you may be wondering what this is</h2>
           <p>Essentially, this is a mental training network where we train our brain and use neuroplasticity to our advantage.</p>
           <p>It works like a gym, but for your mind. A little each day, done slowly and on purpose.</p>
+          <p>Not sure where to start? Click the <strong>question mark</strong> at the bottom left of the map for a guide.</p>
         </section>
-        <section class="icard" aria-label="Card 2 of 5">
+        <section class="icard" aria-label="Card 2 of 6">
           <p class="p-eyebrow"><span>The idea</span></p>
           <h2 tabindex="-1">Your brain changes with practice</h2>
           <p>Neuroplasticity means your brain rewires itself around whatever you repeat. Think the same calm thought often enough and it becomes easier to reach.</p>
           <p>So instead of waiting to feel confident or motivated, you practise the habits that build those things.</p>
         </section>
-        <section class="icard" aria-label="Card 3 of 5">
+        <section class="icard" aria-label="Card 3 of 6">
           <p class="p-eyebrow"><span>The map</span></p>
           <h2 tabindex="-1">Eight constellations, one mind</h2>
           <p>Each glowing constellation is a skill, like Confidence. Each star inside it is a lesson. Tap a star to open it.</p>
           <p>Every lesson has the same parts: understand it, why it matters, a technique, questions to ask yourself, a visualisation and a real-world challenge.</p>
         </section>
-        <section class="icard" aria-label="Card 4 of 5">
+        <section class="icard" aria-label="Card 4 of 6">
           <p class="p-eyebrow"><span>Daily practice</span></p>
           <h2 tabindex="-1">What to do each day</h2>
           <p><strong>Links</strong> shows how the constellations connect. <strong>Today</strong> gives you a short routine. <strong>Studio</strong> has guided visualisations with the Ancient Warrior. <strong>Pause</strong> is for when you need to slow down. <strong>Journal</strong> and <strong>Progress</strong> keep track of how you are doing across the 30 days.</p>
         </section>
-        <section class="icard" aria-label="Card 5 of 5">
+        <section class="icard" aria-label="Card 5 of 6">
+          <p class="p-eyebrow"><span>Real examples</span></p>
+          <h2 tabindex="-1">Athletes train their minds too</h2>
+          <p><strong>Eileen Gu</strong> is an Olympic freestyle skier. In one of her videos she talks about how people can control what they think, and how they think, using neuroplasticity.</p>
+          <p>I think that is one example of athletes training their minds as well as their bodies. There are so many more, and this page only covers a small part of mental fitness.</p>
+        </section>
+        <section class="icard" aria-label="Card 6 of 6">
           <p class="p-eyebrow"><span>Where it comes from</span></p>
           <h2 tabindex="-1">The inspiration, and why I made this</h2>
           <p><a href="https://www.linkedin.com/in/maya-raichoora/" target="_blank" rel="noopener noreferrer">Maya Raichoora</a> has been a big inspiration for this. She is building a mental fitness community and doing something amazing, so go and check her out.</p>
@@ -823,6 +867,36 @@ canvas.grabbing { cursor: grabbing; }
         <div class="idots" id="idots" aria-hidden="true"></div>
         <button class="btn solid small" id="intro-next" type="button">Next</button>
       </div>
+    </div>
+  </div>
+  <div class="intro" id="moonq" role="dialog" aria-modal="true" aria-label="A message from the moon" hidden>
+    <div class="intro-card mq-card" data-p="1">
+      <button class="close" id="moonq-x" type="button" aria-label="Close"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 4l10 10M14 4L4 14"/></svg></button>
+      <section class="mslide" id="moonq-1" aria-label="Message 1 of 2">
+        <blockquote class="mq"><p>Thinking you're no-good and worthless is the worst thing you can do.</p><cite>Nobita Nobi</cite></blockquote>
+      </section>
+      <section class="mslide" id="moonq-2" aria-label="Message 2 of 2" hidden>
+        <blockquote class="mq"><p>Life is a marathon, not a sprint. Take your time.</p></blockquote>
+      </section>
+      <div class="inav">
+        <button class="btn small" id="moonq-back" type="button">Back</button>
+        <div class="idots" id="moonq-dots" aria-hidden="true"><i class="on"></i><i></i></div>
+        <button class="btn solid small" id="moonq-next" type="button">Next</button>
+      </div>
+    </div>
+  </div>
+  <div class="intro" id="howto" role="dialog" aria-modal="true" aria-labelledby="howto-h" hidden>
+    <div class="intro-card" data-p="3">
+      <button class="close" id="howto-x" type="button" aria-label="Close"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 4l10 10M14 4L4 14"/></svg></button>
+      <p class="p-eyebrow"><span>How to use this</span></p>
+      <h2 id="howto-h" tabindex="-1">Start here, then come back every day</h2>
+      <ol class="howto-list">
+        <li><strong>Click on ME</strong> in the middle of the map, then explore what the different constellations are.</li>
+        <li>Each constellation has a set number of tasks to do. You can do any of them on any day.</li>
+        <li>The goal is to repeat this <strong>every single day</strong>. Do one constellation, or a couple of stars, each day.</li>
+        <li>The <strong>Links</strong> tab shows how the constellations relate. While you learn one skill, you are also developing another skill in a different area.</li>
+      </ol>
+      <div class="howto-act"><button class="btn small" id="howto-links" type="button">Open Links</button><button class="btn solid small" id="howto-done" type="button">Got it</button></div>
     </div>
   </div>
   <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-h" hidden>
@@ -940,6 +1014,7 @@ window.MV = window.MV || {};
   /* Shared UI state for the map and the panel. */
   MV.S = { sel: null, star: null, hover: null, hoverStar: null, view: 'map' };
 })(window.MV);
+
 </script>
 <script>
 /* Constellations, all 48 topics, and the links between related topics. */
@@ -995,35 +1070,35 @@ window.MV = window.MV || {};
         t: [`Keep a proof list. Write down three times you handled something you doubted you could.`, `Swap "I can't do this" for "I can't do this yet", then name one small next step.`, `Example: Before a hard task, read your proof list aloud, then do the first five minutes.`],
         q: [`What is something I once doubted I could do, and did anyway?`, `Where do I wait to feel ready before I act?`, `What would I try this month if I trusted myself a bit more?`],
         v: [`Remember a moment when you handled something difficult. Notice how your body felt.`, `Now picture a challenge coming up. See yourself walking into it with that same steadiness.`, `Watch yourself take the first step. Notice you do not need to feel perfect.`],
-        a: `Do one thing today that you have been postponing because you doubted yourself. Keep it small and finish it.` },
+        a: `Do one thing today that you have been postponing because you doubted yourself. Keep it small and finish it. It is scary, but doing something even though you are scared builds courage and confidence, and you need that to develop and become better. You can become better.` },
       { n: `Body language`, d: `How you stand changes how you feel.`,
         u: `Your body and mind talk to each other. Slumped shoulders and a lowered gaze tell your brain that things are not safe. An open, steady posture tells it the opposite.`,
         w: `Walking into a meeting, a party or a hard conversation, your posture shapes how you feel and how others read you.`,
         t: [`Stand tall with your shoulders back and chin level, then breathe out slowly.`, `Take up a normal amount of space. Uncross your arms and keep your hands visible.`, `Example: Before a call, stand for one minute with your feet planted and breathe low into your belly.`],
         q: [`How do I usually hold my body when I feel unsure?`, `When did I last feel physically confident, and what was I doing?`, `What small posture change could I make every day?`],
         v: [`See yourself walking into a room with your head level and your shoulders relaxed.`, `Feel your feet on the floor and your breath settle low in your belly.`, `Notice people noticing your calm, and notice that you are comfortable being seen.`],
-        a: `Set three phone reminders today. Each time one goes off, reset your posture and take one slow breath.` },
+        a: `Set three phone reminders today. Each time one goes off, reset your posture and take one slow breath. Body language is key to projecting yourself. It does not matter if you are scared inside, you have to not show it. The concept of LARPing is legit: basically faking it till you make it. So fake it. Act confident and walk confident. Walk like your favourite character and ask how they would act. For me, it would be a character who will stand his ground in any situation.` },
       { n: `Keeping promises to yourself`, d: `Self-trust is built one kept promise at a time.`,
         u: `Every time you tell yourself you will do something and then do it, you add to a quiet account of trust. Every time you break one, you take something out.`,
         w: `Confidence is mostly self-trust. If you keep your word to yourself on small things, big things start to feel possible.`,
         t: [`Make promises small enough that you cannot fail, like five minutes or one page.`, `Say the promise out loud or write it down, with a time attached.`, `Example: "At 7pm I will put on my trainers." Then do only that, and count it as a win.`],
         q: [`Which promises to myself do I break most often?`, `What would I trust myself with if I kept my word more often?`, `Which promise is too big and needs shrinking?`],
         v: [`See yourself making a small promise and keeping it, even though you feel like skipping it.`, `Feel the quiet satisfaction of doing what you said you would do.`, `Picture the same person a month from now, who has kept dozens of these small promises.`],
-        a: `Make one tiny promise to yourself for this evening. Write it down and keep it exactly.` },
+        a: `Make one tiny promise to yourself for this evening. Write it down and keep it exactly. It is okay to break promises you have committed to, like not overeating or going to the gym. At the end of the day you are human, and it is okay to rest for a day or a week. You could be going through a tough time, but that is fine. You are only human, so do not worry if you cannot keep one promise. You can always start again tomorrow. Just believe in yourself.` },
       { n: `Speaking up`, d: `Say the thing, kindly and clearly.`,
         u: `Speaking up means sharing an opinion, a need or a boundary when staying quiet would be easier. It is not about being loud. It is about being honest and calm.`,
         w: `Staying quiet builds resentment and leaves you unseen. Speaking up, even imperfectly, teaches you that the world does not fall apart when you do.`,
         t: [`Start with a short, clear sentence like "I see it differently" or "I need a bit more time".`, `Slow down. Lower your pace and finish your sentence, even if your voice shakes.`, `Example: In a group chat or meeting, share one view in the first ten minutes instead of waiting for the end.`],
         q: [`Where do I stay quiet when I would like to speak?`, `What am I really afraid will happen if I do?`, `What is the smallest way I could practise this today?`],
         v: [`Picture a moment where you would normally stay silent.`, `See yourself take a breath and say your point in one steady sentence.`, `Notice the room stays calm, and feel the relief of having been honest.`],
-        a: `Share one honest opinion today in a place where you would usually stay quiet.` },
+        a: `Share one honest opinion today in a place where you would usually stay quiet. Speaking up can feel like the scariest thing ever. You could be great at project teamwork, but sometimes in a new group, or in front of an interviewer, you freeze and cannot speak up, and it is so frustrating. The best thing you can do is practise speaking up daily and build it up day by day.` },
       { n: `Handling rejection`, d: `A no is information, not a verdict.`,
         u: `Rejection hurts because we are wired to want belonging. But a no is usually about fit, timing or someone else's situation, not your worth.`,
         w: `People who fear rejection stop asking, applying and reaching out, which guarantees they never get the yes. Handling it well keeps you moving.`,
         t: [`Name the feeling ("this stings") and give it a minute before you decide what it means.`, `Ask what you can learn, then separate that from what was out of your hands.`, `Example: After a rejection, send one more application or message within 48 hours.`],
         q: [`What is the worst rejection I remember, and how did I recover?`, `What did I tell myself it meant about me?`, `What would I ask for if I expected a no and knew I would survive it?`],
         v: [`Picture receiving a no. Feel the sting rise.`, `Breathe out slowly and watch the feeling peak and then soften.`, `See yourself thanking them, closing the door gently and moving on to the next try.`],
-        a: `Ask for something this week where a no is likely, like a favour, a discount or an opportunity.` },
+        a: `Ask for something this week where a no is likely, like a favour, a discount or an opportunity. Rejection can feel like the worst thing out there, but the more you experience it and do not take it to heart, oh my days, you will become unstoppable. I tell you.` },
       { n: `Other people's opinions`, d: `You can care about people without being run by them.`,
         u: `Most people think about themselves far more than they think about you. Their opinions are real, but they are not facts about who you are.`,
         w: `Worrying about judgment shrinks your choices. Loosening it frees you to speak, dress, try and fail in ways that are truer to you.`,
@@ -1054,21 +1129,21 @@ window.MV = window.MV || {};
         t: [`Put your phone out of reach when you need to focus.`, `Lay out what you need the night before, like gym clothes or a book.`, `Example: Move social media apps off your home screen and log out after each use.`],
         q: [`Which part of my environment pulls me off track?`, `What could I make easier to start?`, `Who or what around me helps most?`],
         v: [`See your space arranged so the right action is the obvious one.`, `Feel how calm it is when distractions are out of sight.`, `Picture yourself moving through the day with almost no effort.`],
-        a: `Change one thing in your surroundings today to make a good habit easier or a bad one harder.` },
+        a: `Change one thing in your surroundings today to make a good habit easier or a bad one harder. Environment is a big thing. It could be the people you hang out with, or even your bedroom. When I am at home I slack so much, but just by going to a cafe or meeting a friend to do work, my productivity goes up 10x.` },
       { n: `Delaying gratification`, d: `Choosing what you want most over what you want now.`,
         u: `Delaying gratification means pausing before an easy reward so you can get a better one later. The urge usually rises and fades within minutes.`,
         w: `Most goals ask you to pass on small pleasures today. Being comfortable with that wait is a core strength.`,
         t: [`Name the urge and wait ten minutes before acting on it.`, `Remind yourself of the bigger reward you are protecting.`, `Example: Before buying or snacking, set a ten minute timer and do something else.`],
         q: [`Which short term pleasure costs me the most?`, `What is the bigger thing I want instead?`, `How does the urge feel when I let it pass?`],
         v: [`Picture an urge showing up, strong and loud.`, `Watch it like a wave: it rises, peaks and falls.`, `See yourself calm on the other side, proud and ahead.`],
-        a: `The next time you feel a strong urge today, wait ten minutes before deciding.` },
+        a: `The next time you feel a strong urge today, wait ten minutes before deciding. Waiting for gratification might seem stupid, but it is something to be proud of. Say you are trying to lose weight and you skip that chocolate bar. Do not feel sad, feel proud, because that one choice adds up every day. Then, boom, the day it shows, you are even happier. Delayed gratification is not about delaying happiness. It is about enjoying life, controlling yourself, and being happier later about what you did before.` },
       { n: `Streaks and recovery`, d: `Never miss twice.`,
         u: `Everyone slips. What matters is how fast you get back. A missed day is an accident, but a missed week becomes a new habit.`,
         w: `Perfect streaks break, and many people quit when they do. A recovery rule keeps you going.`,
         t: [`Follow the never miss twice rule.`, `When you slip, do a smaller version the next day.`, `Example: Missed the gym? Do a ten minute walk tomorrow instead of waiting for the perfect day.`],
         q: [`What happens in my head when I break a streak?`, `What helps me restart?`, `What small version could I always do?`],
         v: [`Picture yourself missing a day you had planned.`, `Notice the urge to give up, and gently let it pass.`, `See yourself returning the next day with a smaller step, calm and kind.`],
-        a: `Think of a habit you dropped. Do the smallest version of it today.` },
+        a: `Think of a habit you dropped. Do the smallest version of it today. This may be the most important one: the more consistent you are, the higher your chance of succeeding in life.` },
       { n: `Identity-based habits`, d: `Become the kind of person who does this.`,
         u: `Habits stick when they match who you believe you are. Each action is a vote for that identity.`,
         w: `"I am trying to run" fades. "I am a runner" is much harder to drop.`,
@@ -1234,7 +1309,7 @@ window.MV = window.MV || {};
         t: [`Use your name or a warm phrase: "It is okay, you are learning".`, `Place a hand on your chest and breathe slowly.`, `Example: After a mistake, say "That was hard. What do I need now?"`],
         q: [`How would I speak to a friend in my position?`, `What do I need to hear?`, `What changes when I am kind to myself?`],
         v: [`Picture a younger version of you who is upset.`, `Say what they need to hear, warmly.`, `Feel the comfort as you offer it to yourself.`],
-        a: `Next time you make a mistake, speak to yourself the way you would to a friend.` },
+        a: `Next time you make a mistake, speak to yourself the way you would to a friend. Oh my days, self-talk, let me tell you, that is real. You genuinely cannot bad mouth yourself. You have to be a coach, not a monster who says bad things and demotivates you.` },
       { n: `Third-person self-talk`, d: `Coach yourself by name.`,
         u: `Talking to yourself using your own name creates distance and helps you think more clearly under stress.`,
         w: `It lowers emotional intensity and helps you advise yourself well.`,
@@ -1378,6 +1453,7 @@ window.MV = window.MV || {};
     return out;
   };
 })(window.MV);
+
 </script>
 <script>
 /* Studio scenarios, journal prompts, the daily plan and the 30-day programme. */
@@ -1425,7 +1501,22 @@ window.MV = window.MV || {};
     { id: 'happier', t: `Becoming happier and enjoying everyday life`, c: '#f6dc94',
       intro: `Slow down and tune in to the small pleasures that are already here.`,
       s: [`Picture an ordinary part of your day, like a warm drink or a walk.`, `Slow it down. Notice the colours, sounds and textures.`, `Let yourself feel the small pleasure fully, without rushing on.`, `Think of one person or thing you are grateful for and feel the warmth.`, `See yourself moving through your day with lightness.`, `Smile gently and carry this noticing into your day.`],
-      q: [`Which small things make me happy?`, `What do I rush through that I would like to enjoy?`, `What will I savour today?`] }
+      q: [`Which small things make me happy?`, `What do I rush through that I would like to enjoy?`, `What will I savour today?`] },
+    { id: 'discipline', t: `Discipline: beating doomscrolling and procrastination`, c: '#ffb27a',
+      intro: `Rehearse the exact moment you reach for your phone or put the task off, and practise choosing differently.`,
+      s: [`Picture the moment you usually drift. Maybe you sit down to work, and your hand reaches for your phone.`, `Notice the urge before you act on it. It is a small pull, a bit of boredom or a bit of dread about the task.`, `Say to yourself, "That is just an urge. It will pass." Watch it rise, peak and fade, like a wave.`, `Now see the phone face down, out of reach. Putting it there took five seconds, and it made the choice for you.`, `Turn to the task and promise yourself only two minutes. See yourself starting the smallest first step.`, `Feel the shift after a few minutes. The dread has gone, and you are simply doing the work.`, `See yourself finish the session and feel proud. You chose what you wanted over what was easy.`],
+      q: [`When do I doomscroll or put things off most, and what am I usually avoiding?`, `What would make the distraction harder to reach, like phone in another room, app limits or logging out?`, `What is the two minute first step for the thing I keep delaying?`] },
+    { id: 'pressure', t: `Pressure is a privilege`, c: '#e2b25a', fig: 'knight',
+      intro: `Sit with the Black Knight and see pressure as a sign that you were trusted with something that matters.`,
+      talk: [
+        { h: `Pressure only comes when something matters`, p: `Nobody feels pressure about things that do not matter to them. If your heart is racing before a deadline, an interview, a match or a hard talk, it is because you care and the outcome counts.` },
+        { h: `It means you got a seat at the table`, p: `Pressure moments are handed to people who are trusted, or who have worked their way into the arena. Being under pressure means you are in the room. The people who never feel it are usually the ones who never get the chance.` },
+        { h: `Nerves and excitement feel the same`, p: `A fast heart, quick breath and tight stomach are the same signals in both. You cannot always switch them off, but you can name them differently. Try "I am ready" or "this matters to me" instead of "I am scared".` },
+        { h: `Everything you are good at was built under pressure`, p: `Every skill you have grew because at some point you had to perform before you felt ready. The knight does not hope for a battle free life. He trains so that when the gates open, he is glad to be there.` },
+        { h: `So how do we hold it?`, p: `Do not fight the feeling. Breathe out slowly, focus on the next single action, and say, "This is what I trained for." Then rehearse it below.` }
+      ],
+      s: [`See a great stone hall at dusk. At the far end stands the Black Knight, completely still, both hands resting on his sword.`, `He is calm, and you can see it in how he stands. He has been in many moments like this before.`, `Now picture your own pressure moment. Maybe a deadline, a talk, a match or a hard conversation. Feel your heart pick up.`, `Do not push the feeling away. Tell yourself, "This only happens because it matters. Pressure is a privilege."`, `Breathe in slowly, and let the breath out longer than it came in. Feel your feet on the floor like the knight's boots on stone.`, `See yourself take the first step into the moment, steady, with your head up.`, `The knight gives you a small nod. You were always ready. Carry that nod with you.`],
+      q: [`What is the pressure moment in front of me right now, and why does it matter to me?`, `How does pressure show up in my body, and what could I call that feeling instead?`, `What have I already done well under pressure that I can remind myself of?`] }
   ];
 
   MV.PROMPTS = [
@@ -1496,6 +1587,7 @@ window.MV = window.MV || {};
     return { day: i + 1, title: T.n, task: T.a, r: r };
   });
 })(window.MV);
+
 </script>
 <script>
 /* Everything the person saves. Stored in this browser only. */
@@ -1674,6 +1766,7 @@ window.MV = window.MV || {};
     }
   };
 })(window.MV);
+
 </script>
 <script>
 /* Guided visualisation player: one line at a time, slow and calm. */
@@ -1766,6 +1859,7 @@ window.MV = window.MV || {};
     return root;
   };
 })(window.MV);
+
 </script>
 <script>
 /* The constellation map: layout, drawing, camera, zoom, pan, hover and taps. */
@@ -2460,6 +2554,7 @@ window.MV = window.MV || {};
     isMobile: function () { return mobile; }
   };
 })(window.MV);
+
 </script>
 <script>
 /* Side panel (bottom sheet on phones): constellation list and the topic module. */
@@ -2484,6 +2579,12 @@ window.MV = window.MV || {};
     body.appendChild(h);
     body.appendChild(ornament());
     return h;
+  }
+
+  function back(label, fn) {
+    var b = el('button', { type: 'button', class: 'p-back', 'aria-label': 'Back to ' + label }, [el('span', { 'aria-hidden': 'true', text: '\u2190' }), el('span', { text: label })]);
+    b.addEventListener('click', fn);
+    body.insertBefore(b, body.firstChild);
   }
 
   function sub(text, right) {
@@ -2524,6 +2625,7 @@ window.MV = window.MV || {};
       cur = null;
       var C = MV.CONS[ci];
       var h = head(C.color, ci, 'Constellation ' + (ci + 1) + ' of 8', C.name);
+      back('ME', function () { MV.go.openMe(); });
       body.appendChild(el('p', { class: 'blurb', text: C.blurb }));
       body.appendChild(sub('Stars in this constellation', D.lit(ci) + ' of 6 lit'));
       var ul = el('ul', { class: 'stars' });
@@ -2548,7 +2650,7 @@ window.MV = window.MV || {};
       MV.stopPlayers();
       cur = null;
       var h = head('#f3dfae', 4, 'The centre', 'ME');
-      body.appendChild(el('p', { class: 'blurb', text: 'Every constellation feeds the person you are becoming. Choose one to begin.' }));
+      body.appendChild(el('p', { class: 'blurb', text: 'Every constellation feeds the person you are becoming. Click a constellation to dig deeper, either below or any one you see around you on the map.' }));
       body.appendChild(sub('The eight constellations', D.total() + ' of 48 lit'));
       var ul = el('ul', { class: 'stars' });
       MV.CONS.forEach(function (C, j) {
@@ -2566,6 +2668,7 @@ window.MV = window.MV || {};
       var C = MV.CONS[ci], T = MV.TOPICS[ci][j], key = ci + '-' + j;
       cur = { ci: ci, j: j };
       var h = head(C.color, ci, C.name + ' \u00B7 star ' + (j + 1) + ' of 6', T.n);
+      back(C.name, function () { MV.go.openCon(ci); });
       body.appendChild(el('p', { class: 'blurb', text: T.d }));
       if (ci === 3 && j === 1) {
         body.appendChild(el('button', { type: 'button', class: 'btn solid small pausenow', text: 'Take a pause now', onclick: function () { MV.pause.open(); } }));
@@ -2709,6 +2812,7 @@ window.MV = window.MV || {};
     tabState(ci, j);
   }
 })(window.MV);
+
 </script>
 <script>
 /* Full-screen views: Today, Studio, Journal, Progress. */
@@ -2864,7 +2968,7 @@ window.MV = window.MV || {};
     MV.STUDIO.forEach(function (sc, idx) {
       var s = D.studio(sc.id);
       var b = el('button', { type: 'button', class: 'scard' }, [
-        el('span', { class: 'sfig', 'aria-hidden': 'true' }, [MV.warrior.make({ color: sc.c })]),
+        el('span', { class: 'sfig' + (sc.fig === 'knight' ? ' sfig-knt' : ''), 'aria-hidden': 'true' }, [MV.warrior.make({ color: sc.fig === 'knight' ? '#15151f' : sc.c })]),
         el('span', { class: 'st', text: sc.t }),
         el('span', { class: 'sc', text: s.log.length ? 'Practised ' + s.log.length + (s.log.length === 1 ? ' time' : ' times') : 'Not yet practised' })
       ]);
@@ -2883,6 +2987,11 @@ window.MV = window.MV || {};
       sess.appendChild(el('button', { type: 'button', class: 'btn small back', text: 'All scenes', onclick: function () { MV.stopPlayers(); sess.hidden = true; grid.hidden = false; MV.views.open('studio'); } }));
       sess.appendChild(el('h3', { class: 'sh', text: sc.t }));
       sess.appendChild(el('p', { class: 'sintro', text: sc.intro }));
+      if (sc.talk) {
+        var tk = el('div', { class: 'talk' }, [el('div', { class: 'talk-art' }, [MV.warrior.make({ color: '#15151f' })])]);
+        sc.talk.forEach(function (t) { tk.appendChild(el('h4', { class: 'talk-h', text: t.h })); tk.appendChild(el('p', { class: 'talk-p', text: t.p })); });
+        sess.appendChild(tk);
+      }
       var lines = ['Settle into a comfortable position. Let your breathing slow.'].concat(sc.s, ['Take one slow breath, and carry this feeling into your day.']);
       var marked = false;
       sess.appendChild(MV.player(lines, { secs: 11, color: sc.c, onDone: function () { if (!marked) { marked = true; D.studioMark(sc.id); MV.toast('Scene practised. Lovely.'); } } }));
@@ -2909,10 +3018,13 @@ window.MV = window.MV || {};
     var body = el('div', { class: 'jbody' });
     var tw = el('button', { type: 'button', class: 'jt on', role: 'tab', text: 'Write' });
     var tr = el('button', { type: 'button', class: 'jt', role: 'tab', text: 'Review' });
-    tabs.appendChild(tw); tabs.appendChild(tr);
+    var tb = el('button', { type: 'button', class: 'jt', role: 'tab', text: 'Backup' });
+    tabs.appendChild(tw); tabs.appendChild(tr); tabs.appendChild(tb);
     w.appendChild(tabs); w.appendChild(body);
-    tw.addEventListener('click', function () { tw.classList.add('on'); tr.classList.remove('on'); write(); });
-    tr.addEventListener('click', function () { tr.classList.add('on'); tw.classList.remove('on'); review('all'); });
+    function setTab(b) { [tw, tr, tb].forEach(function (x) { x.classList.toggle('on', x === b); }); }
+    tw.addEventListener('click', function () { setTab(tw); write(); });
+    tr.addEventListener('click', function () { setTab(tr); review('all'); });
+    tb.addEventListener('click', function () { setTab(tb); backup(); });
 
     var di = Math.floor(MV.parse(MV.today()).getTime() / 86400000);
     var pi = ((di % MV.PROMPTS.length) + MV.PROMPTS.length) % MV.PROMPTS.length;
@@ -2996,6 +3108,34 @@ window.MV = window.MV || {};
         if (r.date !== last) { body.appendChild(el('h4', { class: 'dayhead', text: MV.fmt(r.date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) })); last = r.date; }
         body.appendChild(entry(r, function () { review(filter); }));
       });
+    }
+
+    /* Backup: copy every reflection as plain text, grouped by date, each tagged with the section it came from. */
+    function backupText() {
+      var all = D.reflections(), out = ['THE MINDVERSE BACKUP', 'Saved ' + MV.fmt(MV.today(), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }), ''];
+      var last = '';
+      all.forEach(function (r) {
+        if (r.date !== last) { last = r.date; out.push(MV.fmt(r.date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }), ''); }
+        out.push('[' + (r.src === 'journal' ? 'Journal' : r.src === 'lesson' ? 'Lesson' : 'Studio') + '] ' + r.title, r.text, '');
+      });
+      if (!all.length) out.push('Nothing written yet.');
+      return out.join('\n');
+    }
+    function backup() {
+      body.textContent = '';
+      body.appendChild(el('p', { class: 'sintro', text: 'Your journal entries, lesson reflections and studio reflections are saved only in this browser. If you clear your browser data or switch device, they can be lost. Copy a backup now and then and keep it somewhere safe, like a note or an email to yourself.' }));
+      var msg = el('p', { class: 'fine', role: 'status', 'aria-live': 'polite' });
+      var box = el('textarea', { class: 'field journal', rows: 10, readonly: 'readonly', 'aria-label': 'Your backup text' });
+      box.hidden = true;
+      var cp = el('button', { type: 'button', class: 'btn solid', text: 'Copy backup' });
+      cp.addEventListener('click', function () {
+        var t = backupText();
+        function fallback() { box.value = t; box.hidden = false; box.focus(); box.select(); msg.textContent = 'Copy the text above and keep it somewhere safe.'; }
+        try { navigator.clipboard.writeText(t).then(function () { msg.textContent = 'Copied. Paste it into a note or an email to yourself.'; }, fallback); } catch (e) { fallback(); }
+      });
+      body.appendChild(el('div', { class: 'srow2' }, [cp]));
+      body.appendChild(msg);
+      body.appendChild(box);
     }
     write();
   }
@@ -3275,6 +3415,7 @@ window.MV = window.MV || {};
     }
   };
 })(window.MV);
+
 </script>
 <script>
 /* The Pause: a guided stop, breathe, name it, control, choose flow. Reachable from every screen. */
@@ -3430,6 +3571,7 @@ window.MV = window.MV || {};
     isOpen: function () { return !!root && !root.hidden; }
   };
 })(window.MV);
+
 </script>
 <script>
 /* The Code tab: an interactive tour of how this site is built. */
@@ -4188,7 +4330,7 @@ window.MV = window.MV || {};
     w.appendChild(el('h3', { class: 'psub', text: 'How much code is it?' }));
     var lcTotal = el('p', { class: 'lc-total' }), lcList = el('ul', { class: 'lc-list' });
     w.appendChild(lcTotal); w.appendChild(lcList);
-    var LC = [['mindverse.html', 142], ['css/styles.css', 710], ['js/util.js', 96], ['js/content.js', 436], ['js/extras.js', 116], ['js/state.js', 176], ['js/player.js', 90], ['js/sky.js', 692], ['js/panel.js', 247], ['js/views.js', 564], ['js/pause.js', 153], ['js/learn.js', 832], ['js/warrior.js', 137], ['js/gate.js', 68], ['js/app.js', 162]];
+    var LC = [['mindverse.html', 180], ['css/styles.css', 750], ['js/util.js', 96], ['js/content.js', 436], ['js/extras.js', 131], ['js/state.js', 176], ['js/player.js', 90], ['js/sky.js', 692], ['js/panel.js', 255], ['js/views.js', 600], ['js/pause.js', 153], ['js/learn.js', 832], ['js/warrior.js', 137], ['js/gate.js', 68], ['js/app.js', 189]];
     function paintLC(rows) {
       var t = 0; lcList.textContent = '';
       rows.forEach(function (r) { t += r[1]; lcList.appendChild(el('li', {}, [el('span', { text: r[0] }), el('b', { text: String(r[1]) })])); });
@@ -4264,6 +4406,7 @@ window.MV = window.MV || {};
 
   MV.learn = { render: render, MODS: MODS, TECH: TECH, TBY: TBY, highlight: highlight };
 })(window.MV);
+
 </script>
 <script>
 /* The Ancient Warrior: one simple SVG figure in full space armour. */
@@ -4403,6 +4546,7 @@ window.MV = window.MV || {};
 
   MV.warrior = { make: make, setProgress: setProgress, joints: J, edges: E };
 })(window.MV);
+
 </script>
 <script>
 /* The Friendly Giant Panda Warrior: a big, gentle space panda in full purple metal armour and helmet, glowing eyes, a big bamboo-style sword on his back. Early design. */
@@ -4571,6 +4715,7 @@ window.MV = window.MV || {};
     }
   };
 })(window.MV);
+
 </script>
 <script>
 /* First-visit gate: a message from the black hole, then the screen fades into the map. */
@@ -4641,6 +4786,7 @@ window.MV = window.MV || {};
     }
   };
 })(window.MV);
+
 </script>
 <script>
 /* Wiring: navigation, tooltip, map controls and keyboard. */
@@ -4783,15 +4929,42 @@ window.MV = window.MV || {};
     document.getElementById('intro-replay').addEventListener('click', function () { intro.hidden = true; MV.gate.replay(); });
     intro.addEventListener('click', function (e) { if (e.target === intro) introClose(); });
     showCard(0);
+    var mq = document.getElementById('moonq'), mqBtn = document.getElementById('moon'), mqSl = [document.getElementById('moonq-1'), document.getElementById('moonq-2')], mqDots = document.getElementById('moonq-dots'), mqBack = document.getElementById('moonq-back'), mqNext = document.getElementById('moonq-next'), mqi = 0;
+    function mqShow(n) {
+      mqi = Math.max(0, Math.min(1, n));
+      mqSl.forEach(function (x, k) { x.hidden = k !== mqi; });
+      Array.prototype.forEach.call(mqDots.children, function (d, k) { d.classList.toggle('on', k === mqi); });
+      mqBack.disabled = mqi === 0;
+      mqNext.textContent = mqi === 1 ? 'Done' : 'Next';
+    }
+    function mqClose() { mq.hidden = true; mqBtn.focus({ preventScroll: true }); }
+    MV.moonq = { open: function () { mqShow(0); mq.hidden = false; mqNext.focus({ preventScroll: true }); }, close: mqClose, isOpen: function () { return !mq.hidden; }, step: function (d) { mqShow(mqi + d); } };
+    mqBtn.addEventListener('click', MV.moonq.open);
+    document.getElementById('moonq-x').addEventListener('click', mqClose);
+    mqBack.addEventListener('click', function () { mqShow(mqi - 1); });
+    mqNext.addEventListener('click', function () { if (mqi === 1) mqClose(); else mqShow(1); });
+    mq.addEventListener('click', function (e) { if (e.target === mq) mqClose(); });
+    mqShow(0);
+    var hw = document.getElementById('howto'), hwBtn = document.getElementById('helpbtn');
+    function hwClose() { hw.hidden = true; hwBtn.focus({ preventScroll: true }); }
+    MV.howto = { open: function () { hw.hidden = false; document.getElementById('howto-h').focus({ preventScroll: true }); }, close: hwClose, isOpen: function () { return !hw.hidden; } };
+    hwBtn.addEventListener('click', MV.howto.open);
+    document.getElementById('howto-x').addEventListener('click', hwClose);
+    document.getElementById('howto-done').addEventListener('click', hwClose);
+    document.getElementById('howto-links').addEventListener('click', function () { hw.hidden = true; MV.go.view('links'); });
+    hw.addEventListener('click', function (e) { if (e.target === hw) hwClose(); });
     MV.go.sync();
     MV.gate.init();
 
     window.addEventListener('keydown', function (e) {
       var tag = (e.target && e.target.tagName) || '';
       if (MV.gate.isOpen()) { if (e.key === 'Escape') MV.gate.skip(); return; }
+      if (MV.moonq.isOpen() && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { MV.moonq.step(e.key === 'ArrowRight' ? 1 : -1); return; }
       if (MV.intro.isOpen() && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { MV.intro.step(e.key === 'ArrowRight' ? 1 : -1); return; }
       if (e.key === 'Escape') {
-        if (MV.intro.isOpen()) MV.intro.close();
+        if (MV.howto.isOpen()) MV.howto.close();
+        else if (MV.moonq.isOpen()) MV.moonq.close();
+        else if (MV.intro.isOpen()) MV.intro.close();
         else if (MV.pause.isOpen()) MV.pause.close();
         else if (S.view !== 'map') MV.go.view('map');
         else MV.go.closePanel();
@@ -4805,6 +4978,5 @@ window.MV = window.MV || {};
   }
   boot();
 })(window.MV);
+
 </script>
-</body>
-</html>

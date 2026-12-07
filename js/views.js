@@ -293,63 +293,32 @@ window.MV = window.MV || {};
       });
     }
 
-    /* Backup: save everything this browser holds to a file or to text, and restore it later. */
-    var BK = ['mindverse-lit-v1', 'mindverse-doneat-v1', 'mindverse-ans-v1', 'mindverse-daily-v1', 'mindverse-journal-v1', 'mindverse-studio-v1', 'mindverse-prog-v1', 'mindverse-pauses-v1'];
+    /* Backup: copy every reflection as plain text, grouped by date, each tagged with the section it came from. */
     function backupText() {
-      var data = {};
-      BK.forEach(function (k) { var v = MV.store.get(k, null); if (v !== null && v !== undefined) data[k] = v; });
-      return JSON.stringify({ app: 'The Mindverse', version: 1, saved: new Date().toISOString(), data: data }, null, 2);
+      var all = D.reflections(), out = ['THE MINDVERSE BACKUP', 'Saved ' + MV.fmt(MV.today(), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }), ''];
+      var last = '';
+      all.forEach(function (r) {
+        if (r.date !== last) { last = r.date; out.push(MV.fmt(r.date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }), ''); }
+        out.push('[' + (r.src === 'journal' ? 'Journal' : r.src === 'lesson' ? 'Lesson' : 'Studio') + '] ' + r.title, r.text, '');
+      });
+      if (!all.length) out.push('Nothing written yet.');
+      return out.join('\n');
     }
     function backup() {
       body.textContent = '';
-      body.appendChild(el('p', { class: 'sintro', text: 'Your journal, lessons, studio reflections and progress are saved only in this browser. If you clear your browser data or switch device, they can be lost. Save a backup now and then.' }));
+      body.appendChild(el('p', { class: 'sintro', text: 'Your journal entries, lesson reflections and studio reflections are saved only in this browser. If you clear your browser data or switch device, they can be lost. Copy a backup now and then and keep it somewhere safe, like a note or an email to yourself.' }));
       var msg = el('p', { class: 'fine', role: 'status', 'aria-live': 'polite' });
-      var box = el('textarea', { class: 'field journal', rows: 6, readonly: 'readonly', 'aria-label': 'Your backup text' });
+      var box = el('textarea', { class: 'field journal', rows: 10, readonly: 'readonly', 'aria-label': 'Your backup text' });
       box.hidden = true;
-      var dl = el('button', { type: 'button', class: 'btn solid', text: 'Download backup' });
-      dl.addEventListener('click', function () {
-        try {
-          var a = document.createElement('a');
-          a.href = URL.createObjectURL(new Blob([backupText()], { type: 'application/json' }));
-          a.download = 'mindverse-backup-' + MV.today() + '.json';
-          document.body.appendChild(a); a.click(); a.remove();
-          msg.textContent = 'Backup file made. If nothing downloaded, use Copy backup text instead.';
-        } catch (e) { msg.textContent = 'Downloads are blocked here. Use Copy backup text instead.'; }
-      });
-      var cp = el('button', { type: 'button', class: 'btn', text: 'Copy backup text' });
+      var cp = el('button', { type: 'button', class: 'btn solid', text: 'Copy backup' });
       cp.addEventListener('click', function () {
         var t = backupText();
-        function fallback() { box.value = t; box.hidden = false; box.focus(); box.select(); msg.textContent = 'Copy the text above and keep it somewhere safe, like a note or an email to yourself.'; }
+        function fallback() { box.value = t; box.hidden = false; box.focus(); box.select(); msg.textContent = 'Copy the text above and keep it somewhere safe.'; }
         try { navigator.clipboard.writeText(t).then(function () { msg.textContent = 'Copied. Paste it into a note or an email to yourself.'; }, fallback); } catch (e) { fallback(); }
       });
-      body.appendChild(el('div', { class: 'srow2' }, [dl, cp]));
+      body.appendChild(el('div', { class: 'srow2' }, [cp]));
       body.appendChild(msg);
       body.appendChild(box);
-
-      body.appendChild(el('h4', { class: 'sq', text: 'Restore from a backup' }));
-      body.appendChild(el('p', { class: 'fine', text: 'This replaces what is saved here with the backup. Choose your backup file, or paste the text.' }));
-      var fi = el('input', { type: 'file', accept: '.json,application/json', 'aria-label': 'Choose a backup file' });
-      var pa = el('textarea', { class: 'field journal', rows: 5, placeholder: 'Or paste your backup text here...', 'aria-label': 'Paste backup text' });
-      fi.addEventListener('change', function () {
-        var f = fi.files && fi.files[0]; if (!f) return;
-        var r = new FileReader();
-        r.onload = function () { pa.value = String(r.result || ''); msg.textContent = 'File loaded. Press Restore to use it.'; };
-        r.readAsText(f);
-      });
-      var armed = false;
-      var rs = el('button', { type: 'button', class: 'btn', text: 'Restore' });
-      rs.addEventListener('click', function () {
-        var obj;
-        try { obj = JSON.parse(pa.value); } catch (e) { msg.textContent = 'That does not look like a Mindverse backup.'; return; }
-        if (!obj || obj.app !== 'The Mindverse' || !obj.data || typeof obj.data !== 'object') { msg.textContent = 'That does not look like a Mindverse backup.'; return; }
-        if (!armed) { armed = true; rs.textContent = 'Press again to replace my data'; msg.textContent = 'This will replace what is saved here.'; return; }
-        BK.forEach(function (k) { if (Object.prototype.hasOwnProperty.call(obj.data, k)) MV.store.set(k, obj.data[k]); });
-        msg.textContent = 'Restored. Reloading...';
-        setTimeout(function () { location.reload(); }, 700);
-      });
-      body.appendChild(fi);
-      body.appendChild(pa);
-      body.appendChild(el('div', { class: 'srow2' }, [rs]));
     }
     write();
   }
