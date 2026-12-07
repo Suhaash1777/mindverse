@@ -33,7 +33,7 @@ Contents: 1. The 8 constellations and 48 topics, 2. Links between topics, 3. Stu
 - Now picture a challenge coming up. See yourself walking into it with that same steadiness.
 - Watch yourself take the first step. Notice you do not need to feel perfect.
 
-**F. Real-world challenge:** Do one thing today that you have been postponing because you doubted yourself. Keep it small and finish it.
+**F. Real-world challenge:** Do one thing today that you have been postponing because you doubted yourself. Keep it small and finish it. It is scary, but doing something even though you are scared builds courage and confidence, and you need that to develop and become better. You can become better.
 
 #### 1.2 Body language
 

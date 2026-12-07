@@ -51,7 +51,7 @@ window.MV = window.MV || {};
         t: [`Keep a proof list. Write down three times you handled something you doubted you could.`, `Swap "I can't do this" for "I can't do this yet", then name one small next step.`, `Example: Before a hard task, read your proof list aloud, then do the first five minutes.`],
         q: [`What is something I once doubted I could do, and did anyway?`, `Where do I wait to feel ready before I act?`, `What would I try this month if I trusted myself a bit more?`],
         v: [`Remember a moment when you handled something difficult. Notice how your body felt.`, `Now picture a challenge coming up. See yourself walking into it with that same steadiness.`, `Watch yourself take the first step. Notice you do not need to feel perfect.`],
-        a: `Do one thing today that you have been postponing because you doubted yourself. Keep it small and finish it.` },
+        a: `Do one thing today that you have been postponing because you doubted yourself. Keep it small and finish it. It is scary, but doing something even though you are scared builds courage and confidence, and you need that to develop and become better. You can become better.` },
       { n: `Body language`, d: `How you stand changes how you feel.`,
         u: `Your body and mind talk to each other. Slumped shoulders and a lowered gaze tell your brain that things are not safe. An open, steady posture tells it the opposite.`,
         w: `Walking into a meeting, a party or a hard conversation, your posture shapes how you feel and how others read you.`,
