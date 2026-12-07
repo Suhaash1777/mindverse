@@ -138,15 +138,33 @@ window.MV = window.MV || {};
     document.getElementById('intro-replay').addEventListener('click', function () { intro.hidden = true; MV.gate.replay(); });
     intro.addEventListener('click', function (e) { if (e.target === intro) introClose(); });
     showCard(0);
+    var mq = document.getElementById('moonq'), mqBtn = document.getElementById('moon'), mqSl = [document.getElementById('moonq-1'), document.getElementById('moonq-2')], mqDots = document.getElementById('moonq-dots'), mqBack = document.getElementById('moonq-back'), mqNext = document.getElementById('moonq-next'), mqi = 0;
+    function mqShow(n) {
+      mqi = Math.max(0, Math.min(1, n));
+      mqSl.forEach(function (x, k) { x.hidden = k !== mqi; });
+      Array.prototype.forEach.call(mqDots.children, function (d, k) { d.classList.toggle('on', k === mqi); });
+      mqBack.disabled = mqi === 0;
+      mqNext.textContent = mqi === 1 ? 'Done' : 'Next';
+    }
+    function mqClose() { mq.hidden = true; mqBtn.focus({ preventScroll: true }); }
+    MV.moonq = { open: function () { mqShow(0); mq.hidden = false; mqNext.focus({ preventScroll: true }); }, close: mqClose, isOpen: function () { return !mq.hidden; }, step: function (d) { mqShow(mqi + d); } };
+    mqBtn.addEventListener('click', MV.moonq.open);
+    document.getElementById('moonq-x').addEventListener('click', mqClose);
+    mqBack.addEventListener('click', function () { mqShow(mqi - 1); });
+    mqNext.addEventListener('click', function () { if (mqi === 1) mqClose(); else mqShow(1); });
+    mq.addEventListener('click', function (e) { if (e.target === mq) mqClose(); });
+    mqShow(0);
     MV.go.sync();
     MV.gate.init();
 
     window.addEventListener('keydown', function (e) {
       var tag = (e.target && e.target.tagName) || '';
       if (MV.gate.isOpen()) { if (e.key === 'Escape') MV.gate.skip(); return; }
+      if (MV.moonq.isOpen() && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { MV.moonq.step(e.key === 'ArrowRight' ? 1 : -1); return; }
       if (MV.intro.isOpen() && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { MV.intro.step(e.key === 'ArrowRight' ? 1 : -1); return; }
       if (e.key === 'Escape') {
-        if (MV.intro.isOpen()) MV.intro.close();
+        if (MV.moonq.isOpen()) MV.moonq.close();
+        else if (MV.intro.isOpen()) MV.intro.close();
         else if (MV.pause.isOpen()) MV.pause.close();
         else if (S.view !== 'map') MV.go.view('map');
         else MV.go.closePanel();
