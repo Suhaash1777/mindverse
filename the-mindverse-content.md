@@ -83,7 +83,7 @@ Contents: 1. The 8 constellations and 48 topics, 2. Links between topics, 3. Stu
 - Feel the quiet satisfaction of doing what you said you would do.
 - Picture the same person a month from now, who has kept dozens of these small promises.
 
-**F. Real-world challenge:** Make one tiny promise to yourself for this evening. Write it down and keep it exactly.
+**F. Real-world challenge:** Make one tiny promise to yourself for this evening. Write it down and keep it exactly. It is okay to break promises you have committed to, like not overeating or going to the gym. At the end of the day you are human, and it is okay to rest for a day or a week. You could be going through a tough time, but that is fine. You are only human, so do not worry if you cannot keep one promise. You can always start again tomorrow. Just believe in yourself.
 
 #### 1.4 Speaking up
 

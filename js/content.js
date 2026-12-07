@@ -65,7 +65,7 @@ window.MV = window.MV || {};
         t: [`Make promises small enough that you cannot fail, like five minutes or one page.`, `Say the promise out loud or write it down, with a time attached.`, `Example: "At 7pm I will put on my trainers." Then do only that, and count it as a win.`],
         q: [`Which promises to myself do I break most often?`, `What would I trust myself with if I kept my word more often?`, `Which promise is too big and needs shrinking?`],
         v: [`See yourself making a small promise and keeping it, even though you feel like skipping it.`, `Feel the quiet satisfaction of doing what you said you would do.`, `Picture the same person a month from now, who has kept dozens of these small promises.`],
-        a: `Make one tiny promise to yourself for this evening. Write it down and keep it exactly.` },
+        a: `Make one tiny promise to yourself for this evening. Write it down and keep it exactly. It is okay to break promises you have committed to, like not overeating or going to the gym. At the end of the day you are human, and it is okay to rest for a day or a week. You could be going through a tough time, but that is fine. You are only human, so do not worry if you cannot keep one promise. You can always start again tomorrow. Just believe in yourself.` },
       { n: `Speaking up`, d: `Say the thing, kindly and clearly.`,
         u: `Speaking up means sharing an opinion, a need or a boundary when staying quiet would be easier. It is not about being loud. It is about being honest and calm.`,
         w: `Staying quiet builds resentment and leaves you unseen. Speaking up, even imperfectly, teaches you that the world does not fall apart when you do.`,
