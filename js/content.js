@@ -72,7 +72,7 @@ window.MV = window.MV || {};
         t: [`Start with a short, clear sentence like "I see it differently" or "I need a bit more time".`, `Slow down. Lower your pace and finish your sentence, even if your voice shakes.`, `Example: In a group chat or meeting, share one view in the first ten minutes instead of waiting for the end.`],
         q: [`Where do I stay quiet when I would like to speak?`, `What am I really afraid will happen if I do?`, `What is the smallest way I could practise this today?`],
         v: [`Picture a moment where you would normally stay silent.`, `See yourself take a breath and say your point in one steady sentence.`, `Notice the room stays calm, and feel the relief of having been honest.`],
-        a: `Share one honest opinion today in a place where you would usually stay quiet.` },
+        a: `Share one honest opinion today in a place where you would usually stay quiet. Speaking up can feel like the scariest thing ever. You could be great at project teamwork, but sometimes in a new group, or in front of an interviewer, you freeze and cannot speak up, and it is so frustrating. The best thing you can do is practise speaking up daily and build it up day by day.` },
       { n: `Handling rejection`, d: `A no is information, not a verdict.`,
         u: `Rejection hurts because we are wired to want belonging. But a no is usually about fit, timing or someone else's situation, not your worth.`,
         w: `People who fear rejection stop asking, applying and reaching out, which guarantees they never get the yes. Handling it well keeps you moving.`,

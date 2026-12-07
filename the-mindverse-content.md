@@ -108,7 +108,7 @@ Contents: 1. The 8 constellations and 48 topics, 2. Links between topics, 3. Stu
 - See yourself take a breath and say your point in one steady sentence.
 - Notice the room stays calm, and feel the relief of having been honest.
 
-**F. Real-world challenge:** Share one honest opinion today in a place where you would usually stay quiet.
+**F. Real-world challenge:** Share one honest opinion today in a place where you would usually stay quiet. Speaking up can feel like the scariest thing ever. You could be great at project teamwork, but sometimes in a new group, or in front of an interviewer, you freeze and cannot speak up, and it is so frustrating. The best thing you can do is practise speaking up daily and build it up day by day.
 
 #### 1.5 Handling rejection
 
