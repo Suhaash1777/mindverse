@@ -792,10 +792,33 @@ canvas.grabbing { cursor: grabbing; }
 .rst { margin-top: 12px; }
 .rst.armed { border-color: #e8a23c; color: #ffd9a0; }
 
-.daylog { margin: 4px 0 14px; }
-.dl-day { padding: 12px 0; border-bottom: 1px solid var(--line); }
-.dl-day h4 { margin: 0 0 6px; font: 600 12px/1.3 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--gold); }
+/* ---------- Progress calendar ---------- */
+.cal-nav { display: flex; align-items: center; gap: 12px; margin: 6px 0 12px; }
+.cal-nav .btn[disabled] { opacity: .3; pointer-events: none; }
+.cal-label { flex: 1; text-align: center; font: 500 12px/1.3 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.cal-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.cal-h { text-align: center; font: 500 10px/1 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding-bottom: 2px; }
+.cal-cell { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 44px; padding: 6px 2px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255, 255, 255, .03); color: var(--ink); cursor: pointer; font: inherit; }
+.cal-grid .cal-wd { display: none; }
+.cal-wd { font: 500 10px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.cal-n { font: 600 15px/1 var(--font-body, sans-serif); }
+.cal-cell.l1 { background: rgba(241, 222, 174, .14); }
+.cal-cell.l2 { background: rgba(241, 222, 174, .28); }
+.cal-cell.l3 { background: rgba(241, 222, 174, .5); color: #0c0a22; }
+.cal-cell.l3 .cal-wd { color: #3a2f12; }
+.cal-cell.today { border-color: var(--gold); }
+.cal-cell.sel { outline: 2px solid var(--gold); outline-offset: 1px; }
+.cal-cell[disabled] { opacity: .3; cursor: default; }
+.cal-cell:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.cal-week .cal-cell { min-height: 64px; }
+.cal-day { margin: 18px 0 8px; }
+.cal-day .stats { margin: 6px 0 14px; }
+.cal-day .stat { flex: 1 1 28%; margin-right: 12px; padding-right: 12px; margin-bottom: 8px; }
 .dl-list { margin: 0; padding-left: 18px; color: #d6d1f2; font-size: 15px; line-height: 1.6; }
+.plist { list-style: none; margin: 0 0 10px; padding: 0; }
+.plist li { display: flex; gap: 14px; padding: 8px 0; border-bottom: 1px solid var(--line); color: #d6d1f2; font-size: 15px; line-height: 1.5; }
+.pdate { flex: none; min-width: 64px; font: 500 11px/1.8 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--gold); }
 
 </style>
 
@@ -1787,6 +1810,21 @@ window.MV = window.MV || {};
       });
       if (MV.diffDays(prev, MV.today()) <= 2) res.current = run;
       return res;
+    },
+
+    /* Counts for one day, for the Progress calendar. */
+    dayStats: function (date) {
+      var stars = 0, so = 0;
+      Object.keys(doneAt).forEach(function (k) { if (done[k]) { if (doneAt[k] === date) stars++; if (doneAt[k] <= date) so++; } });
+      var st = 0;
+      Object.keys(studio).forEach(function (k) { studio[k].log.forEach(function (x) { if (x === date) st++; }); });
+      return {
+        stars: stars, litSoFar: so,
+        practices: D.dayDone(date), practicesTotal: D.dayTotal(),
+        studio: st,
+        pauses: pauses.filter(function (z) { return z.date === date; }).length,
+        journal: journal.filter(function (e) { return e.date === date; }).length
+      };
     },
 
     /* A plain list of what you did, by day: { 'YYYY-MM-DD': ['Ticked ...', 'Lit a star ...', ...] } */
@@ -3285,25 +3323,75 @@ window.MV = window.MV || {};
     });
     w.appendChild(cl);
 
-    /* what you did each day */
+    /* what you did each day: pick 7 days or a month, then a day */
     w.appendChild(el('h3', { class: 'psub', text: 'What you did each day' }));
-    var act = D.activity(), dates = Object.keys(act).sort().reverse(), shown = 14;
-    var logBox = el('div', { class: 'daylog' });
-    var moreBtn = el('button', { type: 'button', class: 'btn small', text: 'Show earlier days' });
-    function paintLog() {
-      logBox.textContent = '';
-      if (!dates.length) { logBox.appendChild(el('p', { class: 'empty', text: 'Nothing yet. Tick something on Today, light a star or take a pause, and it will show up here.' })); moreBtn.hidden = true; return; }
-      dates.slice(0, shown).forEach(function (k) {
-        var ul = el('ul', { class: 'dl-list' });
-        act[k].forEach(function (t) { ul.appendChild(el('li', { text: t })); });
-        logBox.appendChild(el('section', { class: 'dl-day' }, [el('h4', { text: k === MV.today() ? 'Today' : MV.fmt(k, { weekday: 'long', day: 'numeric', month: 'long' }) }), ul]));
-      });
-      moreBtn.hidden = shown >= dates.length;
+    var act = D.activity(), sel = MV.today(), mode = 'week', off = 0;
+    var modeRow = el('div', { class: 'pchips' });
+    var navRow = el('div', { class: 'cal-nav' });
+    var calBox = el('div', { class: 'cal' });
+    var dayBox = el('div', { class: 'cal-day' });
+    var mWeek = el('button', { type: 'button', class: 'chip on', text: '7 days' });
+    var mMonth = el('button', { type: 'button', class: 'chip', text: 'Month' });
+    modeRow.appendChild(mWeek); modeRow.appendChild(mMonth);
+    mWeek.addEventListener('click', function () { mode = 'week'; off = 0; mWeek.classList.add('on'); mMonth.classList.remove('on'); paintCal(); });
+    mMonth.addEventListener('click', function () { mode = 'month'; off = 0; mMonth.classList.add('on'); mWeek.classList.remove('on'); paintCal(); });
+    var prev = el('button', { type: 'button', class: 'btn small', 'aria-label': 'Earlier', text: '\u2190' });
+    var nextB = el('button', { type: 'button', class: 'btn small', 'aria-label': 'Later', text: '\u2192' });
+    var navLabel = el('span', { class: 'cal-label', 'aria-live': 'polite' });
+    navRow.appendChild(prev); navRow.appendChild(navLabel); navRow.appendChild(nextB);
+    prev.addEventListener('click', function () { off--; paintCal(); });
+    nextB.addEventListener('click', function () { off++; paintCal(); });
+
+    function calCell(k) {
+      var n = (act[k] || []).length, today = MV.today();
+      var lvl = n >= 6 ? 3 : n >= 3 ? 2 : n >= 1 ? 1 : 0;
+      var b = el('button', { type: 'button', class: 'cal-cell l' + lvl + (k === today ? ' today' : '') + (k === sel ? ' sel' : ''), 'aria-pressed': k === sel ? 'true' : 'false', 'aria-label': MV.fmt(k, { weekday: 'long', day: 'numeric', month: 'long' }) + (n ? ', ' + n + ' things' : ', nothing recorded') }, [
+        el('span', { class: 'cal-wd', text: MV.parse(k).toLocaleDateString('en-GB', { weekday: 'short' }) }),
+        el('span', { class: 'cal-n', text: String(MV.parse(k).getDate()) })
+      ]);
+      if (k > today) b.disabled = true;
+      b.addEventListener('click', function () { sel = k; paintCal(); });
+      return b;
     }
-    moreBtn.addEventListener('click', function () { shown += 14; paintLog(); });
-    w.appendChild(logBox);
-    w.appendChild(moreBtn);
-    paintLog();
+    function paintCal() {
+      var today = MV.today();
+      calBox.textContent = '';
+      if (mode === 'week') {
+        var end = MV.addDays(today, off * 7), start = MV.addDays(end, -6);
+        navLabel.textContent = MV.fmt(start, { day: 'numeric', month: 'short' }) + ' to ' + MV.fmt(end, { day: 'numeric', month: 'short' });
+        nextB.disabled = off >= 0;
+        var row = el('div', { class: 'cal-week' });
+        for (var i = 0; i < 7; i++) row.appendChild(calCell(MV.addDays(start, i)));
+        calBox.appendChild(row);
+      } else {
+        var t = MV.parse(today), m = new Date(t.getFullYear(), t.getMonth() + off, 1);
+        navLabel.textContent = m.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+        nextB.disabled = off >= 0;
+        var g = el('div', { class: 'cal-grid' });
+        ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].forEach(function (x) { g.appendChild(el('span', { class: 'cal-h', text: x })); });
+        var lead = (m.getDay() + 6) % 7, dim = new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate();
+        for (var e = 0; e < lead; e++) g.appendChild(el('span'));
+        for (var d = 1; d <= dim; d++) g.appendChild(calCell(MV.dkey(new Date(m.getFullYear(), m.getMonth(), d))));
+        calBox.appendChild(g);
+      }
+      paintDay();
+    }
+    function paintDay() {
+      dayBox.textContent = '';
+      var S = D.dayStats(sel), items = act[sel] || [];
+      dayBox.appendChild(el('h4', { class: 'dayhead', text: sel === MV.today() ? 'Today' : MV.fmt(sel, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) }));
+      var st = el('div', { class: 'stats' });
+      [[String(S.stars), 'stars lit'], [String(S.litSoFar), 'lit in total by then'], [S.practices + ' / ' + S.practicesTotal, 'daily practices'], [String(S.studio), 'studio scenes'], [String(S.pauses), 'pauses'], [String(S.journal), 'journal entries']].forEach(function (x) {
+        st.appendChild(el('div', { class: 'stat' }, [el('strong', { text: x[0] }), el('span', { text: x[1] })]));
+      });
+      dayBox.appendChild(st);
+      if (!items.length) { dayBox.appendChild(el('p', { class: 'empty', text: 'Nothing recorded for this day.' })); return; }
+      var ul = el('ul', { class: 'dl-list' });
+      items.forEach(function (t) { ul.appendChild(el('li', { text: t })); });
+      dayBox.appendChild(ul);
+    }
+    w.appendChild(modeRow); w.appendChild(navRow); w.appendChild(calBox); w.appendChild(dayBox);
+    paintCal();
 
     /* reflections */
     var refl = D.reflections();
@@ -4422,7 +4510,7 @@ window.MV = window.MV || {};
     w.appendChild(el('h3', { class: 'psub', text: 'How much code is it?' }));
     var lcTotal = el('p', { class: 'lc-total' }), lcList = el('ul', { class: 'lc-list' });
     w.appendChild(lcTotal); w.appendChild(lcList);
-    var LC = [['mindverse.html', 196], ['css/styles.css', 772], ['js/util.js', 96], ['js/content.js', 436], ['js/extras.js', 131], ['js/state.js', 206], ['js/player.js', 90], ['js/sky.js', 692], ['js/panel.js', 255], ['js/views.js', 627], ['js/pause.js', 153], ['js/learn.js', 813], ['js/warrior.js', 137], ['js/gate.js', 68], ['js/app.js', 189]];
+    var LC = [['mindverse.html', 196], ['css/styles.css', 795], ['js/util.js', 96], ['js/content.js', 436], ['js/extras.js', 131], ['js/state.js', 221], ['js/player.js', 90], ['js/sky.js', 692], ['js/panel.js', 255], ['js/views.js', 677], ['js/pause.js', 153], ['js/learn.js', 813], ['js/warrior.js', 137], ['js/gate.js', 68], ['js/app.js', 189]];
     function paintLC(rows) {
       var t = 0; lcList.textContent = '';
       rows.forEach(function (r) { t += r[1]; lcList.appendChild(el('li', {}, [el('span', { text: r[0] }), el('b', { text: String(r[1]) })])); });

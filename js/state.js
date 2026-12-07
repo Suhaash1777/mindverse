@@ -154,6 +154,21 @@ window.MV = window.MV || {};
       return res;
     },
 
+    /* Counts for one day, for the Progress calendar. */
+    dayStats: function (date) {
+      var stars = 0, so = 0;
+      Object.keys(doneAt).forEach(function (k) { if (done[k]) { if (doneAt[k] === date) stars++; if (doneAt[k] <= date) so++; } });
+      var st = 0;
+      Object.keys(studio).forEach(function (k) { studio[k].log.forEach(function (x) { if (x === date) st++; }); });
+      return {
+        stars: stars, litSoFar: so,
+        practices: D.dayDone(date), practicesTotal: D.dayTotal(),
+        studio: st,
+        pauses: pauses.filter(function (z) { return z.date === date; }).length,
+        journal: journal.filter(function (e) { return e.date === date; }).length
+      };
+    },
+
     /* A plain list of what you did, by day: { 'YYYY-MM-DD': ['Ticked ...', 'Lit a star ...', ...] } */
     activity: function () {
       var out = {};

@@ -395,25 +395,75 @@ window.MV = window.MV || {};
     });
     w.appendChild(cl);
 
-    /* what you did each day */
+    /* what you did each day: pick 7 days or a month, then a day */
     w.appendChild(el('h3', { class: 'psub', text: 'What you did each day' }));
-    var act = D.activity(), dates = Object.keys(act).sort().reverse(), shown = 14;
-    var logBox = el('div', { class: 'daylog' });
-    var moreBtn = el('button', { type: 'button', class: 'btn small', text: 'Show earlier days' });
-    function paintLog() {
-      logBox.textContent = '';
-      if (!dates.length) { logBox.appendChild(el('p', { class: 'empty', text: 'Nothing yet. Tick something on Today, light a star or take a pause, and it will show up here.' })); moreBtn.hidden = true; return; }
-      dates.slice(0, shown).forEach(function (k) {
-        var ul = el('ul', { class: 'dl-list' });
-        act[k].forEach(function (t) { ul.appendChild(el('li', { text: t })); });
-        logBox.appendChild(el('section', { class: 'dl-day' }, [el('h4', { text: k === MV.today() ? 'Today' : MV.fmt(k, { weekday: 'long', day: 'numeric', month: 'long' }) }), ul]));
-      });
-      moreBtn.hidden = shown >= dates.length;
+    var act = D.activity(), sel = MV.today(), mode = 'week', off = 0;
+    var modeRow = el('div', { class: 'pchips' });
+    var navRow = el('div', { class: 'cal-nav' });
+    var calBox = el('div', { class: 'cal' });
+    var dayBox = el('div', { class: 'cal-day' });
+    var mWeek = el('button', { type: 'button', class: 'chip on', text: '7 days' });
+    var mMonth = el('button', { type: 'button', class: 'chip', text: 'Month' });
+    modeRow.appendChild(mWeek); modeRow.appendChild(mMonth);
+    mWeek.addEventListener('click', function () { mode = 'week'; off = 0; mWeek.classList.add('on'); mMonth.classList.remove('on'); paintCal(); });
+    mMonth.addEventListener('click', function () { mode = 'month'; off = 0; mMonth.classList.add('on'); mWeek.classList.remove('on'); paintCal(); });
+    var prev = el('button', { type: 'button', class: 'btn small', 'aria-label': 'Earlier', text: '\u2190' });
+    var nextB = el('button', { type: 'button', class: 'btn small', 'aria-label': 'Later', text: '\u2192' });
+    var navLabel = el('span', { class: 'cal-label', 'aria-live': 'polite' });
+    navRow.appendChild(prev); navRow.appendChild(navLabel); navRow.appendChild(nextB);
+    prev.addEventListener('click', function () { off--; paintCal(); });
+    nextB.addEventListener('click', function () { off++; paintCal(); });
+
+    function calCell(k) {
+      var n = (act[k] || []).length, today = MV.today();
+      var lvl = n >= 6 ? 3 : n >= 3 ? 2 : n >= 1 ? 1 : 0;
+      var b = el('button', { type: 'button', class: 'cal-cell l' + lvl + (k === today ? ' today' : '') + (k === sel ? ' sel' : ''), 'aria-pressed': k === sel ? 'true' : 'false', 'aria-label': MV.fmt(k, { weekday: 'long', day: 'numeric', month: 'long' }) + (n ? ', ' + n + ' things' : ', nothing recorded') }, [
+        el('span', { class: 'cal-wd', text: MV.parse(k).toLocaleDateString('en-GB', { weekday: 'short' }) }),
+        el('span', { class: 'cal-n', text: String(MV.parse(k).getDate()) })
+      ]);
+      if (k > today) b.disabled = true;
+      b.addEventListener('click', function () { sel = k; paintCal(); });
+      return b;
     }
-    moreBtn.addEventListener('click', function () { shown += 14; paintLog(); });
-    w.appendChild(logBox);
-    w.appendChild(moreBtn);
-    paintLog();
+    function paintCal() {
+      var today = MV.today();
+      calBox.textContent = '';
+      if (mode === 'week') {
+        var end = MV.addDays(today, off * 7), start = MV.addDays(end, -6);
+        navLabel.textContent = MV.fmt(start, { day: 'numeric', month: 'short' }) + ' to ' + MV.fmt(end, { day: 'numeric', month: 'short' });
+        nextB.disabled = off >= 0;
+        var row = el('div', { class: 'cal-week' });
+        for (var i = 0; i < 7; i++) row.appendChild(calCell(MV.addDays(start, i)));
+        calBox.appendChild(row);
+      } else {
+        var t = MV.parse(today), m = new Date(t.getFullYear(), t.getMonth() + off, 1);
+        navLabel.textContent = m.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+        nextB.disabled = off >= 0;
+        var g = el('div', { class: 'cal-grid' });
+        ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].forEach(function (x) { g.appendChild(el('span', { class: 'cal-h', text: x })); });
+        var lead = (m.getDay() + 6) % 7, dim = new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate();
+        for (var e = 0; e < lead; e++) g.appendChild(el('span'));
+        for (var d = 1; d <= dim; d++) g.appendChild(calCell(MV.dkey(new Date(m.getFullYear(), m.getMonth(), d))));
+        calBox.appendChild(g);
+      }
+      paintDay();
+    }
+    function paintDay() {
+      dayBox.textContent = '';
+      var S = D.dayStats(sel), items = act[sel] || [];
+      dayBox.appendChild(el('h4', { class: 'dayhead', text: sel === MV.today() ? 'Today' : MV.fmt(sel, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) }));
+      var st = el('div', { class: 'stats' });
+      [[String(S.stars), 'stars lit'], [String(S.litSoFar), 'lit in total by then'], [S.practices + ' / ' + S.practicesTotal, 'daily practices'], [String(S.studio), 'studio scenes'], [String(S.pauses), 'pauses'], [String(S.journal), 'journal entries']].forEach(function (x) {
+        st.appendChild(el('div', { class: 'stat' }, [el('strong', { text: x[0] }), el('span', { text: x[1] })]));
+      });
+      dayBox.appendChild(st);
+      if (!items.length) { dayBox.appendChild(el('p', { class: 'empty', text: 'Nothing recorded for this day.' })); return; }
+      var ul = el('ul', { class: 'dl-list' });
+      items.forEach(function (t) { ul.appendChild(el('li', { text: t })); });
+      dayBox.appendChild(ul);
+    }
+    w.appendChild(modeRow); w.appendChild(navRow); w.appendChild(calBox); w.appendChild(dayBox);
+    paintCal();
 
     /* reflections */
     var refl = D.reflections();
