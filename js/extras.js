@@ -4,6 +4,17 @@ window.MV = window.MV || {};
   'use strict';
 
   MV.STUDIO = [
+    { id: 'pressure', t: `Pressure is a privilege`, c: '#e2b25a', fig: 'knight',
+      intro: `Sit with the Black Knight and see pressure as a sign that you were trusted with something that matters.`,
+      talk: [
+        { h: `Pressure only comes when something matters`, p: `Nobody feels pressure about things that do not matter to them. If your heart is racing before a deadline, an interview, a match or a hard talk, it is because you care and the outcome counts.` },
+        { h: `It means you got a seat at the table`, p: `Pressure moments are handed to people who are trusted, or who have worked their way into the arena. Being under pressure means you are in the room. The people who never feel it are usually the ones who never get the chance.` },
+        { h: `Nerves and excitement feel the same`, p: `A fast heart, quick breath and tight stomach are the same signals in both. You cannot always switch them off, but you can name them differently. Try "I am ready" or "this matters to me" instead of "I am scared".` },
+        { h: `Everything you are good at was built under pressure`, p: `Every skill you have grew because at some point you had to perform before you felt ready. The knight does not hope for a battle free life. He trains so that when the gates open, he is glad to be there.` },
+        { h: `So how do we hold it?`, p: `Do not fight the feeling. Breathe out slowly, focus on the next single action, and say, "This is what I trained for." Then rehearse it below.` }
+      ],
+      s: [`See a great stone hall at dusk. At the far end stands the Black Knight, completely still, both hands resting on his sword.`, `He is calm, and you can see it in how he stands. He has been in many moments like this before.`, `Now picture your own pressure moment. Maybe a deadline, a talk, a match or a hard conversation. Feel your heart pick up.`, `Do not push the feeling away. Tell yourself, "This only happens because it matters. Pressure is a privilege."`, `Breathe in slowly, and let the breath out longer than it came in. Feel your feet on the floor like the knight's boots on stone.`, `See yourself take the first step into the moment, steady, with your head up.`, `The knight gives you a small nod. You were always ready. Carry that nod with you.`],
+      q: [`What is the pressure moment in front of me right now, and why does it matter to me?`, `How does pressure show up in my body, and what could I call that feeling instead?`, `What have I already done well under pressure that I can remind myself of?`] },
     { id: 'confident', t: `Becoming a more confident person`, c: '#ff9fb2',
       intro: `Meet the confident version of you and spend a day in their shoes.`,
       s: [`See yourself standing in a calm, bright space. This is the confident version of you.`, `Notice how they stand, with an easy posture and a relaxed face.`, `Watch them move through the morning, unhurried and clear about what matters.`, `See them meet a small challenge. They feel the nerves, and they act anyway.`, `Now step into their body. Feel your shoulders drop and your breath deepen.`, `Carry this feeling with you. It is not borrowed. It is yours.`],

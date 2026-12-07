@@ -1258,6 +1258,26 @@ Contents: 1. The 8 constellations and 48 topics, 2. Links between topics, 3. Stu
 
 ## 3. Studio scenes (guided visualisations)
 
+### Pressure is a privilege
+
+*Sit with the Black Knight and see pressure as a sign that you were trusted with something that matters.*
+
+**Why pressure is a privilege**
+
+- Pressure only comes when something matters. Nobody feels it about things they do not care about.
+- It means you got a seat at the table. The people who never feel it are usually the ones who never get the chance.
+- Nerves and excitement feel the same. Try "I am ready" or "this matters to me" instead of "I am scared".
+- Everything you are good at was built under pressure. The knight trains so that when the gates open, he is glad to be there.
+- Do not fight the feeling. Breathe out slowly, focus on the next single action, and say, "This is what I trained for."
+
+1. See a great stone hall at dusk. At the far end stands the Black Knight, completely still, both hands resting on his sword.
+2. He is calm, and you can see it in how he stands. He has been in many moments like this before.
+3. Now picture your own pressure moment. Maybe a deadline, a talk, a match or a hard conversation. Feel your heart pick up.
+4. Do not push the feeling away. Tell yourself, "This only happens because it matters. Pressure is a privilege."
+5. Breathe in slowly, and let the breath out longer than it came in. Feel your feet on the floor like the knight's boots on stone.
+6. See yourself take the first step into the moment, steady, with your head up.
+7. The knight gives you a small nod. You were always ready. Carry that nod with you.
+
 ### Becoming a more confident person
 
 *Meet the confident version of you and spend a day in their shoes.*

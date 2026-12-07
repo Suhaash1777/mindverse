@@ -716,3 +716,16 @@ canvas.grabbing { cursor: grabbing; }
 .lk-why { margin: 0; color: #cfc8f2; line-height: 1.5; font-size: 14px; }
 @media (max-width: 719px) { .lk { grid-template-columns: minmax(0, 1fr); gap: 16px; } .lk-lab { font-size: 15px; } }
 @media (prefers-reduced-motion: reduce) { .lk-line, .lk-node { transition: none; } }
+
+/* ---------- The Black Knight ---------- */
+.knt { display: block; width: 100%; height: auto; overflow: visible; }
+.knt-eye, .knt-glow { animation: kntglow 3.4s ease-in-out infinite; }
+@keyframes kntglow { 0%, 100% { opacity: 1; } 50% { opacity: .6; } }
+@media (prefers-reduced-motion: reduce) { .knt-eye, .knt-glow { animation: none; } }
+.sfig-knt { width: 104px; height: 106px; }
+.sfig-knt .knt { width: 100%; height: 100%; filter: drop-shadow(0 6px 14px rgba(226, 178, 90, .35)); }
+.talk { margin: 6px 0 22px; padding: 18px 20px 6px; border-radius: 18px; border: 1px solid rgba(226, 178, 90, .35); background: linear-gradient(180deg, rgba(40, 30, 70, .55), rgba(10, 10, 34, .55)); }
+.talk-art { width: min(52%, 190px); margin: 0 auto 8px; filter: drop-shadow(0 14px 30px rgba(226, 178, 90, .3)); }
+.talk-h { margin: 16px 0 4px; font: 600 12px/1.3 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+.talk-p { margin: 0 0 14px; font-size: 15px; line-height: 1.65; color: #d6d1f2; }
+.sgrid[hidden], .session[hidden] { display: none; }

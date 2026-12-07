@@ -151,7 +151,7 @@ window.MV = window.MV || {};
     MV.STUDIO.forEach(function (sc, idx) {
       var s = D.studio(sc.id);
       var b = el('button', { type: 'button', class: 'scard' }, [
-        el('span', { class: 'sfig', 'aria-hidden': 'true' }, [MV.warrior.make({ color: sc.c })]),
+        el('span', { class: 'sfig' + (sc.fig === 'knight' ? ' sfig-knt' : ''), 'aria-hidden': 'true' }, [sc.fig === 'knight' ? MV.knight.make() : MV.warrior.make({ color: sc.c })]),
         el('span', { class: 'st', text: sc.t }),
         el('span', { class: 'sc', text: s.log.length ? 'Practised ' + s.log.length + (s.log.length === 1 ? ' time' : ' times') : 'Not yet practised' })
       ]);
@@ -170,6 +170,11 @@ window.MV = window.MV || {};
       sess.appendChild(el('button', { type: 'button', class: 'btn small back', text: 'All scenes', onclick: function () { MV.stopPlayers(); sess.hidden = true; grid.hidden = false; MV.views.open('studio'); } }));
       sess.appendChild(el('h3', { class: 'sh', text: sc.t }));
       sess.appendChild(el('p', { class: 'sintro', text: sc.intro }));
+      if (sc.talk) {
+        var tk = el('div', { class: 'talk' }, [el('div', { class: 'talk-art' }, [MV.knight.make()])]);
+        sc.talk.forEach(function (t) { tk.appendChild(el('h4', { class: 'talk-h', text: t.h })); tk.appendChild(el('p', { class: 'talk-p', text: t.p })); });
+        sess.appendChild(tk);
+      }
       var lines = ['Settle into a comfortable position. Let your breathing slow.'].concat(sc.s, ['Take one slow breath, and carry this feeling into your day.']);
       var marked = false;
       sess.appendChild(MV.player(lines, { secs: 11, color: sc.c, onDone: function () { if (!marked) { marked = true; D.studioMark(sc.id); MV.toast('Scene practised. Lovely.'); } } }));
