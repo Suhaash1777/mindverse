@@ -732,28 +732,20 @@ window.MV = window.MV || {};
     });
   }
 
-  var tab = 'learn';
   function render(w) {
     w.classList.add('lrn');
     w.appendChild(el('header', { class: 'vhead' }, [
       el('h2', { text: 'Code' }),
-      el('p', { text: 'How The Mindverse is built, piece by piece. Learn it step by step, then test yourself with the practice games.' })
+      el('p', { text: 'How The Mindverse is built, piece by piece. Learn it step by step.' })
     ]));
-    var tabs = el('div', { class: 'lrn-tabs', role: 'group', 'aria-label': 'Code sections' }), area = el('div', { class: 'lrn-area' }), tb = {};
-    [['learn', 'Learn'], ['practice', 'Practice']].forEach(function (t) {
-      var b = el('button', { type: 'button', class: 'lrn-tab', text: t[1], onclick: function () { show(t[0]); } });
-      tb[t[0]] = b; tabs.appendChild(b);
-    });
-    w.appendChild(tabs); w.appendChild(area);
+    var area = el('div', { class: 'lrn-area' });
+    w.appendChild(area);
     function show(name, modId) {
-      tab = name;
-      Object.keys(tb).forEach(function (k) { tb[k].classList.toggle('on', k === name); tb[k].setAttribute('aria-pressed', k === name ? 'true' : 'false'); });
       area.textContent = '';
       var v = document.getElementById('view'); if (v) v.scrollTop = 0;
-      if (name === 'practice' && MV.practice) MV.practice.render(area, { learn: function (id) { show('learn', id); } });
-      else { buildLearn(area); if (modId) openCard(modId, true); }
+      buildLearn(area); if (modId) openCard(modId, true);
     }
-    show(tab);
+    show();
   }
 
   function buildLearn(w) {
@@ -762,7 +754,7 @@ window.MV = window.MV || {};
     w.appendChild(el('h3', { class: 'psub', text: 'How much code is it?' }));
     var lcTotal = el('p', { class: 'lc-total' }), lcList = el('ul', { class: 'lc-list' });
     w.appendChild(lcTotal); w.appendChild(lcList);
-    var LC = [['mindverse.html', 142], ['css/styles.css', 728], ['js/util.js', 96], ['js/content.js', 436], ['js/extras.js', 115], ['js/state.js', 176], ['js/player.js', 90], ['js/sky.js', 692], ['js/panel.js', 247], ['js/views.js', 409], ['js/pause.js', 153], ['js/learn.js', 840], ['js/practice.js', 395], ['js/warrior.js', 137], ['js/gate.js', 70], ['js/app.js', 161]];
+    var LC = [['mindverse.html', 142], ['css/styles.css', 671], ['js/util.js', 96], ['js/content.js', 436], ['js/extras.js', 116], ['js/state.js', 176], ['js/player.js', 90], ['js/sky.js', 692], ['js/panel.js', 247], ['js/views.js', 425], ['js/pause.js', 153], ['js/learn.js', 832], ['js/warrior.js', 137], ['js/gate.js', 68], ['js/app.js', 162]];
     function paintLC(rows) {
       var t = 0; lcList.textContent = '';
       rows.forEach(function (r) { t += r[1]; lcList.appendChild(el('li', {}, [el('span', { text: r[0] }), el('b', { text: String(r[1]) })])); });

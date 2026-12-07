@@ -51,7 +51,7 @@ window.MV = window.MV || {};
       var n = D.dayDone(date);
       var C = 2 * Math.PI * 34;
       ringWrap.innerHTML = '<svg viewBox="0 0 84 84" width="96" height="96" role="img" aria-label="' + n + ' of ' + total + ' practices done today"><circle cx="42" cy="42" r="34" fill="none" stroke="rgba(190,175,240,.2)" stroke-width="4"/><circle cx="42" cy="42" r="34" fill="none" stroke="#f1deae" stroke-width="4" stroke-linecap="round" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + (C * (1 - n / total)).toFixed(1) + '" transform="rotate(-90 42 42)" style="filter:drop-shadow(0 0 5px rgba(241,222,174,.6))"/><text x="42" y="46" text-anchor="middle" fill="#eeebff" font-size="18" font-family="Cormorant Garamond, Georgia, serif" font-weight="600">' + n + '/' + total + '</text></svg>';
-      msg.textContent = n === 0 ? 'Begin anywhere. One small practice counts.' : n < 5 ? 'A good start. Anything you do today counts.' : n < 10 ? 'Lovely rhythm. The sky is brighter for it.' : 'A full sky today. Rest well.';
+      msg.textContent = n === 0 ? 'Begin anywhere. One small practice counts.' : n < total * 0.5 ? 'A good start. Anything you do today counts.' : n < total ? 'Lovely rhythm. The sky is brighter for it.' : 'A full sky today. Rest well.';
       rows.forEach(function (r) { r.node.classList.toggle('done', D.itemDone(r.it, d, date)); });
     }
 
@@ -118,7 +118,7 @@ window.MV = window.MV || {};
       periods.appendChild(col);
     });
     w.appendChild(periods);
-    w.appendChild(el('p', { class: 'fine', text: 'Your entries save automatically and stay in this browser. A day counts as practised when you do any one thing here.' }));
+    w.appendChild(el('p', { class: 'fine', text: 'Your counts and journal entries save automatically and stay in this browser. A day counts as practised when you do any one thing here.' }));
     upd();
   }
 

@@ -55,7 +55,14 @@ window.MV = window.MV || {};
     `What am I grateful for?`,
     `Where did I demonstrate discipline today?`,
     `How did I respond to discomfort?`,
-    `What did I learn about myself?`
+    `What did I learn about myself?`,
+    `What is my intention for today?`,
+    `What is one uncomfortable action I will take today?`,
+    `What are three things I am grateful for this morning?`,
+    `How did I behave today, and where was I proud?`,
+    `Where did I show courage today, even in a small way?`,
+    `What is one thing I would do a little differently next time?`,
+    `What are three good things from today?`
   ];
 
   MV.MORNING = [
@@ -74,9 +81,7 @@ window.MV = window.MV || {};
     { id: 'morning', t: 'Morning', sub: 'Start the day on purpose', icon: 'sunrise', items: [
       { id: 'm1', k: 'tick', t: `Show me how good it gets`, h: `Pause for a breath and ask the question. Let your mind show you the best version of today.` },
       { id: 'm2', k: 'player', t: `Visualise for 3 to 5 minutes`, h: `Rehearse how you want the day to go.` },
-      { id: 'm3', k: 'text', t: `Set an intention for the day`, h: `One line: how do I want to show up today?`, ph: `Today I will...` },
-      { id: 'm4', k: 'text', t: `Choose one uncomfortable action`, h: `Something small that stretches you.`, ph: `The uncomfortable thing I will do is...` },
-      { id: 'm5', k: 'text', t: `Practise gratitude`, h: `Name three things you appreciate this morning.`, ph: `I am grateful for...` }
+      { id: 'm3', k: 'journal', t: `Write your morning questions in your journal`, h: `Set your intention, choose one uncomfortable action and name three things you are grateful for. Your questions live in the Journal.` }
     ] },
     { id: 'day', t: 'During the day', sub: 'Tap each time you do it', icon: 'sun', items: [
       { id: 'd1', k: 'count', t: `Interrupt negative thoughts`, h: `Say "stop", then ask: is this true, and is it useful?` },
@@ -86,11 +91,7 @@ window.MV = window.MV || {};
       { id: 'd5', k: 'count', t: `Focus on what I can control`, h: `Sort it: mine to handle, or not mine.` }
     ] },
     { id: 'evening', t: 'Evening', sub: 'Look back with kindness', icon: 'moon', items: [
-      { id: 'e1', k: 'text', t: `Reflect on my behaviour`, h: `How did I act today? Where was I proud?`, ph: `Today I...` },
-      { id: 'e2', k: 'journal', t: `Journal about my thoughts`, h: `Write freely in your journal. It stays in this browser.` },
-      { id: 'e3', k: 'text', t: `Recognise where I showed courage`, h: `Even a small moment counts.`, ph: `I was brave when...` },
-      { id: 'e4', k: 'text', t: `Identify one improvement`, h: `One thing you would do a little differently.`, ph: `Next time I will...` },
-      { id: 'e5', k: 'text', t: `Practise gratitude before sleep`, h: `Close the day with three good things.`, ph: `Tonight I am grateful for...` }
+      { id: 'e2', k: 'journal', t: `Write your evening questions in your journal`, h: `Reflect on how you behaved, where you showed courage, one thing to improve and what you are grateful for. Your questions live in the Journal.` }
     ] }
   ];
 

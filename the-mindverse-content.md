@@ -1397,9 +1397,7 @@ Contents: 1. The 8 constellations and 48 topics, 2. Links between topics, 3. Stu
 
 - **Show me how good it gets** (tick). Pause for a breath and ask the question. Let your mind show you the best version of today.
 - **Visualise for 3 to 5 minutes** (player). Rehearse how you want the day to go.
-- **Set an intention for the day** (text). One line: how do I want to show up today?
-- **Choose one uncomfortable action** (text). Something small that stretches you.
-- **Practise gratitude** (text). Name three things you appreciate this morning.
+- **Write your morning questions in your journal** (journal). Set your intention, choose one uncomfortable action and name three things you are grateful for. Your questions live in the Journal.
 
 ### During the day: Tap each time you do it
 
@@ -1411,11 +1409,7 @@ Contents: 1. The 8 constellations and 48 topics, 2. Links between topics, 3. Stu
 
 ### Evening: Look back with kindness
 
-- **Reflect on my behaviour** (text). How did I act today? Where was I proud?
-- **Journal about my thoughts** (journal). Write freely in your journal. It stays in this browser.
-- **Recognise where I showed courage** (text). Even a small moment counts.
-- **Identify one improvement** (text). One thing you would do a little differently.
-- **Practise gratitude before sleep** (text). Close the day with three good things.
+- **Write your evening questions in your journal** (journal). Reflect on how you behaved, where you showed courage, one thing to improve and what you are grateful for. Your questions live in the Journal.
 
 ## 7. 30-day plan
 
